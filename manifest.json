@@ -2352,6 +2352,28 @@
         "released": "2026-11-20",
         "source": "https://github.com/databricks/databricks-agent-skills/blob/main/skills/databricks-pipelines/references/auto-cdc-sql.md"
       }
+    },
+    {
+      "day": 55,
+      "platform": "gcp",
+      "slug": "day-55-list-aisles-classify-optimized",
+      "date": "2026-11-28",
+      "title": "Shopping-list lines to store aisles with AI.CLASSIFY in optimized mode (MINIMIZE_COST vs MAXIMIZE_QUALITY)",
+      "summary": "40 free-text Thanksgiving shopping-list lines (frozen turkey vs ground turkey, fresh vs dried sage, canned pumpkin, a foil roasting pan) go to 8 store aisles in one BigQuery query: AI.CLASSIFY with optimization_mode => 'MINIMIZE_COST' (a local distilled model answers most rows) next to 'MAXIMIZE_QUALITY' (every row to Gemini), scored against a hand-made aisle key and a generic word-lookup baseline.",
+      "headline": "AI.CLASSIFY optimized mode on 40 list lines x 8 aisles; keyword lookup gets 29/40",
+      "skills": [
+        "BigQuery",
+        "AI.CLASSIFY",
+        "optimized mode",
+        "Gemini"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-55-list-aisles-classify-optimized",
+      "new_feature": {
+        "name": "Optimized mode for AI.CLASSIFY (optimization_mode => 'MINIMIZE_COST' / 'MAXIMIZE_QUALITY', GA)",
+        "released": "2026-11-17",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }
