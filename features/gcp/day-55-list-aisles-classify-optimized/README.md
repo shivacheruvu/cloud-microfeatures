@@ -61,3 +61,9 @@ frozen turkey to meat, canned pumpkin, the bakery pumpkin pie, cranberry sauce, 
 produce, chicken broth to meat, the frozen pie crust to bakery and frozen shrimp to household ("bag"), and misses
 "sweet potatoes" altogether. The cloud run reports both AI.CLASSIFY modes against the key. Numbers in
 [`result.json`](result.json).
+
+**Cloud run (2026-11-28, first run after the merge):** call form 1 (both modes side by side, categories with
+descriptions) was accepted. `MINIMIZE_COST` put **40 of 40** lines in the right aisle (no NULLs), and so did
+`MAXIMIZE_QUALITY`; **the two modes agreed on all 40**, including every pair the word lookup got wrong (frozen vs
+ground turkey, fresh vs dried sage, canned pumpkin, the frozen pie crust, the bag of frozen shrimp). The query doesn't
+report how many rows the distilled model answered locally, so the saving itself isn't measured here.
