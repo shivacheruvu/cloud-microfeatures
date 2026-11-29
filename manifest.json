@@ -2360,19 +2360,41 @@
       "date": "2026-11-28",
       "title": "Shopping-list lines to store aisles with AI.CLASSIFY in optimized mode (MINIMIZE_COST vs MAXIMIZE_QUALITY)",
       "summary": "40 free-text Thanksgiving shopping-list lines (frozen turkey vs ground turkey, fresh vs dried sage, canned pumpkin, a foil roasting pan) go to 8 store aisles in one BigQuery query: AI.CLASSIFY with optimization_mode => 'MINIMIZE_COST' (a local distilled model answers most rows) next to 'MAXIMIZE_QUALITY' (every row to Gemini), scored against a hand-made aisle key and a generic word-lookup baseline.",
-      "headline": "AI.CLASSIFY optimized mode on 40 list lines x 8 aisles; keyword lookup gets 29/40",
+      "headline": "AI.CLASSIFY MINIMIZE_COST: 40/40 list lines in the right aisle, same as MAXIMIZE_QUALITY; keyword lookup 29/40",
       "skills": [
         "BigQuery",
         "AI.CLASSIFY",
         "optimized mode",
         "Gemini"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-55-list-aisles-classify-optimized",
       "new_feature": {
         "name": "Optimized mode for AI.CLASSIFY (optimization_mode => 'MINIMIZE_COST' / 'MAXIMIZE_QUALITY', GA)",
         "released": "2026-11-17",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
+    },
+    {
+      "day": 54,
+      "platform": "databricks",
+      "slug": "day-54-catalog-partial-updates",
+      "date": "2026-11-28",
+      "title": "Grocery catalog from a sparse supplier feed with AUTO CDC partial updates (COLUMNS TO UPDATE)",
+      "summary": "A supplier feed sends 12 change events for a Thanksgiving catalog, most carrying only the columns that changed, two of them deliberate NULLs (a turkey promo ends, a reformulated stuffing loses its wheat note), plus a delete. A serverless pipeline applies them with AUTO CDC ... COLUMNS TO UPDATE updated_columns STORED AS SCD TYPE 1; every catalog cell after each round must equal a Python applier and a DuckDB query straight from the feed. A full-row upsert and IGNORE NULL UPDATES are shown getting it wrong.",
+      "headline": "COLUMNS TO UPDATE: 12 sparse events -> 20 catalog cells all right; full-row upsert 7 wrong, IGNORE NULL UPDATES 2",
+      "skills": [
+        "Lakeflow pipelines",
+        "AUTO CDC",
+        "Partial updates",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-54-catalog-partial-updates",
+      "new_feature": {
+        "name": "AUTO CDC partial updates: COLUMNS TO UPDATE <status_column> (Lakeflow Spark Declarative Pipelines)",
+        "released": "2026-11-20",
+        "source": "https://github.com/databricks/databricks-agent-skills/blob/main/skills/databricks-pipelines/references/auto-cdc-sql.md"
       }
     }
   ]

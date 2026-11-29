@@ -36,5 +36,22 @@
     "1": "both modes side by side, labels with descriptions",
     "2": "MINIMIZE_COST only, labels with descriptions",
     "3": "MINIMIZE_COST only, plain labels, definitions in the input"
+  },
+  "cloud": {
+    "date": "2026-11-28",
+    "call_form": 1,
+    "minimize_cost": {
+      "accuracy": 1.0,
+      "correct": 40,
+      "nulls": 0,
+      "wrong": []
+    },
+    "maximize_quality": {
+      "accuracy": 1.0,
+      "correct": 40,
+      "nulls": 0,
+      "wrong": []
+    },
+    "modes_agree": 40
   }
 }

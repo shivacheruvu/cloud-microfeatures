@@ -1,0 +1,79 @@
+{
+  "engine": "Python + DuckDB from-feed references (local) / Lakeflow serverless pipeline with AUTO CDC COLUMNS TO UPDATE (cloud)",
+  "feed_events": 12,
+  "partial_events": 6,
+  "explicit_null_writes": 2,
+  "deletes": 1,
+  "rounds": [
+    {
+      "round": 1,
+      "events_landed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skus": 4,
+      "cells": 20
+    },
+    {
+      "round": 2,
+      "events_landed": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "skus": 4,
+      "cells": 20
+    }
+  ],
+  "catalog": {
+    "cranberry": {
+      "name": "Whole-berry cranberry sauce",
+      "price": 2.99,
+      "promo_price": null,
+      "aisle": "pantry",
+      "allergen_note": null
+    },
+    "rolls": {
+      "name": "Dinner rolls",
+      "price": 3.99,
+      "promo_price": 2.99,
+      "aisle": "bakery",
+      "allergen_note": "contains wheat"
+    },
+    "stuffing": {
+      "name": "Gluten-free stuffing mix",
+      "price": 3.29,
+      "promo_price": null,
+      "aisle": "pantry",
+      "allergen_note": null
+    },
+    "turkey": {
+      "name": "Whole turkey",
+      "price": 1.49,
+      "promo_price": null,
+      "aisle": "frozen",
+      "allergen_note": null
+    }
+  },
+  "full_row_upsert_wrong_cells": [
+    "cranberry.aisle",
+    "cranberry.price",
+    "stuffing.aisle",
+    "stuffing.price",
+    "turkey.aisle",
+    "turkey.name",
+    "turkey.price"
+  ],
+  "ignore_null_updates_wrong_cells": [
+    "stuffing.allergen_note",
+    "turkey.promo_price"
+  ],
+  "headline": "12 events (6 partial, 2 deliberate NULLs) -> 4 SKUs, every cell right; a full-row upsert gets 7 of 20 cells wrong, IGNORE NULL UPDATES 2"
+}
