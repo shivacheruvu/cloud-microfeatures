@@ -1,0 +1,40 @@
+{
+  "engine": "answer key + keyword lookup (local) / AI.CLASSIFY optimization_mode MINIMIZE_COST vs MAXIMIZE_QUALITY (cloud)",
+  "lines": 40,
+  "aisles": 8,
+  "lines_per_aisle": {
+    "produce": 6,
+    "dairy_eggs": 5,
+    "meat_seafood": 4,
+    "bakery": 3,
+    "frozen": 5,
+    "pantry": 8,
+    "beverages": 4,
+    "household": 5
+  },
+  "keyword_baseline": {
+    "accuracy": 0.725,
+    "correct": 29,
+    "nulls": 0,
+    "wrong": [
+      "1:pantry",
+      "2:meat_seafood",
+      "3:produce",
+      "5:produce",
+      "9:bakery",
+      "10:produce",
+      "11:meat_seafood",
+      "17:household",
+      "19:produce",
+      "23:produce",
+      "34:produce"
+    ]
+  },
+  "min_accuracy": 0.85,
+  "queries": 1,
+  "forms": {
+    "1": "both modes side by side, labels with descriptions",
+    "2": "MINIMIZE_COST only, labels with descriptions",
+    "3": "MINIMIZE_COST only, plain labels, definitions in the input"
+  }
+}
