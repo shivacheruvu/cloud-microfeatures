@@ -1,0 +1,30 @@
+{
+  "engine": "Python keyword lookup (local) / Lakeflow job with a native AI Function task, ai_classify 2.1 (cloud)",
+  "messages": 24,
+  "labels": 7,
+  "agreement_keyword": 0.792,
+  "keyword_misses": {
+    "M01": {
+      "keyword": "billing_problem",
+      "answer": "missing_item"
+    },
+    "M03": {
+      "keyword": "late_or_no_delivery",
+      "answer": "spoiled_or_expired"
+    },
+    "M17": {
+      "keyword": "billing_problem",
+      "answer": "damaged_item"
+    },
+    "M21": {
+      "keyword": "missing_item",
+      "answer": "praise"
+    },
+    "M23": {
+      "keyword": "billing_problem",
+      "answer": "missing_item"
+    }
+  },
+  "min_agreement_ai_task": 0.85,
+  "headline": "24 order messages, 7 issue labels: keyword lookup 79%; the ai_classify task must reach 85% with no errors"
+}
