@@ -1,0 +1,13 @@
+{
+  "engine": "pure-Python logistic regression (local) / BigQuery AI.EVALUATE with TabFM v1.1, zero-shot (cloud)",
+  "context_rows": 160,
+  "held_out_rows": 40,
+  "context_accept_rate": 0.312,
+  "held_out_accept_rate": 0.4,
+  "accuracy": {
+    "majority": 0.6,
+    "same_brand_rule": 0.7,
+    "logistic_regression": 0.8
+  },
+  "headline": "40 held-out substitutions: logistic regression 80%, same-brand rule 70%, majority 60%; TabFM v1.1 via AI.EVALUATE must beat majority"
+}
