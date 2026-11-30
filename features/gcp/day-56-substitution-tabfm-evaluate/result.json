@@ -9,5 +9,15 @@
     "same_brand_rule": 0.7,
     "logistic_regression": 0.8
   },
-  "headline": "40 held-out substitutions: logistic regression 80%, same-brand rule 70%, majority 60%; TabFM v1.1 via AI.EVALUATE must beat majority"
+  "headline": "40 held-out substitutions: TabFM v1.1 (AI.EVALUATE, zero-shot) 77.5%, TabFM 1.0 80%, logistic 80%, same-brand rule 70%, majority 60%",
+  "cloud_first_run": {
+    "date": "2026-11-29",
+    "tabfm_default_v1_1": {
+      "accuracy": 0.775,
+      "precision": 0.818,
+      "recall": 0.562,
+      "f1_score": 0.667
+    },
+    "tabfm_1_0_accuracy": 0.8
+  }
 }

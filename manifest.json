@@ -2404,19 +2404,41 @@
       "date": "2026-11-29",
       "title": "Will the shopper accept the substitute? TabFM v1.1 scored with AI.EVALUATE",
       "summary": "200 online-grocery substitutions (category, price change, same brand, size ratio, organic swapped for conventional, accepted). One AI.EVALUATE query with label_col => 'accepted' uses 160 as TabFM context and scores the 40 held out with classification metrics, zero-shot, nothing created. Checked against a majority baseline, a same-brand rule and a pure-Python logistic regression; a warning-only second query pins model => 'TabFM 1.0' to compare the previous version.",
-      "headline": "40 held-out substitutions: logistic 80%, same-brand rule 70%, majority 60%; TabFM v1.1 via AI.EVALUATE must beat majority",
+      "headline": "40 held-out substitutions: TabFM v1.1 (AI.EVALUATE, zero-shot) 77.5%, TabFM 1.0 80%, logistic 80%, same-brand rule 70%, majority 60%",
       "skills": [
         "BigQuery",
         "AI.EVALUATE",
         "TabFM",
         "Classification"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-56-substitution-tabfm-evaluate",
       "new_feature": {
         "name": "TabFM v1.1 as the default model for AI.PREDICT and AI.EVALUATE, used for classification scoring in AI.EVALUATE (Preview)",
         "released": "2026-11-23",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
+    },
+    {
+      "day": 55,
+      "platform": "databricks",
+      "slug": "day-55-order-issue-ai-task",
+      "date": "2026-11-29",
+      "title": "Triage online-grocery order messages with a native AI Function task (ai_classify) in a Lakeflow job",
+      "summary": "24 customer messages about online grocery orders go into a Delta table; a one-task Lakeflow job with a native ai_function_task (ai_classify 2.1, 7 inline labels with descriptions, merge key message_id, no compute settings) labels each with the issue support must fix and writes a Unity Catalog table. The spec is checked against the skill's rules locally; the cloud run needs every message labelled with no errors and 85% agreement with the answer key, where a keyword lookup gets 79%.",
+      "headline": "24 order messages, 7 issue labels: keyword lookup 79%; the native ai_classify task must reach 85% with no errors",
+      "skills": [
+        "Lakeflow Jobs",
+        "AI Function tasks",
+        "ai_classify",
+        "Unity Catalog"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-55-order-issue-ai-task",
+      "new_feature": {
+        "name": "AI Function tasks (ai_function_task: Document Parsing, AI Extract, Classification) in Lakeflow Jobs and Declarative Automation Bundles (Beta)",
+        "released": "2026-11-13",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
     }
   ]

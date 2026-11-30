@@ -58,7 +58,12 @@ Local, on the 40 held-out substitutions (40% accepted):
 | Majority ("reject everything") | 60% |
 | Same-brand rule (accept only same-brand swaps) | 70% |
 | Logistic regression, pure Python, fitted on the 160 | 80% |
-| TabFM v1.1 via `AI.EVALUATE` (cloud) | pending first run |
-| TabFM 1.0 via `AI.EVALUATE` (cloud, comparison) | pending first run |
+| TabFM v1.1 via `AI.EVALUATE` (cloud, default model) | **77.5%** (precision 0.818, recall 0.562, F1 0.667) |
+| TabFM 1.0 via `AI.EVALUATE` (cloud, `model => 'TabFM 1.0'`) | 80% |
 
-Full numbers in [`result.json`](result.json).
+First cloud run, 2026-11-29: both queries were accepted, `ai_evaluate_status` was empty, and the tabular mode
+returned four metrics: `accuracy`, `precision`, `recall`, `f1_score`. TabFM beat the majority baseline and the
+same-brand rule zero-shot, and sat within a point or so of a logistic regression fitted on the same 160 rows. On this
+split the new default, v1.1, scored one substitution worse than v1.0 (31 vs 32 of 40), which is within run-to-run
+noise for 40 rows, so the check stays on properties. Recall 0.56 means TabFM is cautious: it misses accepted swaps
+more often than it wrongly predicts acceptance. Full numbers in [`result.json`](result.json).
