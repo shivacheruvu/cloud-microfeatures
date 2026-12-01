@@ -2440,6 +2440,28 @@
         "released": "2026-11-13",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
+    },
+    {
+      "day": 56,
+      "platform": "databricks",
+      "slug": "day-56-scan-feed-schema-evolution",
+      "date": "2026-11-30",
+      "title": "Checkout-scan streaming table gains a channel column and 64-bit scan ids with ALTER TABLE, no full refresh",
+      "summary": "8 in-store scans build a streaming table (SELECT * FROM STREAM(scan_feed)). The POS then adds online orders and 64-bit scan ids; ALTER TABLE ADD COLUMN channel and ALTER COLUMN scan_id TYPE BIGINT run on the source and the streaming table, and 8 more scans land with a normal update. Locally (DuckDB, same ALTERs) all 8 new ids overflow INT without the ALTER; after it, 16 rows, none lost or duplicated. The cloud run must match every row and both column types.",
+      "headline": "8 + 8 scans -> 16 rows with no full refresh; without the ALTER all 8 new 64-bit scan ids overflow INT",
+      "skills": [
+        "Lakeflow Spark Declarative Pipelines",
+        "Streaming tables",
+        "Delta type widening",
+        "Unity Catalog"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-56-scan-feed-schema-evolution",
+      "new_feature": {
+        "name": "Schema evolution on streaming tables with ALTER TABLE (ADD COLUMN, ALTER COLUMN TYPE; Beta)",
+        "released": "2026-11-20",
+        "source": "https://docs.databricks.com/aws/en/ldp/streaming-table-schema-evolution"
+      }
     }
   ]
 }

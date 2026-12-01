@@ -1,0 +1,28 @@
+{
+  "engine": "DuckDB with the same ALTER statements (local) / Lakeflow serverless pipeline streaming table (cloud)",
+  "round1_scans": 8,
+  "round2_scans": 8,
+  "rows_after": 16,
+  "round1_rows_channel_null": 8,
+  "round2_ids_over_int_max": 8,
+  "round2_inserts_failing_without_alter": 8,
+  "scan_id_type_after": "BIGINT",
+  "online_orders": 4,
+  "online_revenue": 41.83,
+  "revenue_by_channel": {
+    "before channel existed": {
+      "scans": 8,
+      "revenue": 37.48
+    },
+    "online": {
+      "scans": 4,
+      "revenue": 41.83
+    },
+    "store": {
+      "scans": 4,
+      "revenue": 18.41
+    }
+  },
+  "full_refresh_needed": false,
+  "headline": "8 in-store scans, then ALTER TABLE adds channel and widens scan_id to BIGINT; 8 new scans (4 online) land with no full refresh: 16 rows, none lost or duplicated"
+}
