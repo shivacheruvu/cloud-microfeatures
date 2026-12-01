@@ -2462,6 +2462,28 @@
         "released": "2026-11-20",
         "source": "https://docs.databricks.com/aws/en/ldp/streaming-table-schema-evolution"
       }
+    },
+    {
+      "day": 57,
+      "platform": "gcp",
+      "slug": "day-57-aisle-finder-ai-index",
+      "date": "2026-11-30",
+      "title": "Aisle finder on a BigQuery AI index: CREATE AI INDEX and AI.SEARCH with no embedding column",
+      "summary": "Day 44's 12-product catalog in a plain table (no embedding column, no model named). CREATE AI INDEX on the description; the run polls INFORMATION_SCHEMA.AI_INDEXES to 100% coverage, inserts a late product and waits for the index to cover it, then AI.SEARCH(TABLE products, 'shopper words', top_k => 3) answers 9 shopper queries, plus a warning-only mode => 'HYBRID' pass. Must reach 6/9 (day 44's generated column got 6-7/9) and find the late oat milk; word overlap gets 1/9.",
+      "headline": "9 shopper queries over an AI index with no embedding column; word overlap 1/9, must reach 6/9",
+      "skills": [
+        "BigQuery",
+        "AI indexes",
+        "AI.SEARCH",
+        "INFORMATION_SCHEMA"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-57-aisle-finder-ai-index",
+      "new_feature": {
+        "name": "AI indexes in BigQuery (CREATE AI INDEX, searched with AI.SEARCH; Preview)",
+        "released": "2026-11-19",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }
