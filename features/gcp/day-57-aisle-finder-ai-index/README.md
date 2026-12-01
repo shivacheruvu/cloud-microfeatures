@@ -18,7 +18,8 @@ Day 44 searched a 12-product catalog through an embedding column the table itsel
    `(AUTO COLUMNS)` if a named column is refused);
 2. poll `INFORMATION_SCHEMA.AI_INDEXES` until `coverage_percentage` is 100 and nothing is unindexed (the write-up
    found the state says `ACTIVE` while coverage is still 0, so coverage is what counts);
-3. insert a late product (oat milk) and poll again until all 12 rows are covered, with nothing done by hand;
+3. insert a late product (oat milk) and poll again until all 12 rows are covered, with nothing done by hand, then poll
+   `AI.SEARCH` for "dairy-free milk for my coffee" until the oat milk comes back (see the first run below);
 4. `AI.SEARCH(TABLE products, '<shopper words>', top_k => 3)` for day 44's 9 queries, then the same with
    `mode => 'HYBRID'` (Preview) as a warning-only comparison.
 
@@ -47,6 +48,13 @@ minimum (status polls, insert, two searches) plus the index's embedding work on 
 $0.01.
 
 ## Result
+**First cloud run (2026-11-30, PR #180 merge): failed on the late row; fixed forward.** `CREATE AI INDEX ... (description)`
+was accepted; the first build reached 100% coverage in **96 s** (67,606 logical bytes for 11 rows). After the oat
+milk was inserted, `AI_INDEXES` reported 100% coverage **3 s** later with the byte count unchanged, but `AI.SEARCH`
+did not return it yet (q9 top 3: whole milk, ice cream, butter), so the run failed the late-row check. The coverage
+figures lag new rows. `cloud.sh` now polls the search itself until the new row is returned and annotates how long
+that took, and the failure annotation now carries the score. Status stays `built` until a run passes.
+
 Local: the answer key and a word-overlap baseline (what `LIKE` would find): **1/9** queries right. The cloud run
 reports the index build time, the AI-index score against day 44's 6-7/9, the hybrid-mode score and where the late
 oat milk ranked. Numbers in [`result.json`](result.json).
