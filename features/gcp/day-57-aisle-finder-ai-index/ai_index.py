@@ -13,13 +13,17 @@ sku/name/aisle/description.
   python ai_index.py --sql index_auto DATASET # CREATE AI INDEX ... (AUTO COLUMNS) (form 2, if form 1 is refused)
   python ai_index.py --sql status DATASET     # INFORMATION_SCHEMA.AI_INDEXES coverage, polled by cloud.sh
   python ai_index.py --sql fresh DATASET      # INSERT the late product (oat milk) once the index is built
+  python ai_index.py --sql probe DATASET      # AI.SEARCH for the late product's query only, polled after the insert
   python ai_index.py --sql search DATASET     # AI.SEARCH for every shopper query, top 3 each
   python ai_index.py --sql search_hybrid DATASET   # same with mode => 'HYBRID' (Preview; warning-only comparison)
   python ai_index.py --status status.json ROWS     # exit 0 at 100% coverage of ROWS rows, 2 while building
+  python ai_index.py --probe probe.json      # exit 0 once the late product is searchable, 2 while not yet
   python ai_index.py --compare search.json [hybrid.json]   # cloud.sh: check the result against the answer key
 
-Must hold: the index reaches 100% coverage; after the oat milk is inserted it reaches 100% again (12 rows) with nothing
-done by hand; every query returns hits; at least MIN_CORRECT of the 9 queries put the expected product first; the
+Must hold: the index reaches 100% coverage; after the oat milk is inserted the index picks it up with nothing done by
+hand. The first cloud run (2026-11-30) showed AI_INDEXES reporting 100% three seconds after the insert with an unchanged
+byte count, while search did not return the new row yet, so cloud.sh now also polls the search itself (probe) until
+the late product shows up, and reports how long that took; every query returns hits; at least MIN_CORRECT of the 9 queries put the expected product first; the
 late oat milk is in the top 3 for "dairy-free milk for my coffee".
 """
 from __future__ import annotations
@@ -146,6 +150,9 @@ ORDER BY qid, rnk
 """
 SEARCH_ARM = ("    SELECT '{qid}' AS qid, base.sku AS sku, distance "
               "FROM AI.SEARCH(TABLE `{ds}.products`, {text}, top_k => {k}{extra})")
+PROBE_SQL = """-- Day 57: is the late product searchable yet?
+SELECT base.sku AS sku, distance FROM AI.SEARCH(TABLE `{ds}.products`, {text}, top_k => {k})
+"""
 
 
 def bigquery_sql(part: str, ds: str) -> str:
@@ -160,6 +167,9 @@ def bigquery_sql(part: str, ds: str) -> str:
         return STATUS_SQL.format(ds=ds)
     if part == "fresh":
         return FRESH_SQL.format(ds=ds, rows=_values([FRESH]))
+    if part == "probe":
+        q = dict((qid, text) for qid, text, _ in QUERIES)[FRESH_QID]
+        return PROBE_SQL.format(ds=ds, text=_q(q), k=TOP_K)
     if part in ("search", "search_hybrid"):
         extra = ", mode => 'HYBRID'" if part == "search_hybrid" else ""
         arms = "\n    UNION ALL\n".join(SEARCH_ARM.format(qid=qid, ds=ds, text=_q(q), k=TOP_K, extra=extra)
@@ -215,13 +225,15 @@ def evaluate(rows: list[dict]) -> dict:
     if missing:
         errors.append(f"no hits for {missing}")
     correct = [q for q in key if top.get(q, [None])[0] == key[q]]
+    errors_prefix = f"{len(correct)}/{len(key)} right"
     if len(correct) < MIN_CORRECT:
         errors.append(f"only {len(correct)}/{len(key)} queries put the expected product first (need {MIN_CORRECT})")
     fresh = top.get(FRESH_QID, [])
     if FRESH[0] not in fresh:
         errors.append(f"the late-arriving {FRESH[1]} is not in the top {TOP_K} for {FRESH_QID}: {fresh}")
     return {"top": top, "correct": len(correct), "wrong": {q: top.get(q, [None])[0] for q in key if q not in correct},
-            "fresh_rank": fresh.index(FRESH[0]) + 1 if FRESH[0] in fresh else None, "errors": errors}
+            "fresh_rank": fresh.index(FRESH[0]) + 1 if FRESH[0] in fresh else None,
+            "errors": [errors_prefix] + errors if errors else []}
 
 
 def main(argv: list[str]) -> int:
@@ -236,6 +248,10 @@ def main(argv: list[str]) -> int:
             print(f"::error title=Day 57 AI index::{_redact(msg)}")
             return 1
         return 0 if state == "done" else 2
+    if mode == "--probe":
+        skus = [r.get("sku") for r in read_rows(Path(argv[1]))]
+        print(f"top {TOP_K} for {FRESH_QID}: {skus}")
+        return 0 if FRESH[0] in skus else 2
     if mode == "--compare":
         e = evaluate(read_rows(Path(argv[1])))
         s = summarise()

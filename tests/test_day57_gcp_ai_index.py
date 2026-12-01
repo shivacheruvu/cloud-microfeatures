@@ -85,3 +85,22 @@ def test_cloud_sh_cleans_up_and_redacts():
     assert "trap cleanup EXIT" in sh and "bq --quiet rm -r -f -d" in sh
     assert "--maximum_bytes_billed=\"$CAP\"" in sh and "< \"$SQL\"" in sh
     assert "redact" in sh and "GCP_PROJECT_ID" in sh
+
+
+def test_probe_and_error_prefix(tmp_path):
+    q = ai.bigquery_sql("probe", "mf_day57_1")
+    assert "AI.SEARCH(TABLE `mf_day57_1.products`, 'dairy-free milk for my coffee', top_k => 3)" in q
+    p = tmp_path / "p.json"
+    p.write_text(json.dumps([{"sku": "HF-1001"}, {"sku": "FZ-8001"}]))
+    assert ai.main(["--probe", str(p)]) == 2
+    p.write_text(json.dumps([{"sku": "HF-1001"}, {"sku": "DA-1005"}]))
+    assert ai.main(["--probe", str(p)]) == 0
+    perfect = {qq: [sku, "PN-6002", "HF-1001"] for qq, _, sku in ai.QUERIES}
+    e = ai.evaluate(_rows(dict(perfect, q9=["HF-1001", "FZ-8001", "HF-2002"])))
+    assert e["errors"][0] == "8/9 right"                      # the score is reported even when a check fails
+
+
+def test_cloud_sh_polls_search_for_late_row():
+    sh = (FEATURE / "cloud.sh").read_text()
+    assert sh.index('wait_indexed 12 "late row"') < sh.index("run_query \"$DIR/probe.json\" probe") \
+        < sh.index("run_query \"$DIR/search.json\" search")

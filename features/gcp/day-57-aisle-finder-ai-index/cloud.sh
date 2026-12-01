@@ -2,7 +2,9 @@
 # Cloud run (GitHub Actions, keyless): in a short-lived US dataset, create a plain 11-product table (no embedding
 # column), then CREATE AI INDEX on its description (Preview, release note 2026-11-19) and:
 #   1. poll INFORMATION_SCHEMA.AI_INDEXES until coverage is 100% (BigQuery embeds the rows inside the index);
-#   2. insert a late product (oat milk) and poll again until the index covers all 12 rows, with nothing done by hand;
+#   2. insert a late product (oat milk) and poll again until the index covers all 12 rows, with nothing done by hand,
+#      then poll the search itself until the oat milk is returned (AI_INDEXES coverage can say 100% before search sees
+#      a new row: first run, 2026-11-30);
 #   3. AI.SEARCH(TABLE products, 'shopper words', top_k => 3) for 9 queries (no column, no model named) and check them
 #      against the answer key in ai_index.py; then the same with mode => 'HYBRID' as a warning-only comparison.
 # If CREATE AI INDEX on a named column is refused, the AUTO COLUMNS form is tried. The dataset (and the index, which
@@ -77,6 +79,15 @@ fi
 wait_indexed 11 "first build"
 run_query "$DIR/fresh.json" fresh || fail "late INSERT" "$DIR/fresh.json"
 wait_indexed 12 "late row"
+# wait_searchable: poll AI.SEARCH for the late product's query until it comes back (a timeout is a warning)
+start=$SECONDS
+while :; do
+  run_query "$DIR/probe.json" probe || fail "AI.SEARCH probe" "$DIR/probe.json"
+  msg=$(python ai_index.py --probe "$DIR/probe.json"); rc=$?
+  if [ $rc = 0 ]; then echo "::notice title=Google Cloud day 57 late row searchable::the oat milk inserted after the build was returned by AI.SEARCH $((SECONDS - start))s after the coverage view reached 100% ($msg)"; break; fi
+  if [ $((SECONDS - start)) -ge $WAIT_MAX ]; then echo "::warning title=Day 57 late row::not returned by AI.SEARCH after ${WAIT_MAX}s ($msg)"; break; fi
+  sleep $POLL
+done
 
 run_query "$DIR/search.json" search || fail "AI.SEARCH through the AI index" "$DIR/search.json"
 if ! run_query "$DIR/hybrid.json" search_hybrid; then
