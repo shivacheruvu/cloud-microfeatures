@@ -63,5 +63,20 @@
       "engine": "AI.SEARCH over the same column with rerank => TRUE",
       "correct": "9/9"
     }
+  },
+  "cloud": {
+    "date": "2026-11-30",
+    "index_form": "CREATE AI INDEX products_idx ON products(description)",
+    "first_build_seconds": 141,
+    "index_logical_bytes": 67606,
+    "correct": 7,
+    "hybrid_mode_correct": 3,
+    "late_row_rank": 1,
+    "late_row_searchable_after_coverage_100_seconds": 50,
+    "misses": {
+      "q4": "HF-2002",
+      "q6": "PN-6002"
+    },
+    "first_run": "failed: searched before the index returned the late row"
   }
 }
