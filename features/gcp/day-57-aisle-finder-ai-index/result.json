@@ -1,0 +1,67 @@
+{
+  "engine": "word-overlap baseline + answer key (local) / CREATE AI INDEX + AI.SEARCH (cloud)",
+  "products_initial": 11,
+  "products_total": 12,
+  "embedding_columns_in_table": 0,
+  "queries": 9,
+  "top_k": 3,
+  "min_correct": 6,
+  "answer_key": {
+    "q1": {
+      "query": "hot cereal for breakfast",
+      "sku": "PN-6001",
+      "product": "Rolled oats"
+    },
+    "q2": {
+      "query": "something to wash the dishes after dinner",
+      "sku": "HH-7001",
+      "product": "Dish soap"
+    },
+    "q3": {
+      "query": "leafy greens for a salad",
+      "sku": "PR-4002",
+      "product": "Baby spinach"
+    },
+    "q4": {
+      "query": "cold sweet dessert",
+      "sku": "FZ-8001",
+      "product": "Vanilla ice cream"
+    },
+    "q5": {
+      "query": "fruit for a lunchbox",
+      "sku": "PR-4001",
+      "product": "Bananas"
+    },
+    "q6": {
+      "query": "pasta sauce",
+      "sku": "PN-6003",
+      "product": "Marinara sauce"
+    },
+    "q7": {
+      "query": "fresh bread",
+      "sku": "BK-5001",
+      "product": "Sourdough loaf"
+    },
+    "q8": {
+      "query": "ingredients for an omelette",
+      "sku": "HF-3001",
+      "product": "Large eggs"
+    },
+    "q9": {
+      "query": "dairy-free milk for my coffee",
+      "sku": "DA-1005",
+      "product": "Oat milk"
+    }
+  },
+  "lexical_correct": 1,
+  "baselines": {
+    "day44_generated_embedding_column": {
+      "engine": "AI.SEARCH over a GENERATED AI.EMBED column (embeddinggemma-300m)",
+      "correct": "6-7/9"
+    },
+    "day46_rerank": {
+      "engine": "AI.SEARCH over the same column with rerank => TRUE",
+      "correct": "9/9"
+    }
+  }
+}
