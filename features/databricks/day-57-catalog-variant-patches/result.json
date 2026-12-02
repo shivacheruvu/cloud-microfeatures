@@ -1,0 +1,17 @@
+{
+  "engine": "Python reference of the documented semantics (local) / Databricks SQL (cloud)",
+  "skus": 6,
+  "patches": 10,
+  "rows_changed": 4,
+  "patches_rejected": 1,
+  "supplier_contacts_left": 5,
+  "label_bytes": 402,
+  "full_bytes": 950,
+  "functions": [
+    "variant_set",
+    "try_variant_set",
+    "variant_delete",
+    "variant_array_append",
+    "variant_pick"
+  ]
+}

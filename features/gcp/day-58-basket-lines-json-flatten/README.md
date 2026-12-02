@@ -55,7 +55,11 @@ bash features/gcp/day-58-basket-lines-json-flatten/cloud.sh                   # 
 ## Cost
 One on-demand query over inlined literals, billed at the 10 MiB minimum: about $0.00006. Nothing is created.
 
-## Result (local reference; the cloud run must match it)
+## Result
+**Cloud run (2026-12-01, PR #183 merge): passed on the first run.** BigQuery's `JSON_FLATTEN` matched the local
+reference for all 8 orders (SKUs in order, totals, element counts, baseline) and the documentation example returned
+`[1,2,3,{"a":4},true]`.
+
 | Measure | JSON_FLATTEN | One level (`JSON_QUERY_ARRAY`) |
 |---|---:|---:|
 | Basket lines found (8 orders) | **15** | 6 |
