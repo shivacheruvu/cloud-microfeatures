@@ -2506,6 +2506,28 @@
         "released": "2026-11-11",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
       }
+    },
+    {
+      "day": 57,
+      "platform": "databricks",
+      "slug": "day-57-catalog-variant-patches",
+      "date": "2026-12-01",
+      "title": "Nightly catalog patches inside a VARIANT column with variant_set, variant_delete, variant_array_append and variant_pick",
+      "summary": "Six catalog rows keep their attributes as one VARIANT. Ten nightly patches are applied in place in one statement: a price rise that keeps the old price and drops an expired promo (variant_set, variant_delete), a recipe change that appends an allergen (variant_array_append), a supplier contact removed, a malformed patch kept out and flagged with try_variant_set, a tag removal that shifts the array and a field whose parent object is created. variant_pick then cuts the shelf-label payload. A pure-Python reference of the documented rules gives the local answer; the cloud run must match every row and five documentation examples.",
+      "headline": "10 patches on 6 VARIANT rows, 1 malformed patch flagged; shelf labels 402 of 950 bytes",
+      "skills": [
+        "Databricks SQL",
+        "VARIANT",
+        "Serverless SQL warehouse",
+        "Statement Execution API"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-57-catalog-variant-patches",
+      "new_feature": {
+        "name": "VARIANT manipulation functions (variant_set, variant_delete, variant_array_append, variant_pick, try_variant_set; Databricks SQL and DBR 19+)",
+        "released": "2026-11-19",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+      }
     }
   ]
 }
