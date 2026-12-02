@@ -2492,14 +2492,14 @@
       "date": "2026-12-01",
       "title": "Basket lines at any nesting depth with BigQuery JSON_FLATTEN",
       "summary": "Eight app orders from three app versions nest their line items differently: flat lists, bags, cold/ambient splits up to three levels deep, a bundle object with its own items, JSON nulls for removed items, a lone object, an empty cart and a missing lines key. JSON_FLATTEN(JSON_QUERY(j, '$.lines')) gives every line in one ARRAY<JSON>; JSON_TYPE drops the nulls and the totals are summed. The one-level JSON_QUERY_ARRAY baseline finds 6 of 15 lines. The cloud run must match the local reference for every order and the docs example.",
-      "headline": "8 app orders: 15 basket lines ($93.66) with JSON_FLATTEN vs 6 ($47.13) reading one level",
+      "headline": "8 app orders: 15 basket lines ($93.66) with JSON_FLATTEN vs 6 ($47.13) reading one level; BigQuery matched local",
       "skills": [
         "BigQuery",
         "JSON functions",
         "JSON_FLATTEN",
         "UNNEST"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-58-basket-lines-json-flatten",
       "new_feature": {
         "name": "JSON_FLATTEN function in GoogleSQL for BigQuery (GA)",
