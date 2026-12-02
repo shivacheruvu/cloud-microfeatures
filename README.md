@@ -138,6 +138,7 @@ Days 1–14 run on the Databricks 14-day trial, then on Databricks Free Edition.
 | 55 | [Shopping-list lines to store aisles with AI.CLASSIFY in optimized mode (MINIMIZE_COST vs MAXIMIZE_QUALITY)](features/gcp/day-55-list-aisles-classify-optimized) | [Optimized mode for AI.CLASSIFY (optimization_mode => 'MINIMIZE_COST' / 'MAXIMIZE_QUALITY', GA)](https://docs.cloud.google.com/bigquery/docs/release-notes) (2026-11-17) | BigQuery, AI.CLASSIFY, optimized mode, Gemini | ran |
 | 56 | [Will the shopper accept the substitute? TabFM v1.1 scored with AI.EVALUATE](features/gcp/day-56-substitution-tabfm-evaluate) | [TabFM v1.1 as the default model for AI.PREDICT and AI.EVALUATE, used for classification scoring in AI.EVALUATE (Preview)](https://docs.cloud.google.com/bigquery/docs/release-notes) (2026-11-23) | BigQuery, AI.EVALUATE, TabFM, Classification | ran |
 | 57 | [Aisle finder on a BigQuery AI index: CREATE AI INDEX and AI.SEARCH with no embedding column](features/gcp/day-57-aisle-finder-ai-index) | [AI indexes in BigQuery (CREATE AI INDEX, searched with AI.SEARCH; Preview)](https://docs.cloud.google.com/bigquery/docs/release-notes) (2026-11-19) | BigQuery, AI indexes, AI.SEARCH, INFORMATION_SCHEMA | ran |
+| 58 | [Basket lines at any nesting depth with BigQuery JSON_FLATTEN](features/gcp/day-58-basket-lines-json-flatten) | [JSON_FLATTEN function in GoogleSQL for BigQuery (GA)](https://docs.cloud.google.com/bigquery/docs/release-notes) (2026-11-11) | BigQuery, JSON functions, JSON_FLATTEN, UNNEST | built |
 <!-- gcp:end -->
 
 ## Run any of them yourself
