@@ -1,0 +1,31 @@
+[
+  {"order_id": "a101", "note": "app 6.x: flat list",
+   "payload": {"store": "s12", "lines": [
+     {"sku": "MILK-WHL-1G", "qty": 1, "price_cents": 389},
+     {"sku": "BREAD-WW", "qty": 2, "price_cents": 349},
+     {"sku": "EGGS-LG-12", "qty": 1, "price_cents": 429}]}},
+  {"order_id": "a102", "note": "app 7.x: lines grouped by bag",
+   "payload": {"store": "s12", "lines": [
+     [{"sku": "BANANA-LB", "qty": 3, "price_cents": 59}, {"sku": "APPLE-GALA", "qty": 4, "price_cents": 99}],
+     [{"sku": "CHICKEN-THIGH", "qty": 1, "price_cents": 799}]]}},
+  {"order_id": "a103", "note": "app 7.x: bags inside a cold/ambient split",
+   "payload": {"store": "s07", "lines": [
+     [[{"sku": "ICECREAM-VAN", "qty": 1, "price_cents": 549}]],
+     {"sku": "RICE-JASMINE-5LB", "qty": 1, "price_cents": 899},
+     [{"sku": "YOGURT-GRK", "qty": 2, "price_cents": 129}, [{"sku": "BUTTER-UNS", "qty": 1, "price_cents": 479}]]]}},
+  {"order_id": "a104", "note": "bundle object keeps its own items array whole",
+   "payload": {"store": "s07", "lines": [
+     {"sku": "BUNDLE-TACO-NIGHT", "qty": 1, "price_cents": 1299,
+      "items": [[{"sku": "TORTILLA-CORN"}, {"sku": "SALSA-MED"}], {"sku": "BEEF-GROUND"}]},
+     [{"sku": "LIME", "qty": 3, "price_cents": 33}]]}},
+  {"order_id": "a105", "note": "removed items sent as null",
+   "payload": {"store": "s12", "lines": [
+     {"sku": "COFFEE-GRND", "qty": 1, "price_cents": 999}, null,
+     [null, {"sku": "OATMILK-64", "qty": 2, "price_cents": 449}]]}},
+  {"order_id": "a106", "note": "one-item order sent as an object, not a list",
+   "payload": {"store": "s03", "lines": {"sku": "WATER-24PK", "qty": 2, "price_cents": 499}}},
+  {"order_id": "a107", "note": "empty cart",
+   "payload": {"store": "s03", "lines": []}},
+  {"order_id": "a108", "note": "abandoned before lines were written",
+   "payload": {"store": "s03"}}
+]

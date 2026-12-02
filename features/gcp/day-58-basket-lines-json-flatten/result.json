@@ -1,0 +1,11 @@
+{
+  "engine": "Python reference flatten (local) / BigQuery JSON_FLATTEN (cloud)",
+  "orders": 8,
+  "basket_lines_json_flatten": 15,
+  "basket_lines_one_level": 6,
+  "lines_missed_one_level": 9,
+  "basket_total_usd": 93.66,
+  "one_level_total_usd": 47.13,
+  "json_nulls_dropped": 2,
+  "orders_fully_seen_one_level": 3
+}
