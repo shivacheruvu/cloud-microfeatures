@@ -1,0 +1,18 @@
+{
+  "products": [
+    {"sku": "SPIN-200", "name": "Baby Spinach Leaves 200 g bag"},
+    {"sku": "SALM-100", "name": "Smoked Salmon Slices 100 g"},
+    {"sku": "PNUT-340", "name": "Crunchy Peanut Butter 340 g jar"},
+    {"sku": "BERR-500", "name": "Frozen Mixed Berries 500 g"},
+    {"sku": "BRIE-200", "name": "French Brie Soft Cheese 200 g"},
+    {"sku": "BAGL-4PK", "name": "Sesame Bagels 4 pack"}
+  ],
+  "notices": [
+    {"notice_id": "QB-2611", "sku": "SPIN-200", "tail": "Affected product. Supplier: a salad grower in the Central Valley. Product: pre-washed baby spinach leaves, ready to eat, sold loose in 200 gram bags in the chilled salad aisle. Reason: routine testing of irrigation water found E. coli O157 at the growing field, so the leafy greens from that field may be contaminated. This is a recall. Batches: use-by dates 3 to 6 December. Customers should not eat the spinach and should return it for a refund."},
+    {"notice_id": "QB-2612", "sku": "SALM-100", "tail": "Affected product. Supplier: a fish smokery on the Atlantic coast. Product: cold-smoked Atlantic salmon, sliced and vacuum packed, 100 gram packs from the chilled fish counter. Reason: Listeria monocytogenes was found in the smokehouse slicing room, so the smoked fish may be contaminated. This is a recall. Pregnant customers and older people are at higher risk. Batches: lot codes S4471 to S4475."},
+    {"notice_id": "QB-2613", "sku": "PNUT-340", "tail": "Affected product. Supplier: a nut butter maker. Product: crunchy peanut butter spread with roasted peanut pieces, 340 gram glass jars from the spreads and jams aisle. Reason: Salmonella was found in a shipment of roasted peanuts used in the spread. This is a recall. Batches: best-before dates in August next year. Customers should not eat the peanut butter and should return the jar for a refund."},
+    {"notice_id": "QB-2614", "sku": "BERR-500", "tail": "Affected product. Supplier: a frozen fruit packer. Product: frozen mixed berries, a blend of raspberries, blackberries, blueberries and strawberries, 500 gram resealable bags from the freezer aisle, often used in smoothies. Reason: the raspberries in the blend have been linked to hepatitis A. This is a recall. Customers should not eat the frozen berries without cooking them, or should return them for a refund."},
+    {"notice_id": "QB-2615", "sku": "BRIE-200", "tail": "Affected product. Supplier: a French dairy. Product: brie, a soft ripened cows' milk cheese with a white bloomy rind, 200 gram wheels from the specialty cheese counter. Reason: the dairy has reported that one production day may have used milk that did not complete pasteurisation, so the cheese may carry Listeria. This is a precautionary withdrawal of one batch. Batch: lot FR-0937."},
+    {"notice_id": "QB-2616", "sku": "BAGL-4PK", "tail": "Affected product. Supplier: an in-store bakery partner. Product: sesame seed bagels, four bagels per bag, from the bread and bakery aisle. Reason: undeclared allergen. Some bags labelled sesame actually contain everything bagels topped with poppy seed, onion and milk powder glaze, and the label does not declare milk. This is a recall for customers with a milk allergy only. Batches: best-before 5 and 6 December."}
+  ]
+}
