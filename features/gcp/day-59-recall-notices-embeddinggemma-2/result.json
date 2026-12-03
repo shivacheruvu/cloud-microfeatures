@@ -12,5 +12,13 @@
   "heads_identical_at_2048_tokens": true,
   "word_overlap_full_top1": 6,
   "word_overlap_first_2048_tokens_top1": 0,
-  "headline": "6 recall bulletins of ~3903-4581 tokens of shared template: the recalled product is named only past token 2,048"
+  "headline": "6 long recall bulletins (product named past token 2,048): embeddinggemma-2 matched 6/6; embeddinggemma-300m saw 6 identical bulletins (cosine 1.0), 1/6",
+  "cloud_run": "2026-12-02",
+  "dims": 768,
+  "top1_raw_embeddinggemma_2": 6,
+  "top1_centred_embeddinggemma_2": 6,
+  "max_sim_between_bulletins_embeddinggemma_2": 0.9854,
+  "top1_raw_embeddinggemma_300m": 1,
+  "top1_centred_embeddinggemma_300m": 0,
+  "max_sim_between_bulletins_embeddinggemma_300m": 1.0
 }

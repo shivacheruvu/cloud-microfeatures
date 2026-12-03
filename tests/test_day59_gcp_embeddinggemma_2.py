@@ -31,7 +31,7 @@ def test_local_result():
     assert res["word_overlap_full_top1"] == 6
     assert res["word_overlap_first_2048_tokens_top1"] <= 1
     saved = json.loads((FEATURE / "result.json").read_text())
-    assert {k: saved[k] for k in res} == res
+    assert {k: saved[k] for k in res if k != "headline"} == {k: v for k, v in res.items() if k != "headline"}
 
 
 def test_sql_shape():

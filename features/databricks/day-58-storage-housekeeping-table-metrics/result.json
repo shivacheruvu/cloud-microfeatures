@@ -1,0 +1,99 @@
+{
+  "engine": "DuckDB over the fixture (local) / serverless SQL warehouse on system.storage.table_metrics_history (cloud)",
+  "snapshot_days": 8,
+  "fixture_tables": 8,
+  "live_tables": 7,
+  "active_mb": 7775.3,
+  "reclaimable_vacuum_mb": 2214.3,
+  "tables_ok": 3,
+  "optimize": 2,
+  "vacuum": 2,
+  "shorten_time_travel": 1,
+  "report": [
+    {
+      "schema_name": "bronze",
+      "table_name": "app_orders_raw",
+      "table_type": "MANAGED_TABLE",
+      "active_mb": 2540.0,
+      "active_files": 47,
+      "avg_file_mb": 54.04,
+      "growth_7d_pct": 5.8,
+      "vacuumable_mb": 2032.0,
+      "time_travel_mb": 508.0,
+      "actions": "VACUUM"
+    },
+    {
+      "schema_name": "bronze",
+      "table_name": "pos_scans",
+      "table_type": "STREAMING_TABLE",
+      "active_mb": 2430.0,
+      "active_files": 12640,
+      "avg_file_mb": 0.19,
+      "growth_7d_pct": 35.0,
+      "vacuumable_mb": 121.5,
+      "time_travel_mb": 729.0,
+      "actions": "OPTIMIZE"
+    },
+    {
+      "schema_name": "silver",
+      "table_name": "basket_lines",
+      "table_type": "MANAGED_TABLE",
+      "active_mb": 1570.0,
+      "active_files": 37,
+      "avg_file_mb": 42.43,
+      "growth_7d_pct": 4.7,
+      "vacuumable_mb": 157.0,
+      "time_travel_mb": 2512.1,
+      "actions": "SHORTEN TIME TRAVEL"
+    },
+    {
+      "schema_name": "gold",
+      "table_name": "store_inventory",
+      "table_type": "STREAMING_TABLE",
+      "active_mb": 642.1,
+      "active_files": 20,
+      "avg_file_mb": 32.1,
+      "growth_7d_pct": 7.0,
+      "vacuumable_mb": 577.9,
+      "time_travel_mb": 256.8,
+      "actions": "OK"
+    },
+    {
+      "schema_name": "silver",
+      "table_name": "substitutions",
+      "table_type": "MANAGED_TABLE",
+      "active_mb": 405.1,
+      "active_files": 2820,
+      "avg_file_mb": 0.14,
+      "growth_7d_pct": 35.0,
+      "vacuumable_mb": 182.3,
+      "time_travel_mb": 121.5,
+      "actions": "OPTIMIZE, VACUUM"
+    },
+    {
+      "schema_name": "gold",
+      "table_name": "daily_sales",
+      "table_type": "MATERIALIZED_VIEW",
+      "active_mb": 148.1,
+      "active_files": 6,
+      "avg_file_mb": 24.68,
+      "growth_7d_pct": 23.3,
+      "vacuumable_mb": 7.4,
+      "time_travel_mb": 29.6,
+      "actions": "OK"
+    },
+    {
+      "schema_name": "silver",
+      "table_name": "catalog_products",
+      "table_type": "MANAGED_TABLE",
+      "active_mb": 40.0,
+      "active_files": 4,
+      "avg_file_mb": 10.01,
+      "growth_7d_pct": 0.0,
+      "vacuumable_mb": 0.8,
+      "time_travel_mb": 4.0,
+      "actions": "OK"
+    }
+  ],
+  "headline": "7 live grocery tables: OPTIMIZE 2, VACUUM 2 (2214.3 MB reclaimable), shorten time travel 1, OK 3"
+}
