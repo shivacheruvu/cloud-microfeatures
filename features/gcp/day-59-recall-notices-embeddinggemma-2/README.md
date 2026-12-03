@@ -58,4 +58,18 @@ Local: each bulletin is about 3,900-4,600 estimated tokens; the affected section
 first 2,048 tokens of all six bulletins are identical. Word overlap on the full text matches **6 of 6**; on the first
 2,048 tokens it matches **0 of 6** (every bulletin goes to the same product).
 
-Cloud: pending the merge run (results are added here once read from the run's annotations).
+**Cloud, first run (2026-12-02, merge of PR #185): passed.** All 36 pairs scored by both models, 768 dimensions,
+no error status.
+
+| Model | Max sequence | Bulletins that embed alike (max cosine between two) | Top-1 raw | Top-1 centred |
+|---|---|---|---|---|
+| Word overlap, full text (local) | n/a | n/a | 6 of 6 | n/a |
+| Word overlap, first 2,048 tokens (local) | n/a | identical | 0 of 6 | n/a |
+| **`embeddinggemma-2`** | 8,192 tokens | **0.9854** (all six distinct) | **6 of 6** | **6 of 6** |
+| `embeddinggemma-300m` | 2,048 tokens | **1.0** (identical) | 1 of 6 | 0 of 6 (all ties) |
+
+embeddinggemma-300m accepted the ~4,000-token bulletins without an error status, but its six embeddings were
+identical: it read only the shared template, so every bulletin went to the same product. embeddinggemma-2 read the
+whole bulletin and matched all six (spinach, smoked salmon, peanut butter, frozen berries, brie, bagels), raw and
+centred, even with 95% of each text shared. For long documents, the 2,048-token model silently truncates; the new
+model removes the need to chunk documents of this size first.
