@@ -1,0 +1,16 @@
+{
+  "engine": "word overlap (local baseline) / AI.EMBED with embeddinggemma-2 and embeddinggemma-300m + COSINE_DISTANCE (cloud)",
+  "bulletins": 6,
+  "products": 6,
+  "template_words": 3184,
+  "template_tokens_est": [
+    3903,
+    4581
+  ],
+  "bulletin_tokens_est_max": 4693,
+  "affected_section_starts_after_char": 19518,
+  "heads_identical_at_2048_tokens": true,
+  "word_overlap_full_top1": 6,
+  "word_overlap_first_2048_tokens_top1": 0,
+  "headline": "6 recall bulletins of ~3903-4581 tokens of shared template: the recalled product is named only past token 2,048"
+}

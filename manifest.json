@@ -2528,6 +2528,28 @@
         "released": "2026-11-19",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
+    },
+    {
+      "day": 59,
+      "platform": "gcp",
+      "slug": "day-59-recall-notices-embeddinggemma-2",
+      "date": "2026-12-02",
+      "title": "Long recall bulletins matched to the recalled product with BigQuery AI.EMBED on embeddinggemma-2 (8,192-token context)",
+      "summary": "Six supplier recall bulletins share one ~3,200-word template (an estimated 3,900-4,600 tokens); only the last section names the recalled product (spinach, smoked salmon, peanut butter, frozen berries, brie, bagels). AI.EMBED with model => 'embeddinggemma-2' embeds each whole bulletin and six catalog products; COSINE_DISTANCE matches each bulletin to a product, raw and centred against the shared template. The cloud run must show the six bulletins embed differently and match at least 4 of 6; embeddinggemma-300m (2,048 tokens) runs on the same bulletins for comparison. Locally, word overlap matches 6/6 on the full text and 0/6 on the first 2,048 tokens.",
+      "headline": "6 recall bulletins, product named only past token 2,048: word overlap 6/6 on full text, 0/6 on the first 2,048 tokens",
+      "skills": [
+        "BigQuery",
+        "AI.EMBED",
+        "embeddinggemma-2",
+        "COSINE_DISTANCE"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-59-recall-notices-embeddinggemma-2",
+      "new_feature": {
+        "name": "embeddinggemma-2 built-in model in BigQuery AI.EMBED (8,192-token context, Preview)",
+        "released": "2026-11-23",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }
