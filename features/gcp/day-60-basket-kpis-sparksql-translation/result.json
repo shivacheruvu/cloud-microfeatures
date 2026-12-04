@@ -6,5 +6,16 @@
   "kpi_rows": 6,
   "net_sales_total": "269.84",
   "top_avg_basket": "S03 2026-11 20.77",
-  "headline": "Databricks SQL basket KPIs: 6 store-month rows expected; the cloud run translates the query to GoogleSQL with the Migration Service and must return the same rows"
+  "headline": "Databricks SQL basket KPIs translated to GoogleSQL by the Migration Service: 6/6 store-month rows equal in BigQuery, 0 translator errors",
+  "cloud_run": "2026-12-03",
+  "task_type": "SparkSQL2BigQuery_Translation",
+  "cloud_rows_equal": 6,
+  "translator_log_messages": 8,
+  "translator_errors": 0,
+  "mapped": [
+    "date_format -> FORMAT_TIMESTAMP",
+    "nvl -> COALESCE",
+    "if -> IF",
+    "size(collect_set) -> ARRAY_LENGTH(ARRAY_AGG(DISTINCT))"
+  ]
 }
