@@ -44,3 +44,10 @@ well under a cent. The migration workflow and the dataset are deleted every run.
 ## Result
 Local reference over 58 synthetic scan lines (2 voided, 20 promo lines kept): **6 store-month rows**, net sales
 269.84 in total, top average basket S03 2026-11 at 20.77. The cloud run must reproduce them from the translated SQL.
+
+**Cloud run 2026-12-03 (PR #187 merge): passed on the first run.** The API accepted task type
+`SparkSQL2BigQuery_Translation`; the translator logged 8 messages, 0 errors, and no `ERROR_TYPE`. The translated DDL
+created the table, and the translated query returned **6/6 store-month rows equal** to the Databricks-semantics
+reference. Mappings seen: `date_format(scan_ts, 'yyyy-MM')` → `format_timestamp('%Y-%m', scan_ts)`, `nvl` →
+`coalesce`, `if` kept as `if`, `size(collect_set(sku))` → `array_length(array_agg(DISTINCT sku))`, `GROUP BY` by
+position. The workflow and dataset were deleted.

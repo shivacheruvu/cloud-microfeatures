@@ -2580,19 +2580,41 @@
       "date": "2026-12-03",
       "title": "A Databricks SQL basket-KPI query translated to GoogleSQL by the Migration Service and checked in BigQuery",
       "summary": "A Databricks SQL file (Delta DDL plus a monthly basket-KPI query using date_format, nvl, if, size(collect_set) and round) goes to the BigQuery Migration Service as an interactive SparkSQL translation workflow. The translated DDL creates the table in a short-lived dataset, 58 fixture scan lines are inserted and the translated query must return the same 6 store-month rows as the local Databricks-semantics reference. Workflow and dataset are deleted each run.",
-      "headline": "Databricks SQL basket KPIs: 6 store-month rows expected from the translated GoogleSQL",
+      "headline": "Translated GoogleSQL returned 6/6 store-month rows equal to Databricks semantics, 0 translator errors",
       "skills": [
         "BigQuery Migration Service",
         "SQL translation",
         "BigQuery",
         "REST API"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-60-basket-kpis-sparksql-translation",
       "new_feature": {
         "name": "Databricks and Spark SQL translation in the BigQuery Migration Service (Preview)",
         "released": "2026-11-24",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
+    },
+    {
+      "day": 59,
+      "platform": "databricks",
+      "slug": "day-59-statement-timeout-guardrail",
+      "date": "2026-12-03",
+      "title": "A statement-timeout guardrail per SQL warehouse, sized from query history",
+      "summary": "One portable SQL query over query history picks a warehouse-level statement_timeout per SQL warehouse (3x the p95 runtime of finished statements, whole minutes, clamped to 5 min..2 h) and replays four weeks: runaways cut, finished statements touched, warehouse minutes saved. DuckDB on an 85-statement grocery fixture (ETL, analyst and dashboard warehouses); the cloud run lists each warehouse's statement_timeout from the SQL warehouses API (values only), must match the fixture row for row on a serverless SQL warehouse, then reports counts from system.query.history. Read-only.",
+      "headline": "statement_timeout 660 / 300 / 2,160 s: 3 runaways cut, 0 finished statements touched, 341.5 warehouse minutes saved",
+      "skills": [
+        "Databricks SQL",
+        "SQL warehouses API",
+        "System tables",
+        "Statement Execution API"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-59-statement-timeout-guardrail",
+      "new_feature": {
+        "name": "Warehouse-level statement timeouts (statement_timeout on SQL warehouses, GA)",
+        "released": "2026-11-20",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
     }
   ]

@@ -1,0 +1,50 @@
+{
+  "engine": "DuckDB over the fixture (local) / SQL warehouses API + serverless SQL warehouse on system.query.history (cloud)",
+  "fixture_statements": 85,
+  "warehouses": 3,
+  "statements": 85,
+  "runaways_cut": 3,
+  "finished_cut": 0,
+  "minutes_saved": 341.5,
+  "timeouts_s": [
+    300,
+    660,
+    2160
+  ],
+  "plan": [
+    {
+      "warehouse_id": "wh_analysts",
+      "statements": 26,
+      "finished": 24,
+      "p95_s": 219.8,
+      "max_min": 248.5,
+      "timeout_s": 660,
+      "runaways_cut": 2,
+      "finished_cut": 0,
+      "minutes_saved": 321.5
+    },
+    {
+      "warehouse_id": "wh_dash",
+      "statements": 31,
+      "finished": 30,
+      "p95_s": 8.4,
+      "max_min": 25.0,
+      "timeout_s": 300,
+      "runaways_cut": 1,
+      "finished_cut": 0,
+      "minutes_saved": 20.0
+    },
+    {
+      "warehouse_id": "wh_etl",
+      "statements": 28,
+      "finished": 28,
+      "p95_s": 700.7,
+      "max_min": 11.9,
+      "timeout_s": 2160,
+      "runaways_cut": 0,
+      "finished_cut": 0,
+      "minutes_saved": 0.0
+    }
+  ],
+  "headline": "statement_timeout per warehouse [300, 660, 2160] s: 3 runaway statements cut, 0 finished ones touched, 341.5 warehouse minutes saved in 4 weeks"
+}
