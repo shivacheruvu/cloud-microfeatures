@@ -1,0 +1,10 @@
+{
+  "engine": "Python reference (Databricks SQL semantics) / BigQuery Migration Service SparkSQL->GoogleSQL + BigQuery (cloud)",
+  "scan_lines": 58,
+  "void_lines": 2,
+  "promo_lines": 20,
+  "kpi_rows": 6,
+  "net_sales_total": "269.84",
+  "top_avg_basket": "S03 2026-11 20.77",
+  "headline": "Databricks SQL basket KPIs: 6 store-month rows expected; the cloud run translates the query to GoogleSQL with the Migration Service and must return the same rows"
+}

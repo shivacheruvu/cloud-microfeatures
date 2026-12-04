@@ -2572,6 +2572,28 @@
         "released": "2026-11-25",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
+    },
+    {
+      "day": 60,
+      "platform": "gcp",
+      "slug": "day-60-basket-kpis-sparksql-translation",
+      "date": "2026-12-03",
+      "title": "A Databricks SQL basket-KPI query translated to GoogleSQL by the Migration Service and checked in BigQuery",
+      "summary": "A Databricks SQL file (Delta DDL plus a monthly basket-KPI query using date_format, nvl, if, size(collect_set) and round) goes to the BigQuery Migration Service as an interactive SparkSQL translation workflow. The translated DDL creates the table in a short-lived dataset, 58 fixture scan lines are inserted and the translated query must return the same 6 store-month rows as the local Databricks-semantics reference. Workflow and dataset are deleted each run.",
+      "headline": "Databricks SQL basket KPIs: 6 store-month rows expected from the translated GoogleSQL",
+      "skills": [
+        "BigQuery Migration Service",
+        "SQL translation",
+        "BigQuery",
+        "REST API"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-60-basket-kpis-sparksql-translation",
+      "new_feature": {
+        "name": "Databricks and Spark SQL translation in the BigQuery Migration Service (Preview)",
+        "released": "2026-11-24",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }

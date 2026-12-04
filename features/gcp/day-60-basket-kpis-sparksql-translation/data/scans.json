@@ -1,0 +1,585 @@
+{
+ "source": "synthetic ANTeater-style scan lines (no real data), seed 60",
+ "scans": [
+  {
+   "store_id": "S01",
+   "basket_id": "B001",
+   "scan_ts": "2026-10-10 12:36:00",
+   "sku": "COFFEE-500",
+   "qty": 1,
+   "unit_price": 7.99,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B001",
+   "scan_ts": "2026-10-10 12:36:07",
+   "sku": "SPINACH-200",
+   "qty": 1,
+   "unit_price": 2.19,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B002",
+   "scan_ts": "2026-10-06 10:24:00",
+   "sku": "BANANA-KG",
+   "qty": 3,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B002",
+   "scan_ts": "2026-10-06 10:24:07",
+   "sku": "EGGS-12",
+   "qty": 1,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B003",
+   "scan_ts": "2026-10-26 18:09:00",
+   "sku": "MILK-1L",
+   "qty": 3,
+   "unit_price": 1.29,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B003",
+   "scan_ts": "2026-10-26 18:09:07",
+   "sku": "COFFEE-500",
+   "qty": 1,
+   "unit_price": 7.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B003",
+   "scan_ts": "2026-10-26 18:09:14",
+   "sku": "BANANA-KG",
+   "qty": 2,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B003",
+   "scan_ts": "2026-10-26 18:09:21",
+   "sku": "BREAD-WW",
+   "qty": 1,
+   "unit_price": 2.49,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B004",
+   "scan_ts": "2026-11-09 11:46:00",
+   "sku": "BREAD-WW",
+   "qty": 3,
+   "unit_price": 2.49,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B004",
+   "scan_ts": "2026-11-09 11:46:07",
+   "sku": "SPINACH-200",
+   "qty": 2,
+   "unit_price": 2.19,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B005",
+   "scan_ts": "2026-11-21 09:02:00",
+   "sku": "BREAD-WW",
+   "qty": 1,
+   "unit_price": 2.49,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B005",
+   "scan_ts": "2026-11-21 09:02:07",
+   "sku": "SPINACH-200",
+   "qty": 3,
+   "unit_price": 2.19,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B006",
+   "scan_ts": "2026-11-24 20:24:00",
+   "sku": "EGGS-12",
+   "qty": 2,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B006",
+   "scan_ts": "2026-11-24 20:24:07",
+   "sku": "BREAD-WW",
+   "qty": 3,
+   "unit_price": 2.49,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B006",
+   "scan_ts": "2026-11-24 20:24:14",
+   "sku": "MILK-1L",
+   "qty": 2,
+   "unit_price": 1.29,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B006",
+   "scan_ts": "2026-11-24 20:24:21",
+   "sku": "EGGS-12",
+   "qty": 1,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B007",
+   "scan_ts": "2026-11-03 16:27:00",
+   "sku": "RICE-2KG",
+   "qty": 1,
+   "unit_price": 3.49,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S01",
+   "basket_id": "B007",
+   "scan_ts": "2026-11-03 16:27:07",
+   "sku": "MILK-1L",
+   "qty": 3,
+   "unit_price": 1.29,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B008",
+   "scan_ts": "2026-10-06 13:42:00",
+   "sku": "RICE-2KG",
+   "qty": 1,
+   "unit_price": 3.49,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B008",
+   "scan_ts": "2026-10-06 13:42:07",
+   "sku": "MILK-1L",
+   "qty": 2,
+   "unit_price": 1.29,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B008",
+   "scan_ts": "2026-10-06 13:42:14",
+   "sku": "BANANA-KG",
+   "qty": 1,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B009",
+   "scan_ts": "2026-10-16 20:21:00",
+   "sku": "BANANA-KG",
+   "qty": 2,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B009",
+   "scan_ts": "2026-10-16 20:21:07",
+   "sku": "EGGS-12",
+   "qty": 3,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B010",
+   "scan_ts": "2026-11-25 08:10:00",
+   "sku": "RICE-2KG",
+   "qty": 1,
+   "unit_price": 3.49,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B010",
+   "scan_ts": "2026-11-25 08:10:07",
+   "sku": "BANANA-KG",
+   "qty": 3,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B010",
+   "scan_ts": "2026-11-25 08:10:14",
+   "sku": "EGGS-12",
+   "qty": 1,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": true
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B011",
+   "scan_ts": "2026-11-15 19:06:00",
+   "sku": "BANANA-KG",
+   "qty": 3,
+   "unit_price": 0.69,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B011",
+   "scan_ts": "2026-11-15 19:06:07",
+   "sku": "BANANA-KG",
+   "qty": 3,
+   "unit_price": 0.69,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B011",
+   "scan_ts": "2026-11-15 19:06:14",
+   "sku": "COFFEE-500",
+   "qty": 1,
+   "unit_price": 7.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B011",
+   "scan_ts": "2026-11-15 19:06:21",
+   "sku": "SPINACH-200",
+   "qty": 2,
+   "unit_price": 2.19,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B012",
+   "scan_ts": "2026-11-28 14:10:00",
+   "sku": "MILK-1L",
+   "qty": 2,
+   "unit_price": 1.29,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B012",
+   "scan_ts": "2026-11-28 14:10:07",
+   "sku": "EGGS-12",
+   "qty": 3,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B012",
+   "scan_ts": "2026-11-28 14:10:14",
+   "sku": "BREAD-WW",
+   "qty": 1,
+   "unit_price": 2.49,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S02",
+   "basket_id": "B012",
+   "scan_ts": "2026-11-28 14:10:21",
+   "sku": "BANANA-KG",
+   "qty": 3,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B013",
+   "scan_ts": "2026-10-24 10:53:00",
+   "sku": "SPINACH-200",
+   "qty": 1,
+   "unit_price": 2.19,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B013",
+   "scan_ts": "2026-10-24 10:53:07",
+   "sku": "EGGS-12",
+   "qty": 1,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B013",
+   "scan_ts": "2026-10-24 10:53:14",
+   "sku": "RICE-2KG",
+   "qty": 2,
+   "unit_price": 3.49,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B013",
+   "scan_ts": "2026-10-24 10:53:21",
+   "sku": "BANANA-KG",
+   "qty": 3,
+   "unit_price": 0.69,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B014",
+   "scan_ts": "2026-10-18 18:43:00",
+   "sku": "CHEESE-250",
+   "qty": 1,
+   "unit_price": 4.59,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B014",
+   "scan_ts": "2026-10-18 18:43:07",
+   "sku": "BREAD-WW",
+   "qty": 3,
+   "unit_price": 2.49,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B014",
+   "scan_ts": "2026-10-18 18:43:14",
+   "sku": "CHEESE-250",
+   "qty": 1,
+   "unit_price": 4.59,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B015",
+   "scan_ts": "2026-10-17 11:45:00",
+   "sku": "EGGS-12",
+   "qty": 3,
+   "unit_price": 3.99,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B015",
+   "scan_ts": "2026-10-17 11:45:07",
+   "sku": "BREAD-WW",
+   "qty": 3,
+   "unit_price": 2.49,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B015",
+   "scan_ts": "2026-10-17 11:45:14",
+   "sku": "BANANA-KG",
+   "qty": 2,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B015",
+   "scan_ts": "2026-10-17 11:45:21",
+   "sku": "EGGS-12",
+   "qty": 2,
+   "unit_price": 3.99,
+   "promo_discount": 0.5,
+   "is_void": true
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B016",
+   "scan_ts": "2026-11-04 20:37:00",
+   "sku": "COFFEE-500",
+   "qty": 3,
+   "unit_price": 7.99,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B016",
+   "scan_ts": "2026-11-04 20:37:07",
+   "sku": "BANANA-KG",
+   "qty": 2,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B017",
+   "scan_ts": "2026-11-09 10:06:00",
+   "sku": "RICE-2KG",
+   "qty": 3,
+   "unit_price": 3.49,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B017",
+   "scan_ts": "2026-11-09 10:06:07",
+   "sku": "SPINACH-200",
+   "qty": 3,
+   "unit_price": 2.19,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B017",
+   "scan_ts": "2026-11-09 10:06:14",
+   "sku": "MILK-1L",
+   "qty": 1,
+   "unit_price": 1.29,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B017",
+   "scan_ts": "2026-11-09 10:06:21",
+   "sku": "MILK-1L",
+   "qty": 3,
+   "unit_price": 1.29,
+   "promo_discount": 0.5,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B018",
+   "scan_ts": "2026-11-02 17:34:00",
+   "sku": "BREAD-WW",
+   "qty": 3,
+   "unit_price": 2.49,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B018",
+   "scan_ts": "2026-11-02 17:34:07",
+   "sku": "RICE-2KG",
+   "qty": 3,
+   "unit_price": 3.49,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B018",
+   "scan_ts": "2026-11-02 17:34:14",
+   "sku": "BANANA-KG",
+   "qty": 3,
+   "unit_price": 0.69,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B019",
+   "scan_ts": "2026-11-09 19:48:00",
+   "sku": "SPINACH-200",
+   "qty": 1,
+   "unit_price": 2.19,
+   "promo_discount": null,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B019",
+   "scan_ts": "2026-11-09 19:48:07",
+   "sku": "SPINACH-200",
+   "qty": 2,
+   "unit_price": 2.19,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B019",
+   "scan_ts": "2026-11-09 19:48:14",
+   "sku": "COFFEE-500",
+   "qty": 1,
+   "unit_price": 7.99,
+   "promo_discount": 1.0,
+   "is_void": false
+  },
+  {
+   "store_id": "S03",
+   "basket_id": "B019",
+   "scan_ts": "2026-11-09 19:48:21",
+   "sku": "BREAD-WW",
+   "qty": 3,
+   "unit_price": 2.49,
+   "promo_discount": null,
+   "is_void": false
+  }
+ ]
+}
