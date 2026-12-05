@@ -5,7 +5,8 @@ defects, checked by the BigQuery Migration Service validation tool (migration va
 Local (no credentials):  python validate_check.py               -> local reference, writes result.json
 Cloud steps (cloud.sh):  --build-duckdb PATH                     -> the source: DuckDB file with main.shelf_prices
                          --target-sql DATASET                    -> GoogleSQL DDL + INSERT of the migrated (defective) rows
-                         --config DIR BUCKET PROJECT DS RES_DS DB -> DIR/validation-config.yaml for the validator
+                         --config DIR BUCKET PROJECT DS RES_DS DB [NAME] -> DIR/validation-config.yaml
+                         --why LOG                               -> the root-cause lines of a failed client log
                          --compare RESULTS.json                  -> validator vs local reference, ::notice / ::error
 """
 from __future__ import annotations
@@ -115,7 +116,8 @@ def target_sql(dataset: str, rows: list[dict]) -> str:
         + values + ";\n"
 
 
-def config_yaml(bucket: str, project: str, dataset: str, results_dataset: str, db_path: str) -> str:
+def config_yaml(bucket: str, project: str, dataset: str, results_dataset: str, db_path: str,
+                source_name: str = f"main.{TABLE}") -> str:
     """One combined validation config (JSON is valid YAML). Connection names are letters and digits only."""
     cfg = {
         "connections": {
@@ -126,7 +128,7 @@ def config_yaml(bucket: str, project: str, dataset: str, results_dataset: str, d
         "results": {"projectId": project, "dataset": results_dataset},
         "resultTtlHours": 24,
         "tables": [{
-            "sourceTable": {"name": f"main.{TABLE}", "connection": "pos", "comparisonKeys": list(KEYS)},
+            "sourceTable": {"name": source_name, "connection": "pos", "comparisonKeys": list(KEYS)},
             "targetTable": {"name": f"{dataset}.{TABLE}", "connection": "target"},
             "strategy": "brute_force",
             "disablePartitioning": True,
@@ -184,6 +186,21 @@ def compare(found: dict, exp: dict) -> list[str]:
     return problems
 
 
+def why(log: str, limit: int = 1800) -> str:
+    """The lines that explain a failed client run (messages and 'Caused by'), without Java stack frames."""
+    keep, seen = [], set()
+    for line in log.replace("\\t", "\n").splitlines():
+        line = line.strip()
+        if not line or line.startswith("at ") or line.startswith("..."):
+            continue
+        if any(w in line for w in ("Caused by", "Exception", "SEVERE", "ERROR", "Error", "WARN", "failed", "Failed")):
+            if line not in seen:
+                seen.add(line)
+                keep.append(line)
+    text = " | ".join(keep) or log[-limit:]
+    return text[:limit]
+
+
 def local_result() -> dict:
     src = load()
     tgt = migrate(src)
@@ -217,8 +234,12 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd == "--config":
         d, bucket, project, ds, res_ds, db = argv[1:7]
+        name = argv[7] if len(argv) > 7 else f"main.{TABLE}"
         Path(d).mkdir(parents=True, exist_ok=True)
-        (Path(d) / "validation-config.yaml").write_text(config_yaml(bucket, project, ds, res_ds, db))
+        (Path(d) / "validation-config.yaml").write_text(config_yaml(bucket, project, ds, res_ds, db, name))
+        return 0
+    if cmd == "--why":
+        print(why(Path(argv[1]).read_text(errors="replace")))
         return 0
     if cmd == "--compare":
         src = load()
