@@ -2624,7 +2624,7 @@
       "date": "2026-12-04",
       "title": "Shelf prices migrated from a DuckDB store POS to BigQuery, checked by the migration validation tool",
       "summary": "A 40-row store shelf-price table lives in DuckDB (the source) and is migrated to BigQuery with four planted defects: one lost row, one transposed price, one flipped promo flag, one date shifted by a time-zone conversion. The BigQuery Migration Service validation tool (gcloud alpha bq migration validation run, DuckDB JDBC source) runs schema, aggregate and row-level checks; its results.json must report exactly the defects the local reference finds. Bucket, datasets and workflow are deleted each run.",
-      "headline": "Validator must find all 4 planted migration defects: 1 source-only row, 1 price, 1 promo flag, 1 date",
+      "headline": "Validator found all 4 planted migration defects (1 source-only row; price, promo, date cells), equal to the local reference",
       "skills": [
         "BigQuery Migration Service",
         "Migration validation",
@@ -2632,12 +2632,34 @@
         "BigQuery",
         "gcloud"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-61-shelf-price-migration-validation",
       "new_feature": {
         "name": "Migration validation service in the BigQuery Migration Service (schema, aggregate and row-level validation; Preview)",
         "released": "2026-11-19",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
+    },
+    {
+      "day": 60,
+      "platform": "databricks",
+      "slug": "day-60-supplier-enrichment-variant-insert",
+      "date": "2026-12-04",
+      "title": "Supplier enrichment that fills gaps in VARIANT catalog attributes and never overwrites curated values",
+      "summary": "Six catalog rows keep their attributes as one VARIANT; a supplier feed of 15 path/value items is applied with coalesce(try_variant_insert(attrs, path, value), attrs). Insert-only semantics add new fields, shift array elements, create missing objects and arrays, and refuse existing fields (VARIANT_DUPLICATE_KEY) and incompatible paths, so curated prices, names and supplier ids survive and conflicts are counted. One read-only statement on the serverless SQL warehouse must equal the local reference and 7 documentation examples.",
+      "headline": "15 feed items: 11 inserted, 4 conflicts kept out, 0 curated values overwritten",
+      "skills": [
+        "Databricks SQL",
+        "VARIANT",
+        "Semi-structured data",
+        "Statement Execution API"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-60-supplier-enrichment-variant-insert",
+      "new_feature": {
+        "name": "variant_insert and try_variant_insert (VARIANT manipulation functions, Databricks SQL and DBR 19+)",
+        "released": "2026-11-19",
+        "source": "https://docs.databricks.com/en/release-notes/product/2026/november"
       }
     }
   ]

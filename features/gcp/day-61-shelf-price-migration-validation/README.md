@@ -67,3 +67,8 @@ the source table is tried as `main.shelf_prices`, `shelf_prices` and `pos.main.s
 (DuckDB's catalog is the file name, `pos`), so only `pos.main.shelf_prices` sampled. With it the client sampled the
 rows and then stopped at the aggregate pillar: `createAggregateTask(AggregationRequest) not implemented for this
 dialect`. Fixed forward: the name is `pos.main.shelf_prices` and the run uses `--validation-types=schema,data`.
+
+**Third run 2026-12-04 (PR #191 merge): passed.** The client sampled `pos.main.shelf_prices` and the backend
+workflow finished in about 75 s with **`COMPLETED_WITH_MISMATCHES`**: source 40 rows, BigQuery 39, **1 source-only
+row**, mismatched cells **`shelf_price` 1, `on_promo` 1, `effective_on` 1**: all four planted defects, equal to the
+local reference. Bucket, datasets and workflow were deleted.
