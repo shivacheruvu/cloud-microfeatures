@@ -56,3 +56,8 @@ a cent. Bucket, datasets and workflow are deleted every run.
 ## Result
 Local reference: source 40 rows (prices sum 143.60), target 39 rows (140.96); 1 source-only row; mismatched cells
 `shelf_price` 1, `on_promo` 1, `effective_on` 1 (3 changed rows). The cloud run must report the same.
+
+**Cloud run 2026-12-04 (PR #189 merge): failed in source sampling.** The `alpha`/`bqms` components installed and the
+validation client started, but it reported "1 table(s) failed sampling" and the annotation only kept the Java stack
+tail. Fixed forward the same day: the client log's root-cause lines (messages and `Caused by`) are now printed, and
+the source table is tried as `main.shelf_prices`, `shelf_prices` and `pos.main.shelf_prices`.

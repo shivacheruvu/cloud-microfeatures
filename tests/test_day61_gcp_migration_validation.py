@@ -93,3 +93,13 @@ def test_compare_cli(tmp_path, capsys):
     assert "all 4 planted defects found" in capsys.readouterr().out
     p.write_text(json.dumps(sample_results(sourceOnlyRowCount=None)))
     assert vc.main(["--compare", str(p)]) == 1
+
+
+def test_source_name_and_why():
+    cfg = json.loads(vc.config_yaml("b", "p", "d", "r", "/x.duckdb", "shelf_prices"))
+    assert cfg["tables"][0]["sourceTable"]["name"] == "shelf_prices"
+    log = ("03:27:09 INFO: sampling\njava.lang.RuntimeException: boom\n\tat a.b(C.java:1)\n"
+           "Caused by: java.sql.SQLException: Catalog Error: Table with name x does not exist!\n\tat d.e(F.java:2)\n"
+           "03:27:10 SEVERE: 1 table(s) failed sampling. See logs for details.\n")
+    text = vc.why(log)
+    assert "Catalog Error" in text and "SEVERE" in text and "C.java" not in text

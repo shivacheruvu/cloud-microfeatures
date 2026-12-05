@@ -16,6 +16,8 @@ RES_DS="mf_day61_results_${TS}"
 BUCKET="mf-day61-${TS}-$(printf '%s' "$GCP_PROJECT_ID" | md5sum | cut -c1-8)"
 redact() { tr -d '\n' | sed -E -e "s/${GCP_PROJECT_ID}/<project>/g" -e "s/${BUCKET}/<bucket>/g" \
   -e 's/[0-9]{6,}/<number>/g' -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<email>/g' | tail -c 900; }
+redact_long() { tr -d '\n' | sed -E -e "s/${GCP_PROJECT_ID}/<project>/g" -e "s/${BUCKET}/<bucket>/g" \
+  -e 's/[0-9]{6,}/<number>/g' -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<email>/g' | head -c 3000; }
 WORKFLOWS=""
 cleanup() {
   for wf in $WORKFLOWS; do
@@ -71,11 +73,24 @@ gcloud storage buckets create "gs://${BUCKET}" --location=US --uniform-bucket-le
   --public-access-prevention --soft-delete-duration=0 > "$DIR/err" 2>&1 || err "Create bucket failed" "$DIR/err"
 
 # 3. Run the validator (all three pillars: schema, aggregate, data). Exit 0 only means the samples were staged.
-python validate_check.py --config "$DIR/cfg" "$BUCKET" "$GCP_PROJECT_ID" "$DS" "$RES_DS" "$DIR/pos.duckdb"
-if ! "$GCLOUD" alpha bq migration validation run "$DIR/cfg/validation-config.yaml" --location=us \
-     --labels=feature=day61 --quiet -- --output-dir="$DIR/out" > "$DIR/run.log" 2>&1; then
-  err "validation run failed (config or source side)" "$DIR/run.log"
-fi
+# The source table name is tried as schema.table, then bare, then catalog.schema.table (the DuckDB catalog is the
+# file name); the first that samples wins. The root-cause lines of each failure are printed (logs are public).
+OK=""
+for NAME in main.shelf_prices shelf_prices pos.main.shelf_prices; do
+  rm -rf "$DIR/cfg" "$DIR/out"
+  python validate_check.py --config "$DIR/cfg" "$BUCKET" "$GCP_PROJECT_ID" "$DS" "$RES_DS" "$DIR/pos.duckdb" "$NAME"
+  if "$GCLOUD" alpha bq migration validation run "$DIR/cfg/validation-config.yaml" --location=us \
+       --labels=feature=day61 --quiet -- --output-dir="$DIR/out" > "$DIR/run.log" 2>&1; then
+    OK=$NAME; break
+  fi
+  python validate_check.py --why "$DIR/run.log" > "$DIR/why"
+  for f in $(find "$DIR/out" /tmp/validation_outputs -name run.log 2>/dev/null | head -2); do
+    python validate_check.py --why "$f" >> "$DIR/why"
+  done
+  echo "::warning title=validation run failed for source name ${NAME}::$(redact_long < "$DIR/why")"
+done
+[ -n "$OK" ] || { echo "::error title=validation run failed (config or source side)::every source name failed; see the warnings"; exit 1; }
+echo "::notice title=Google Cloud day 61 source::the DuckDB source table was sampled as ${OK}"
 STATE="$DIR/out/run_state.json"
 [ -f "$STATE" ] || STATE=$(find "$DIR/out" /tmp/validation_outputs -name run_state.json 2>/dev/null | head -1)
 [ -n "$STATE" ] && [ -f "$STATE" ] || err "validation run started no workflow (no run_state.json)" "$DIR/run.log"
