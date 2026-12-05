@@ -1,0 +1,15 @@
+{
+  "engine": "Python + DuckDB reference / BigQuery Migration Service validation tool, DuckDB source -> BigQuery (cloud)",
+  "source_rows": 40,
+  "target_rows": 39,
+  "planted_defects": 4,
+  "expected_source_only_rows": 1,
+  "expected_mismatched_cells": {
+    "shelf_price": 1,
+    "on_promo": 1,
+    "effective_on": 1
+  },
+  "price_sum_source": "143.60",
+  "price_sum_target": "140.96",
+  "headline": "Store POS shelf prices (DuckDB) migrated to BigQuery with 4 planted defects; the BigQuery migration validation tool must find all 4: 1 lost row, 1 price typo, 1 promo flip, 1 date shift"
+}

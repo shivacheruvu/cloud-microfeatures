@@ -2616,6 +2616,29 @@
         "released": "2026-11-20",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
+    },
+    {
+      "day": 61,
+      "platform": "gcp",
+      "slug": "day-61-shelf-price-migration-validation",
+      "date": "2026-12-04",
+      "title": "Shelf prices migrated from a DuckDB store POS to BigQuery, checked by the migration validation tool",
+      "summary": "A 40-row store shelf-price table lives in DuckDB (the source) and is migrated to BigQuery with four planted defects: one lost row, one transposed price, one flipped promo flag, one date shifted by a time-zone conversion. The BigQuery Migration Service validation tool (gcloud alpha bq migration validation run, DuckDB JDBC source) runs schema, aggregate and row-level checks; its results.json must report exactly the defects the local reference finds. Bucket, datasets and workflow are deleted each run.",
+      "headline": "Validator must find all 4 planted migration defects: 1 source-only row, 1 price, 1 promo flag, 1 date",
+      "skills": [
+        "BigQuery Migration Service",
+        "Migration validation",
+        "DuckDB",
+        "BigQuery",
+        "gcloud"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-61-shelf-price-migration-validation",
+      "new_feature": {
+        "name": "Migration validation service in the BigQuery Migration Service (schema, aggregate and row-level validation; Preview)",
+        "released": "2026-11-19",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }
