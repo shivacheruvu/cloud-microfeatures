@@ -72,24 +72,18 @@ bq --quiet --location=US query --nouse_legacy_sql --maximum_bytes_billed=2097152
 gcloud storage buckets create "gs://${BUCKET}" --location=US --uniform-bucket-level-access \
   --public-access-prevention --soft-delete-duration=0 > "$DIR/err" 2>&1 || err "Create bucket failed" "$DIR/err"
 
-# 3. Run the validator (all three pillars: schema, aggregate, data). Exit 0 only means the samples were staged.
-# The source table name is tried as schema.table, then bare, then catalog.schema.table (the DuckDB catalog is the
-# file name); the first that samples wins. The root-cause lines of each failure are printed (logs are public).
-OK=""
-for NAME in main.shelf_prices shelf_prices pos.main.shelf_prices; do
-  rm -rf "$DIR/cfg" "$DIR/out"
-  python validate_check.py --config "$DIR/cfg" "$BUCKET" "$GCP_PROJECT_ID" "$DS" "$RES_DS" "$DIR/pos.duckdb" "$NAME"
-  if "$GCLOUD" alpha bq migration validation run "$DIR/cfg/validation-config.yaml" --location=us \
-       --labels=feature=day61 --quiet -- --output-dir="$DIR/out" > "$DIR/run.log" 2>&1; then
-    OK=$NAME; break
-  fi
+# 3. Run the validator. Exit 0 only means the samples were staged.
+# DuckDB names are catalog.schema.table (the catalog is the file name): a two-part name is read as main.main.table.
+# The client has no aggregate task for the DuckDB dialect ("createAggregateTask ... not implemented for this
+# dialect", run of 2026-12-04), so the schema and row-level (data) pillars run. Root-cause lines are printed on failure.
+NAME=pos.main.shelf_prices
+python validate_check.py --config "$DIR/cfg" "$BUCKET" "$GCP_PROJECT_ID" "$DS" "$RES_DS" "$DIR/pos.duckdb" "$NAME"
+if ! "$GCLOUD" alpha bq migration validation run "$DIR/cfg/validation-config.yaml" --location=us \
+     --validation-types=schema,data --labels=feature=day61 --quiet -- --output-dir="$DIR/out" > "$DIR/run.log" 2>&1; then
   python validate_check.py --why "$DIR/run.log" > "$DIR/why"
-  for f in $(find "$DIR/out" /tmp/validation_outputs -name run.log 2>/dev/null | head -2); do
-    python validate_check.py --why "$f" >> "$DIR/why"
-  done
-  echo "::warning title=validation run failed for source name ${NAME}::$(redact_long < "$DIR/why")"
-done
-[ -n "$OK" ] || { echo "::error title=validation run failed (config or source side)::every source name failed; see the warnings"; exit 1; }
+  echo "::error title=validation run failed (config or source side)::$(redact_long < "$DIR/why")"; exit 1
+fi
+OK=$NAME
 echo "::notice title=Google Cloud day 61 source::the DuckDB source table was sampled as ${OK}"
 STATE="$DIR/out/run_state.json"
 [ -f "$STATE" ] || STATE=$(find "$DIR/out" /tmp/validation_outputs -name run_state.json 2>/dev/null | head -1)
