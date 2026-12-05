@@ -27,7 +27,8 @@ The source is a store POS shelf-price table (`main.shelf_prices` in DuckDB, 4 st
 2. builds the DuckDB source file on the runner, creates a short-lived dataset with the defective BigQuery table, a
    results dataset and a staging bucket,
 3. writes one validation config (`pos` DuckDB connection, BigQuery `target`, comparison keys `store_id, sku`,
-   `strategy: brute_force`) and runs all three pillars (schema, aggregate, data),
+   `strategy: brute_force`) and runs the schema and row-level (data) pillars; the aggregate pillar is not implemented
+   for a DuckDB source yet (see the cloud runs below),
 4. waits for the backend's `results.json` and checks it against the local reference: 40 source rows, 39 target rows,
    1 source-only row, and exactly one mismatched cell in each of `shelf_price`, `on_promo` and `effective_on`,
 5. deletes the workflow, bucket and both datasets.
@@ -61,3 +62,8 @@ Local reference: source 40 rows (prices sum 143.60), target 39 rows (140.96); 1 
 validation client started, but it reported "1 table(s) failed sampling" and the annotation only kept the Java stack
 tail. Fixed forward the same day: the client log's root-cause lines (messages and `Caused by`) are now printed, and
 the source table is tried as `main.shelf_prices`, `shelf_prices` and `pos.main.shelf_prices`.
+
+**Second run 2026-12-04 (PR #190 merge): the diagnostics worked.** A two-part name is read as `main.main.shelf_prices`
+(DuckDB's catalog is the file name, `pos`), so only `pos.main.shelf_prices` sampled. With it the client sampled the
+rows and then stopped at the aggregate pillar: `createAggregateTask(AggregationRequest) not implemented for this
+dialect`. Fixed forward: the name is `pos.main.shelf_prices` and the run uses `--validation-types=schema,data`.

@@ -117,7 +117,7 @@ def target_sql(dataset: str, rows: list[dict]) -> str:
 
 
 def config_yaml(bucket: str, project: str, dataset: str, results_dataset: str, db_path: str,
-                source_name: str = f"main.{TABLE}") -> str:
+                source_name: str = f"pos.main.{TABLE}") -> str:
     """One combined validation config (JSON is valid YAML). Connection names are letters and digits only."""
     cfg = {
         "connections": {
@@ -234,7 +234,7 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd == "--config":
         d, bucket, project, ds, res_ds, db = argv[1:7]
-        name = argv[7] if len(argv) > 7 else f"main.{TABLE}"
+        name = argv[7] if len(argv) > 7 else f"pos.main.{TABLE}"
         Path(d).mkdir(parents=True, exist_ok=True)
         (Path(d) / "validation-config.yaml").write_text(config_yaml(bucket, project, ds, res_ds, db, name))
         return 0
