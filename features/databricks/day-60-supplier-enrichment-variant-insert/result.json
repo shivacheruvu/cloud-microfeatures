@@ -1,0 +1,13 @@
+{
+  "engine": "Python reference of the documented semantics (local) / Databricks SQL (cloud)",
+  "skus": 6,
+  "feed_items": 15,
+  "inserted": 11,
+  "conflicts": 4,
+  "rows_enriched": 6,
+  "curated_values_overwritten": 0,
+  "functions": [
+    "variant_insert",
+    "try_variant_insert"
+  ]
+}

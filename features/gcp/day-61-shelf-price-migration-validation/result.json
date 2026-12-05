@@ -11,5 +11,19 @@
   },
   "price_sum_source": "143.60",
   "price_sum_target": "140.96",
-  "headline": "Store POS shelf prices (DuckDB) migrated to BigQuery with 4 planted defects; the BigQuery migration validation tool must find all 4: 1 lost row, 1 price typo, 1 promo flip, 1 date shift"
+  "headline": "BigQuery migration validation (DuckDB source -> BigQuery) found all 4 planted defects: 1 lost row, 1 price typo, 1 promo flip, 1 date shift",
+  "cloud_run": "2026-12-04",
+  "cloud_status": "COMPLETED_WITH_MISMATCHES",
+  "cloud_source_only_rows": 1,
+  "cloud_mismatched_cells": {
+    "effective_on": 1,
+    "on_promo": 1,
+    "shelf_price": 1
+  },
+  "backend_seconds": 75,
+  "pillars": [
+    "schema",
+    "data"
+  ],
+  "duckdb_jdbc": "1.4.1"
 }
