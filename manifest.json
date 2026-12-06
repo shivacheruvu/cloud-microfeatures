@@ -2677,12 +2677,34 @@
         "JSON API",
         "Data retention"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-62-landing-folder-retention",
       "new_feature": {
         "name": "Recursive folder delete in hierarchical namespace buckets (Cloud Storage JSON API folders.deleteRecursive)",
         "released": "2026-11-20",
         "source": "https://docs.cloud.google.com/storage/docs/release-notes"
+      }
+    },
+    {
+      "day": 61,
+      "platform": "databricks",
+      "slug": "day-61-staging-schema-undrop",
+      "date": "2026-12-05",
+      "title": "Get a dropped grocery staging schema back with UNDROP SCHEMA, then its tables",
+      "summary": "A staging schema with two managed tables (shelf prices, promo calendar) and a comment is dropped with CASCADE. Recovery is two-phase: SHOW SCHEMAS DROPPED, UNDROP SCHEMA WITH ID (picked by the ID recorded at creation, since daily runs leave same-name dropped copies), which brings back only the schema, then SHOW TABLES DROPPED and UNDROP TABLE WITH ID for each recorded table. Snapshots before and after, schema ID and comment, and table IDs must equal the local reference.",
+      "headline": "Schema recovered by ID with its comment; 2 tables / 15 rows back after UNDROP TABLE, equal to the reference",
+      "skills": [
+        "Unity Catalog",
+        "Databricks SQL",
+        "Statement Execution API",
+        "Disaster recovery"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-61-staging-schema-undrop",
+      "new_feature": {
+        "name": "UNDROP SCHEMA and SHOW SCHEMAS DROPPED (UNDROP CATALOG and UNDROP SCHEMA, GA)",
+        "released": "2026-12-03",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
     }
   ]
