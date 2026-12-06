@@ -2661,6 +2661,29 @@
         "released": "2026-11-19",
         "source": "https://docs.databricks.com/en/release-notes/product/2026/november"
       }
+    },
+    {
+      "day": 62,
+      "platform": "gcp",
+      "slug": "day-62-landing-folder-retention",
+      "date": "2026-12-05",
+      "title": "Retire expired POS landing days with one recursive folder delete per day",
+      "summary": "Three stores land daily POS exports in a hierarchical-namespace bucket (pos/date=.../store=.../part-000.csv plus _SUCCESS markers: 29 objects in 29 folders). The zone keeps 4 days, so on 2026-12-04 three days are retired, each with one folders.deleteRecursive call (a long-running operation, polled until done) instead of 8 object and folder deletes. The remaining objects (name, size, MD5) and folders must equal the local plan; the bucket is deleted each run.",
+      "headline": "3 expired days retired with 3 deleteRecursive calls instead of 24: 12 objects and 12 folders gone, 17 + 17 left",
+      "skills": [
+        "Cloud Storage",
+        "Hierarchical namespace",
+        "Long-running operations",
+        "JSON API",
+        "Data retention"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-62-landing-folder-retention",
+      "new_feature": {
+        "name": "Recursive folder delete in hierarchical namespace buckets (Cloud Storage JSON API folders.deleteRecursive)",
+        "released": "2026-11-20",
+        "source": "https://docs.cloud.google.com/storage/docs/release-notes"
+      }
     }
   ]
 }
