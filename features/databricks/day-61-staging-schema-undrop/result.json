@@ -1,0 +1,26 @@
+{
+  "engine": "Python reference (local) / Databricks SQL + Unity Catalog REST (cloud)",
+  "schema": "workspace.cmf_day61_staging",
+  "tables": 2,
+  "rows": 15,
+  "per_table": {
+    "shelf_prices": {
+      "rows": 10,
+      "checksum": 3326,
+      "skus": 6
+    },
+    "promo_calendar": {
+      "rows": 5,
+      "checksum": 260,
+      "skus": 5
+    }
+  },
+  "tables_after_schema_undrop": 0,
+  "statements": [
+    "DROP SCHEMA ... CASCADE",
+    "SHOW SCHEMAS DROPPED IN workspace",
+    "UNDROP SCHEMA WITH ID",
+    "SHOW TABLES DROPPED IN workspace.cmf_day61_staging",
+    "UNDROP TABLE WITH ID (x2)"
+  ]
+}
