@@ -2722,12 +2722,35 @@
         "JSON API",
         "Small-file compaction"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-63-pos-part-compaction",
       "new_feature": {
         "name": "Delete source objects during composition (Cloud Storage compose deleteSourceObjects)",
         "released": "2026-06-17",
         "source": "https://docs.cloud.google.com/storage/docs/release-notes"
+      }
+    },
+    {
+      "day": 62,
+      "platform": "databricks",
+      "slug": "day-62-order-notes-ai-mask",
+      "date": "2026-12-06",
+      "title": "Delivery notes for the fulfilment vendor, customer details masked with ai_mask 2.0",
+      "summary": "Twelve synthetic grocery delivery notes go through ai_mask version 2.0 with four system classifiers (NAME, EMAIL_ADDRESS, PHONE_NUMBER, STREET_ADDRESS) in one read-only statement on the serverless SQL warehouse. A local reference masker applies the documented typed placeholders ([NAME], [PHONE_NUMBER_1]) to 18 hand-labelled values, and an email/phone regex guard holds back any note with a residual value. The cloud run checks every row returns a version 2.0 response with no error and reports leaks, guard hits, lost grocery words and exact matches.",
+      "headline": "18 customer values in 12 notes to typed placeholders; guard fires on 6 raw notes, 0 masked",
+      "skills": [
+        "Databricks SQL",
+        "AI Functions",
+        "ai_mask",
+        "PII masking",
+        "VARIANT"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-62-order-notes-ai-mask",
+      "new_feature": {
+        "name": "ai_mask version 2.0 signature with system-defined classifiers (Beta)",
+        "released": "2026-11-23",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
     }
   ]

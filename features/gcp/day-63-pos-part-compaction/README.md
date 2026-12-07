@@ -57,3 +57,9 @@ soft-deleted parts retained for 7 days: effectively $0.00.
 | `pos-daily/date=2026-12-06/store=chi01.csv` | 8 | 1260 | 23 | `sJYv3w==` |
 | `pos-daily/date=2026-12-06/store=chi02.csv` | 8 | 1358 | 25 | `uGZcNA==` |
 | `pos-daily/date=2026-12-06/store=chi03.csv` | 8 | 1310 | 24 | `AM5Djw==` |
+
+## Result (cloud, first run 2026-12-06)
+Passed on the merge of #195: "48 POS micro-batch parts compacted into 6 daily store files in 14s, each equal to the
+local concatenation (size, CRC32C, 8 components). Old way (2026-12-05): 27 calls, 24 parts (3928 bytes) left
+soft-deleted for 7 days. compose with deleteSourceObjects (2026-12-06): 3 calls, 0 soft-deleted parts". The bucket was
+deleted cleanly.

@@ -50,7 +50,7 @@ fi
 mkdir -p "$DIR/drivers"
 JDBC=""
 for v in 1.4.1 1.4.0 1.3.2; do  # the Python duckdb that writes the file must match the JDBC driver's storage version
-  if curl -sSfL -o "$DIR/drivers/duckdb_jdbc-${v}.0.jar" \
+  if curl -sSfL --retry 4 --retry-delay 5 --retry-all-errors -o "$DIR/drivers/duckdb_jdbc-${v}.0.jar" \
        "https://repo1.maven.org/maven2/org/duckdb/duckdb_jdbc/${v}.0/duckdb_jdbc-${v}.0.jar" 2>/dev/null; then
     JDBC=$v; break
   fi
