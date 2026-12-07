@@ -1,0 +1,33 @@
+{
+  "engine": "reference masker + regex guard (local) / ai_mask version 2.0 on a serverless SQL warehouse (cloud)",
+  "notes": 12,
+  "classifiers": [
+    "NAME",
+    "EMAIL_ADDRESS",
+    "PHONE_NUMBER",
+    "STREET_ADDRESS"
+  ],
+  "values_labelled": 18,
+  "by_classifier": {
+    "NAME": 6,
+    "EMAIL_ADDRESS": 3,
+    "PHONE_NUMBER": 6,
+    "STREET_ADDRESS": 3
+  },
+  "notes_without_pii": 2,
+  "guard_hits_raw": 6,
+  "guard_hits_masked": 0,
+  "reference_leaks": 0,
+  "grocery_words_kept": 19,
+  "grocery_words": 19,
+  "numbered_placeholders": [
+    "[NAME_1]",
+    "[NAME_2]",
+    "[PHONE_NUMBER_1]",
+    "[PHONE_NUMBER_2]"
+  ],
+  "example": {
+    "note": "Leave at side door. Call Maria Lopez at 312-555-0147 if the oat milk is out.",
+    "masked": "Leave at side door. Call [NAME] at [PHONE_NUMBER] if the oat milk is out."
+  }
+}
