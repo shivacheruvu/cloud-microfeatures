@@ -2706,6 +2706,29 @@
         "released": "2026-12-03",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 63,
+      "platform": "gcp",
+      "slug": "day-63-pos-part-compaction",
+      "date": "2026-12-06",
+      "title": "Compact POS micro-batch parts into daily store files with compose and deleteSourceObjects",
+      "summary": "Three stores drop a POS micro-batch every 3 hours (8 parts per store per day). One compose call per store joins the parts into a daily file; with deleteSourceObjects the parts are hard deleted by the same call. In a bucket with soft delete on, the run compacts one day the old way (compose, then 24 deletes: 24 parts left soft-deleted) and one day the new way (3 calls, 0 soft-deleted), and requires the 6 daily files to equal the local concatenation (size, CRC32C, components). The bucket is deleted each run.",
+      "headline": "48 parts into 6 daily files; per day 3 calls instead of 27 and 0 soft-deleted parts instead of 24",
+      "skills": [
+        "Cloud Storage",
+        "Object composition",
+        "Soft delete",
+        "JSON API",
+        "Small-file compaction"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-63-pos-part-compaction",
+      "new_feature": {
+        "name": "Delete source objects during composition (Cloud Storage compose deleteSourceObjects)",
+        "released": "2026-06-17",
+        "source": "https://docs.cloud.google.com/storage/docs/release-notes"
+      }
     }
   ]
 }

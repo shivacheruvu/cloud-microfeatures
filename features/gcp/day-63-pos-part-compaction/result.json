@@ -1,0 +1,69 @@
+{
+  "engine": "Python plan (local) / Cloud Storage JSON API objects.compose with deleteSourceObjects (cloud)",
+  "stores": 3,
+  "parts_per_store_per_day": 8,
+  "parts_uploaded": 48,
+  "daily_files": 6,
+  "old_way": {
+    "day": "2026-12-05",
+    "compose_calls": 3,
+    "delete_calls": 24,
+    "calls": 27,
+    "soft_deleted_parts": 24,
+    "soft_deleted_bytes": 3928
+  },
+  "new_way": {
+    "day": "2026-12-06",
+    "compose_calls": 3,
+    "delete_calls": 0,
+    "calls": 3,
+    "soft_deleted_parts": 0,
+    "soft_deleted_bytes": 0
+  },
+  "daily": [
+    {
+      "object": "pos-daily/date=2026-12-05/store=chi01.csv",
+      "parts": 8,
+      "bytes": 1311,
+      "pos_rows": 24,
+      "crc32c": "E+uBRQ=="
+    },
+    {
+      "object": "pos-daily/date=2026-12-05/store=chi02.csv",
+      "parts": 8,
+      "bytes": 1254,
+      "pos_rows": 23,
+      "crc32c": "8pGVYw=="
+    },
+    {
+      "object": "pos-daily/date=2026-12-05/store=chi03.csv",
+      "parts": 8,
+      "bytes": 1363,
+      "pos_rows": 25,
+      "crc32c": "Zsg+Yw=="
+    },
+    {
+      "object": "pos-daily/date=2026-12-06/store=chi01.csv",
+      "parts": 8,
+      "bytes": 1260,
+      "pos_rows": 23,
+      "crc32c": "sJYv3w=="
+    },
+    {
+      "object": "pos-daily/date=2026-12-06/store=chi02.csv",
+      "parts": 8,
+      "bytes": 1358,
+      "pos_rows": 25,
+      "crc32c": "uGZcNA=="
+    },
+    {
+      "object": "pos-daily/date=2026-12-06/store=chi03.csv",
+      "parts": 8,
+      "bytes": 1310,
+      "pos_rows": 24,
+      "crc32c": "AM5Djw=="
+    }
+  ],
+  "pos_rows": 144,
+  "soft_delete_days": 7
+}
