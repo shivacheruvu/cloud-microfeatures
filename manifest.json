@@ -2752,6 +2752,29 @@
         "released": "2026-11-23",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
+    },
+    {
+      "day": 64,
+      "platform": "gcp",
+      "slug": "day-64-hybrid-brand-search",
+      "date": "2026-12-07",
+      "title": "\"Brand + what I want\" product search with hybrid VECTOR_SEARCH (lexical + semantic) in BigQuery",
+      "summary": "Four made-up store brands each sell a yogurt, a coffee, a bread and a pasta sauce (16 products). Embeddings (AI.EMBED, embeddinggemma-300m) come from name and description only; the brand is a separate column. For 8 shopper queries like Pinecrest + 'bread for school sandwiches', VECTOR_SEARCH runs semantic-only and hybrid (lexical_search_columns => ['brand'], lexical_search_query_value => the brand), top_k 2. Semantic search finds the aisle but not the brand; the run fails if hybrid search never finds the brand's product.",
+      "headline": "8 brand + need queries over 16 products: semantic vs hybrid VECTOR_SEARCH (cloud result pending)",
+      "skills": [
+        "BigQuery",
+        "VECTOR_SEARCH",
+        "Hybrid search",
+        "AI.EMBED",
+        "embeddinggemma-300m"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-64-hybrid-brand-search",
+      "new_feature": {
+        "name": "Hybrid search in VECTOR_SEARCH (lexical_search_columns / lexical_search_query_value, Preview)",
+        "released": "2026-06-25",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }
