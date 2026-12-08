@@ -56,4 +56,16 @@ built-in model, billed as BigQuery compute: a fraction of a cent per run, inside
 Local: 16 products, 8 queries, 0 brand words in the embedded text; a keyword match alone gives 4 candidates (one per
 aisle) and an aisle match alone gives 4 (one per brand); only both together give the answer.
 
-Cloud: pending the first run after merge.
+**Cloud, first run (2026-12-07, merge of PR #197): passed.** 16 searches (8 semantic, 8 hybrid) in one query, 4 s;
+every result row in the right aisle, every row with a distance.
+
+| Search | Brand's product in top 2 | Brand's product first (by distance) |
+|---|---|---|
+| Chance (2 of 4 brands per aisle) | 4 of 8 | 2 of 8 |
+| `VECTOR_SEARCH`, semantic only | 6 of 8 | 2 of 8 |
+| **`VECTOR_SEARCH`, hybrid** (`lexical_search_columns => ['brand']`) | **8 of 8** | **8 of 8** |
+
+The embedding found the aisle every time but picked the brand no better than chance for the first slot; adding the
+brand as a lexical query on a column the embedding never saw put the right product first for all eight queries, in
+the same call and with no index. Hybrid rows still carry the semantic distance, so the second slot is the nearest
+product of another brand in the same aisle.

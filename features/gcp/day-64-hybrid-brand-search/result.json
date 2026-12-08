@@ -58,5 +58,15 @@
       "sku": "PS-2",
       "product": "Marinara pasta sauce 24 oz"
     }
-  }
+  },
+  "headline": "8 brand + need queries over 16 products: hybrid VECTOR_SEARCH put the brand's product first 8/8; semantic only had it in the top 2 for 6/8, first for 2/8",
+  "cloud_run": "2026-12-07",
+  "embedding_model": "embeddinggemma-300m",
+  "semantic_brand_in_top2": 6,
+  "semantic_brand_first": 2,
+  "hybrid_brand_in_top2": 8,
+  "hybrid_brand_first": 8,
+  "rows_in_right_aisle_semantic": 16,
+  "rows_in_right_aisle_hybrid": 16,
+  "search_seconds": 4
 }
