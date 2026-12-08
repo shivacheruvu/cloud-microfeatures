@@ -1,0 +1,62 @@
+{
+  "engine": "pure Python + DuckDB answer key (local) / AI.EMBED (embeddinggemma-300m) + VECTOR_SEARCH, semantic and hybrid (cloud)",
+  "products": 16,
+  "brands": 4,
+  "aisles": 4,
+  "queries": 8,
+  "top_k": 2,
+  "brand_words_in_embedded_text": 0,
+  "lexical_only_matches_per_query": 4,
+  "aisle_only_matches_per_query": 4,
+  "semantic_only_expected_by_chance": "2/4 of queries",
+  "answer_key": {
+    "q1": {
+      "brand": "Hollowbrook",
+      "need": "yogurt to eat with granola at breakfast",
+      "sku": "YG-1",
+      "product": "Plain Greek yogurt 32 oz"
+    },
+    "q2": {
+      "brand": "Tidewell",
+      "need": "a cup of yogurt for a lunchbox",
+      "sku": "YG-4",
+      "product": "Coconut milk yogurt 5.3 oz"
+    },
+    "q3": {
+      "brand": "Marlowe",
+      "need": "coffee for my morning brew",
+      "sku": "CF-2",
+      "product": "Decaf ground coffee 10 oz"
+    },
+    "q4": {
+      "brand": "Pinecrest",
+      "need": "coffee to make at home",
+      "sku": "CF-3",
+      "product": "Cold brew coffee concentrate 32 oz"
+    },
+    "q5": {
+      "brand": "Pinecrest",
+      "need": "bread for school sandwiches",
+      "sku": "BR-3",
+      "product": "Whole wheat sandwich bread 20 oz"
+    },
+    "q6": {
+      "brand": "Hollowbrook",
+      "need": "a loaf of bread",
+      "sku": "BR-1",
+      "product": "Sourdough round 24 oz"
+    },
+    "q7": {
+      "brand": "Tidewell",
+      "need": "sauce for spaghetti night",
+      "sku": "PS-4",
+      "product": "Vodka cream pasta sauce 24 oz"
+    },
+    "q8": {
+      "brand": "Marlowe",
+      "need": "jar of pasta sauce",
+      "sku": "PS-2",
+      "product": "Marinara pasta sauce 24 oz"
+    }
+  }
+}
