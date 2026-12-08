@@ -2760,7 +2760,7 @@
       "date": "2026-12-07",
       "title": "\"Brand + what I want\" product search with hybrid VECTOR_SEARCH (lexical + semantic) in BigQuery",
       "summary": "Four made-up store brands each sell a yogurt, a coffee, a bread and a pasta sauce (16 products). Embeddings (AI.EMBED, embeddinggemma-300m) come from name and description only; the brand is a separate column. For 8 shopper queries like Pinecrest + 'bread for school sandwiches', VECTOR_SEARCH runs semantic-only and hybrid (lexical_search_columns => ['brand'], lexical_search_query_value => the brand), top_k 2. Semantic search finds the aisle but not the brand; the run fails if hybrid search never finds the brand's product.",
-      "headline": "8 brand + need queries over 16 products: semantic vs hybrid VECTOR_SEARCH (cloud result pending)",
+      "headline": "8 brand + need queries over 16 products: hybrid VECTOR_SEARCH put the brand's product first 8/8; semantic only had it in the top 2 for 6/8, first for 2/8",
       "skills": [
         "BigQuery",
         "VECTOR_SEARCH",
@@ -2768,12 +2768,35 @@
         "AI.EMBED",
         "embeddinggemma-300m"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-64-hybrid-brand-search",
       "new_feature": {
         "name": "Hybrid search in VECTOR_SEARCH (lexical_search_columns / lexical_search_query_value, Preview)",
         "released": "2026-06-25",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
+    },
+    {
+      "day": 63,
+      "platform": "databricks",
+      "slug": "day-63-pos-drop-dedup-batch-id",
+      "date": "2026-12-07",
+      "title": "Retried POS uploads removed per drop with streaming_batch_id() in SQL streaming tables",
+      "summary": "Two stores' registers upload scans in three drops; a timed-out register retries its upload, so a drop can hold the same scan two or three times, and one old scan is resent in a later drop. A serverless Lakeflow pipeline (PREVIEW channel) holds two streaming tables keyed on streaming_batch_id(): scans_dedup (SELECT DISTINCT per micro-batch, no state store, no watermark) and drop_store_totals (GROUP BY streaming_batch_id(), store_id: rows as uploaded vs distinct scans). Pure Python and DuckDB references agree after every drop; the cloud run maps batch IDs to drops by rank and must match.",
+      "headline": "18 uploaded rows in 3 drops -> 13 after per-drop dedup (5 retries removed, no state); 1 cross-drop resend kept on purpose",
+      "skills": [
+        "Lakeflow Spark Declarative Pipelines",
+        "Streaming tables",
+        "streaming_batch_id",
+        "Structured Streaming",
+        "Deduplication"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-63-pos-drop-dedup-batch-id",
+      "new_feature": {
+        "name": "streaming_batch_id() for stateless per-micro-batch aggregation and deduplication (GA)",
+        "released": "2026-12-07",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
     }
   ]

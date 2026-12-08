@@ -1,0 +1,61 @@
+{
+  "engine": "pure Python + DuckDB reference (local) / Lakeflow serverless pipeline, streaming tables with streaming_batch_id() (cloud)",
+  "drops": 3,
+  "stores": 2,
+  "raw_rows": 18,
+  "rows_after_per_drop_dedup": 13,
+  "retries_removed_within_drops": 5,
+  "late_resends_kept": [
+    "S1-0003"
+  ],
+  "unique_scans_overall": 12,
+  "raw_value_cents": 10222,
+  "deduped_value_cents": 8577,
+  "per_drop": [
+    {
+      "drop": 1,
+      "raw_rows": 8,
+      "kept_rows": 6,
+      "retries_removed": 2,
+      "stores": {
+        "S1": {
+          "raw_rows": 5,
+          "scans": 3
+        },
+        "S2": {
+          "raw_rows": 3,
+          "scans": 3
+        }
+      }
+    },
+    {
+      "drop": 2,
+      "raw_rows": 6,
+      "kept_rows": 5,
+      "retries_removed": 1,
+      "stores": {
+        "S1": {
+          "raw_rows": 3,
+          "scans": 3
+        },
+        "S2": {
+          "raw_rows": 3,
+          "scans": 2
+        }
+      }
+    },
+    {
+      "drop": 3,
+      "raw_rows": 4,
+      "kept_rows": 2,
+      "retries_removed": 2,
+      "stores": {
+        "S1": {
+          "raw_rows": 4,
+          "scans": 2
+        }
+      }
+    }
+  ],
+  "headline": "18 uploaded scan rows in 3 drops -> 13 after per-drop dedup with streaming_batch_id() (5 retries removed, no state store); 1 late resend across drops kept on purpose"
+}
