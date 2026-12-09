@@ -51,3 +51,8 @@ Nearline's 30-day minimum on 4.6 KB is a fraction of a millionth of a dollar: ef
 
 ## Result (cloud)
 First run (merge of #199): skipped with a warning, "Google Cloud CLI 591.0.0 on the runner has no `gcloud storage rsync --storage-class` yet (added in 595.0.0); nothing was created". Fixed forward in the next PR (see above).
+
+Passed on the merge of #200, with CLI 595.0.0 fetched for the run: "rsync --storage-class=NEARLINE (gcloud 595.0.0)
+archived 15 closed POS store-days straight into NEARLINE over 2 nights in 5s: night 1 copied 12, night 2 copied 3 and
+skipped 12 (generations unchanged); every object matches the local MD5. Plain rsync landed 12 objects in STANDARD: 12
+rewrites saved". The bucket was deleted cleanly.
