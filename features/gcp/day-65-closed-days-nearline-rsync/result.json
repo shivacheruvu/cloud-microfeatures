@@ -1,0 +1,110 @@
+{
+  "engine": "Python plan (local) / gcloud storage rsync --storage-class (cloud)",
+  "stores": 3,
+  "bucket_default_class": "STANDARD",
+  "archive_class": "NEARLINE",
+  "night1": {
+    "closed_days": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "files_copied": 12
+  },
+  "night2": {
+    "closed_days": [
+      "2026-12-05"
+    ],
+    "files_copied": 3,
+    "files_skipped": 12
+  },
+  "archive_objects": 15,
+  "archive_bytes": 4610,
+  "pos_rows": 90,
+  "old_way": {
+    "objects_landed_standard": 12,
+    "rewrites_needed": 12
+  },
+  "new_way": {
+    "objects_landed_standard": 0,
+    "rewrites_needed": 0
+  },
+  "files": [
+    {
+      "object": "archive/date=2026-12-01/store=chi01.csv",
+      "bytes": 308,
+      "md5": "Xf2fOls1jlhzOuErMeMRmQ=="
+    },
+    {
+      "object": "archive/date=2026-12-01/store=chi02.csv",
+      "bytes": 307,
+      "md5": "t0Hl0YsK9O16zvWSGVNicw=="
+    },
+    {
+      "object": "archive/date=2026-12-01/store=chi03.csv",
+      "bytes": 307,
+      "md5": "0xk3QHCNoNWXZrIQ9+o+HQ=="
+    },
+    {
+      "object": "archive/date=2026-12-02/store=chi01.csv",
+      "bytes": 308,
+      "md5": "T2D/ULgrpdCgxsQwD7bLlg=="
+    },
+    {
+      "object": "archive/date=2026-12-02/store=chi02.csv",
+      "bytes": 306,
+      "md5": "kLUmQ6bE2nf4BtGnNEjviw=="
+    },
+    {
+      "object": "archive/date=2026-12-02/store=chi03.csv",
+      "bytes": 309,
+      "md5": "jOefGgZahbv4hEy8yTeR/Q=="
+    },
+    {
+      "object": "archive/date=2026-12-03/store=chi01.csv",
+      "bytes": 307,
+      "md5": "ssCx4UGn/p9OFK+Yc1e6Hg=="
+    },
+    {
+      "object": "archive/date=2026-12-03/store=chi02.csv",
+      "bytes": 307,
+      "md5": "puw9h2cDtIcN4w4uvm57Qw=="
+    },
+    {
+      "object": "archive/date=2026-12-03/store=chi03.csv",
+      "bytes": 308,
+      "md5": "Iaxbc3mQTnUxheV1ZlzhDA=="
+    },
+    {
+      "object": "archive/date=2026-12-04/store=chi01.csv",
+      "bytes": 307,
+      "md5": "W2v71ZsIkemStzgSNiqsNA=="
+    },
+    {
+      "object": "archive/date=2026-12-04/store=chi02.csv",
+      "bytes": 308,
+      "md5": "+KyQjtlynJ9NYdeRLSk2Ig=="
+    },
+    {
+      "object": "archive/date=2026-12-04/store=chi03.csv",
+      "bytes": 307,
+      "md5": "UBvtR+QYZZEJkeZL6vGFdg=="
+    },
+    {
+      "object": "archive/date=2026-12-05/store=chi01.csv",
+      "bytes": 307,
+      "md5": "LokrjZoXaYs3MoA8sCxjGg=="
+    },
+    {
+      "object": "archive/date=2026-12-05/store=chi02.csv",
+      "bytes": 307,
+      "md5": "rxIWzYsQnjhso5BiYhqcWA=="
+    },
+    {
+      "object": "archive/date=2026-12-05/store=chi03.csv",
+      "bytes": 307,
+      "md5": "nNJBcWAuCE794Rt4Bs+OBg=="
+    }
+  ]
+}

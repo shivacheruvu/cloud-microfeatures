@@ -2798,6 +2798,28 @@
         "released": "2026-12-07",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 65,
+      "platform": "gcp",
+      "slug": "day-65-closed-days-nearline-rsync",
+      "date": "2026-12-08",
+      "title": "Closed POS days archived straight into Nearline with gcloud storage rsync --storage-class",
+      "summary": "Closed POS store-day files never change, so they belong in Nearline. A nightly rsync mirrors pos-closed/ (4 days x 3 stores) into a Standard bucket with --storage-class=NEARLINE; the next night one more day closes and the same rsync copies only the 3 new files. The run checks all 15 archive objects are NEARLINE with the local MD5, the 12 unchanged objects kept their generation, and plain rsync (the old way) landed 12 objects in STANDARD that would each need a rewrite.",
+      "headline": "15 closed store-days synced straight into Nearline over 2 nights (12, then 3 new + 12 skipped); plain rsync would have left 12 objects in Standard needing a rewrite each",
+      "skills": [
+        "Cloud Storage",
+        "gcloud storage rsync",
+        "Storage classes",
+        "Nearline"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-65-closed-days-nearline-rsync",
+      "new_feature": {
+        "name": "--storage-class flag for gcloud storage rsync (Google Cloud CLI 595.0.0)",
+        "released": "2026-12-08",
+        "source": "https://docs.cloud.google.com/sdk/docs/release-notes"
+      }
     }
   ]
 }
