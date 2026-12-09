@@ -2820,6 +2820,30 @@
         "released": "2026-12-08",
         "source": "https://docs.cloud.google.com/sdk/docs/release-notes"
       }
+    },
+    {
+      "day": 64,
+      "platform": "databricks",
+      "slug": "day-64-sales-layout-optimize-extended",
+      "date": "2026-12-08",
+      "title": "Let OPTIMIZE EXTENDED pick the sales table's clustering key from the analysts' queries",
+      "summary": "A 720-row pos_sales table (3 stores x 30 days x 8 departments) is queried 12 times: 8 by department, 3 by date range, 1 by store. A local file-pruning model (8 files sorted by each candidate key, min/max skipping) picks dept (0.583 average pruning vs 0.177 for sale_date). The cloud run builds the same table from range(720), runs the workload (answers must equal local), sets CLUSTER BY AUTO and runs OPTIMIZE ... EXTENDED, then compares its chosen or recommended columns, or its skip reason, with the local pick.",
+      "headline": "12-query workload, 8 by department: the local pruning model picks dept (58% of files skipped vs 18% for sale_date); OPTIMIZE EXTENDED's pick compared in the cloud",
+      "skills": [
+        "Databricks SQL",
+        "Liquid clustering",
+        "Automatic liquid clustering",
+        "OPTIMIZE EXTENDED",
+        "Predictive optimization",
+        "Statement Execution API"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-64-sales-layout-optimize-extended",
+      "new_feature": {
+        "name": "OPTIMIZE EXTENDED: choose clustering keys on demand for automatic liquid clustering (Beta)",
+        "released": "2026-12-07",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+      }
     }
   ]
 }

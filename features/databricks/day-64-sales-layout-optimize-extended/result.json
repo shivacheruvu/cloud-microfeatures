@@ -1,0 +1,74 @@
+{
+  "engine": "Python file-pruning model (local) / OPTIMIZE EXTENDED on a serverless SQL warehouse (cloud)",
+  "rows": 720,
+  "stores": 3,
+  "days": 30,
+  "departments": 8,
+  "model_files": 8,
+  "workload_queries": 12,
+  "workload_by_column": {
+    "dept": 8,
+    "sale_date": 3,
+    "store_id": 1
+  },
+  "pruning_rate_by_key": {
+    "dept": 0.5833,
+    "sale_date": 0.1771,
+    "store_id": 0.1354,
+    "dept,sale_date": 0.5833,
+    "sale_date,dept": 0.1771
+  },
+  "local_pick": [
+    "dept"
+  ],
+  "answers": {
+    "q01_dept_dairy": [
+      90,
+      3033.75
+    ],
+    "q02_dept_produce": [
+      90,
+      1476.3
+    ],
+    "q03_dept_dairy": [
+      90,
+      3033.75
+    ],
+    "q04_dept_meat": [
+      90,
+      6312.1
+    ],
+    "q05_dept_bakery": [
+      90,
+      2511.0
+    ],
+    "q06_dept_dairy": [
+      90,
+      3033.75
+    ],
+    "q07_dept_frozen": [
+      90,
+      3431.4
+    ],
+    "q08_dept_produce": [
+      90,
+      1476.3
+    ],
+    "q09_week_1": [
+      168,
+      5980.65
+    ],
+    "q10_week_3": [
+      168,
+      6082.9
+    ],
+    "q11_last_5_days": [
+      120,
+      4228.45
+    ],
+    "q12_store_chi02": [
+      240,
+      8579.25
+    ]
+  }
+}
