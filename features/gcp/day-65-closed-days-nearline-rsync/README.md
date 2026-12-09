@@ -21,7 +21,7 @@ nightly job mirrors the local `pos-closed/` folder (`date=D/store=S.csv`) to the
    12 **STANDARD** objects: the rewrites the flag saves;
 5. deletes the bucket (and leftovers of an interrupted run first).
 
-If the runner's gcloud is older than 595.0.0 the run warns and skips without creating anything.
+If the gcloud it finds is older than 595.0.0, `archive_sync.py` warns and skips without creating anything. **Fix-forward (2026-12-08):** the first cloud run found the runner's preinstalled CLI at 591.0.0 and skipped, so [`cloud.sh`](cloud.sh) now fetches CLI 595.0.0 into a temp folder for this day only (same keyless sign-in) and puts it first on `PATH`; the other days keep the runner's gcloud.
 
 ## Why it matters
 Before 595.0.0, `rsync` wrote every object in the bucket's default class. Archiving into a colder class meant either
@@ -50,4 +50,4 @@ Nearline's 30-day minimum on 4.6 KB is a fraction of a millionth of a dollar: ef
 15 closed store-days, 90 POS summary rows, 4610 bytes; per-file MD5s in [`result.json`](result.json).
 
 ## Result (cloud)
-Pending the first run after merge.
+First run (merge of #199): skipped with a warning, "Google Cloud CLI 591.0.0 on the runner has no `gcloud storage rsync --storage-class` yet (added in 595.0.0); nothing was created". Fixed forward in the next PR (see above).
