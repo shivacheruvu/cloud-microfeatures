@@ -46,6 +46,8 @@ def test_sql_inlines_every_bitmap():
     q = ob.bq_sql(rows)
     assert "{uploads}" not in q and q.count("FROM_HEX('") == len(rows)
     assert "BIT_OR(oos)" in q and "BIT_AND(oos)" in q and "BIT_XOR(oos)" in q
+    # BigQuery types a bare NULL as INT64 in UNION ALL (first cloud run failed on it): every NULL is cast
+    assert re.findall(r"(?<!CAST\()NULL(?! AS)", q.split("WITH uploads")[1]) == []
     g = ob.guard_sql(rows)
     hexes = re.findall(r"FROM_HEX\('([0-9a-f]+)'\)", g)
     assert sorted(len(h) for h in hexes) == [6, 8]

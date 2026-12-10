@@ -16,9 +16,10 @@ SELECT 'product' AS kind, sku AS k1, '' AS k2,
 FROM latest
 GROUP BY sku
 UNION ALL
-SELECT 'resend', store, sku, NULL, NULL,
+-- BigQuery types an uncast null literal as INT64 in a set operation, so every null is cast explicitly
+SELECT 'resend', store, sku, CAST(NULL AS STRING), CAST(NULL AS STRING),
        TO_HEX(BIT_XOR(oos)),                  -- version 1 XOR version 2 = the days the recount changed
-       NULL
+       CAST(NULL AS INT64)
 FROM uploads
 WHERE version IN (1, 2)
 GROUP BY store, sku

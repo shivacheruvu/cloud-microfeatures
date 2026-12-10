@@ -63,4 +63,8 @@ cap). Nothing is created, so nothing needs cleaning up.
 `BIT_XOR` of den-02's two uploads: milk changed on 11-11 and 11-30, cranberries on 11-11 and 11-12, pumpkin puree on
 11-10 and 12-04 (6 days, 2 per product, exactly the flipped ones).
 
-**Cloud:** pending the first run after merge.
+**Cloud (2026-12-09):** the first run after #202 merged confirmed the length guard ("BIT_OR with BYTES does not allow
+inputs of different lengths") but the main query failed: `Column 4 in UNION ALL has incompatible types: STRING,
+INT64`. BigQuery types an uncast `NULL` as `INT64` in a set operation (DuckDB doesn't), so the resend branch's empty
+hex columns are now `CAST(NULL AS STRING)` and a test guards against bare nulls. Fixed forward in the next PR; the
+result is recorded after that run.
