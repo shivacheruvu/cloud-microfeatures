@@ -2860,7 +2860,7 @@
         "BYTES",
         "DuckDB"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-66-oos-day-bitmaps",
       "new_feature": {
         "name": "BYTES arguments in BIT_AND, BIT_OR and BIT_XOR aggregate functions (GA)",

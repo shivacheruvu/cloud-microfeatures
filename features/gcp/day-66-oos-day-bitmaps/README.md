@@ -66,5 +66,9 @@ cap). Nothing is created, so nothing needs cleaning up.
 **Cloud (2026-12-09):** the first run after #202 merged confirmed the length guard ("BIT_OR with BYTES does not allow
 inputs of different lengths") but the main query failed: `Column 4 in UNION ALL has incompatible types: STRING,
 INT64`. BigQuery types an uncast `NULL` as `INT64` in a set operation (DuckDB doesn't), so the resend branch's empty
-hex columns are now `CAST(NULL AS STRING)` and a test guards against bare nulls. Fixed forward in the next PR; the
-result is recorded after that run.
+hex columns are now `CAST(NULL AS STRING)` and a test guards against bare nulls. Fixed forward in #203.
+
+**Cloud, second run (after #203 merged): ran and matched.** All 8 product rollups (`BIT_OR`, `BIT_AND`) and 3 resend
+diffs (`BIT_XOR`) from BigQuery equal the local DuckDB and Python answers: the chain-wide egg outage 11-26 to 11-28,
+and the 6 changed resend days. The length guard refused again: "BIT_OR with BYTES does not allow inputs of different
+lengths".
