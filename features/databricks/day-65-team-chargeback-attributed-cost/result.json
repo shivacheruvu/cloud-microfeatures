@@ -1,0 +1,45 @@
+{
+  "engine": "Python model of the documented attribution + DuckDB chargeback.sql (local) / system.billing.attributed_cost on a serverless SQL warehouse (cloud)",
+  "warehouse_dbu_per_hour": 4.0,
+  "billing_periods": 4,
+  "queries": 12,
+  "billed_dbus": 14.0,
+  "attributed_dbus": 4.0809,
+  "unattributed_idle_dbus": 9.9191,
+  "attributed_share": 0.291,
+  "capped_at_one_cluster": [
+    "q01",
+    "q02",
+    "q06",
+    "q10",
+    "q11"
+  ],
+  "teams": [
+    {
+      "team": "supply_chain",
+      "queries": 4,
+      "active_dbus": 1.8543,
+      "charged_dbus": 6.3615
+    },
+    {
+      "team": "finance",
+      "queries": 4,
+      "active_dbus": 1.5324,
+      "charged_dbus": 5.2572
+    },
+    {
+      "team": "merchandising",
+      "queries": 4,
+      "active_dbus": 0.6941,
+      "charged_dbus": 2.3813
+    }
+  ],
+  "charged_total_dbus": 14.0,
+  "split_by_query_count_instead": {
+    "merchandising": 4.6667,
+    "supply_chain": 4.6667,
+    "finance": 4.6667
+  },
+  "illustrative_list_price_per_dbu": 0.7,
+  "headline": "12 tagged queries on a 14.0 DBU morning: 4.0809 DBU attributed (29%), idle spread by share; supply_chain pays 6.3615 DBU"
+}

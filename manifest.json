@@ -2867,6 +2867,31 @@
         "released": "2026-12-09",
         "source": "https://docs.cloud.google.com/release-notes"
       }
+    },
+    {
+      "day": 65,
+      "platform": "databricks",
+      "slug": "day-65-team-chargeback-attributed-cost",
+      "date": "2026-12-09",
+      "title": "Charge the grocery analytics SQL warehouse back to teams with system.billing.attributed_cost",
+      "summary": "Three teams (merchandising, supply chain, finance) share one SQL warehouse and tag their queries with team. A local model of the documented attribution method (split each billing period by task time, cap at one cluster, leave idle time out) fills DuckDB look-alikes of system.billing.usage and attributed_cost, and the docs' full-warehouse chargeback SQL spreads idle time by share so the teams add up to the bill. The cloud run sends one tagged query per team, then reads the real tables for 30 days: attributed must not exceed billed, and the same chargeback SQL reports the split.",
+      "headline": "14 DBU morning, 12 tagged queries: 4.08 DBU attributed (29%), the rest idle; supply chain pays 6.36, finance 5.26, merchandising 2.38 (4.67 each by query count)",
+      "skills": [
+        "Databricks SQL",
+        "System tables",
+        "system.billing.attributed_cost",
+        "system.billing.usage",
+        "Query tags",
+        "Statement Execution API",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-65-team-chargeback-attributed-cost",
+      "new_feature": {
+        "name": "Attributed cost system table system.billing.attributed_cost (Beta)",
+        "released": "2026-12-08",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+      }
     }
   ]
 }
