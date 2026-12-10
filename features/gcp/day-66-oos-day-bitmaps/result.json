@@ -32,5 +32,7 @@
     "product": "Large eggs 12 ct",
     "days": 12
   },
-  "headline": "4 stores x 8 products x 28 days in 4-byte bitmaps: BIT_AND found 1 chain-wide outage (3 days of eggs), BIT_XOR pinned the 6 days a resend changed"
+  "headline": "4 stores x 8 products x 28 days in 4-byte bitmaps: BIT_AND found 1 chain-wide outage (3 days of eggs), BIT_XOR pinned the 6 days a resend changed",
+  "cloud_run": "2026-12-09",
+  "cloud_matched_local": true
 }
