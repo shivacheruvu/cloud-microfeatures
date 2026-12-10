@@ -2844,6 +2844,29 @@
         "released": "2026-12-07",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 66,
+      "platform": "gcp",
+      "slug": "day-66-oos-day-bitmaps",
+      "date": "2026-12-09",
+      "title": "Out-of-stock day bitmaps rolled up across stores with BIT_OR / BIT_AND / BIT_XOR on BYTES",
+      "summary": "Each store sends a 4-byte bitmap per product, one bit per day of a 28-day window, set when the product was out of stock. One BigQuery query rolls 4 stores x 8 products up per product: BIT_OR gives the days any store was out, BIT_AND the days every store was out (a supplier outage), and BIT_XOR of a resent bitmap with the original gives exactly the days the recount changed. Every hex result must equal the local DuckDB (BIT strings) and plain Python answer; a guard query checks that bitmaps of different lengths are refused.",
+      "headline": "4 stores x 8 products x 28 days in 4-byte bitmaps: BIT_AND found the one chain-wide outage (eggs, 11-26 to 11-28), BIT_XOR pinned the 6 days a resend changed",
+      "skills": [
+        "BigQuery",
+        "GoogleSQL aggregate functions",
+        "BIT_OR / BIT_AND / BIT_XOR",
+        "BYTES",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-66-oos-day-bitmaps",
+      "new_feature": {
+        "name": "BYTES arguments in BIT_AND, BIT_OR and BIT_XOR aggregate functions (GA)",
+        "released": "2026-12-09",
+        "source": "https://docs.cloud.google.com/release-notes"
+      }
     }
   ]
 }
