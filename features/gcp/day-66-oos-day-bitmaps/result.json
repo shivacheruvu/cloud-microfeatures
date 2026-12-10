@@ -1,0 +1,36 @@
+{
+  "engine": "DuckDB BIT strings + plain Python sets (local) / BigQuery BIT_OR, BIT_AND, BIT_XOR on BYTES (cloud)",
+  "stores": 4,
+  "products": 8,
+  "window_days": 28,
+  "bitmap_bytes": 4,
+  "window": "2026-11-09 .. 2026-12-06",
+  "store_product_days_out": 64,
+  "chain_wide_outages": {
+    "EG-12": [
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28"
+    ]
+  },
+  "resend_changed_days": {
+    "den-02/CR-12": [
+      "2026-11-11",
+      "2026-11-12"
+    ],
+    "den-02/MK-1G": [
+      "2026-11-11",
+      "2026-11-30"
+    ],
+    "den-02/PM-15": [
+      "2026-11-10",
+      "2026-12-04"
+    ]
+  },
+  "most_days_with_a_store_out": {
+    "sku": "EG-12",
+    "product": "Large eggs 12 ct",
+    "days": 12
+  },
+  "headline": "4 stores x 8 products x 28 days in 4-byte bitmaps: BIT_AND found 1 chain-wide outage (3 days of eggs), BIT_XOR pinned the 6 days a resend changed"
+}
