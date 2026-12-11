@@ -2892,6 +2892,30 @@
         "released": "2026-12-08",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 67,
+      "platform": "gcp",
+      "slug": "day-67-loyalty-card-fpe",
+      "date": "2026-12-10",
+      "title": "Loyalty card numbers as 10-digit FPE tokens, joined across POS and online orders",
+      "summary": "Two channels key on the 10-digit loyalty card number. One BigQuery script tokenizes every card with SAFE.FPE_ENCRYPT (FF1, fresh raw test keyset), so the analytics part counts members per channel and joins the channels on tokens only, while the column stays a 10-digit number. FPE_DECRYPT gives back every card, a legacy 9-digit card is refused with NULL, and a second tweak gives unrelated tokens. Every number must equal the local answer: DuckDB on the real numbers and a pure-Python FF1 (checked against the NIST SP 800-38G samples) on tokens.",
+      "headline": "30 POS + 17 online members joined on 10-digit FPE tokens: 11 cross-channel shoppers, $12,040.29, same as on the real numbers; 160/160 tokens decrypt back, 1 legacy card refused",
+      "skills": [
+        "BigQuery",
+        "FPE_ENCRYPT / FPE_DECRYPT",
+        "KEYS.NEW_KEYSET",
+        "BigQuery scripting",
+        "FF1 (NIST SP 800-38G)",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-67-loyalty-card-fpe",
+      "new_feature": {
+        "name": "Format-preserving encryption (FPE) functions FPE_ENCRYPT / FPE_DECRYPT in BigQuery (GA)",
+        "released": "2026-12-09",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }

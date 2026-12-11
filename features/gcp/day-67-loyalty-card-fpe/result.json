@@ -1,0 +1,21 @@
+{
+  "engine": "DuckDB on real card numbers + Python FF1 tokens (local) / BigQuery FPE_ENCRYPT, FPE_DECRYPT (cloud)",
+  "pos_rows": 160,
+  "online_rows": 61,
+  "pos_cards": 30,
+  "online_cards": 17,
+  "cross_channel_cards": 11,
+  "cross_channel_spend_cents": 1204029,
+  "top_cross_channel_spend_cents": 161793,
+  "rejected_rows": 1,
+  "bad_format_tokens": 0,
+  "unchanged_tokens": 0,
+  "roundtrip_failures": 0,
+  "distinct_token_gap": 0,
+  "tweak_collisions": 0,
+  "example": {
+    "card": "0785215919",
+    "token_with_nist_sample_key": "5005738672"
+  },
+  "headline": "30 POS + 17 online loyalty members joined on 10-digit FPE tokens: 11 cross-channel shoppers spent $12,040.29, same as on the real numbers; all 160 tokens decrypt back, 1 legacy 9-digit card refused"
+}
