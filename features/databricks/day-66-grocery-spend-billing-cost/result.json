@@ -1,0 +1,46 @@
+{
+  "engine": "DuckDB look-alike system.billing.cost + usage and plain Python (local) / system.billing.cost on a serverless SQL warehouse (cloud)",
+  "cost_rows": 18,
+  "usage_records": 10,
+  "months": [
+    {
+      "month": "2026-10-01",
+      "list_usd": 58.59,
+      "effective_usd": 42.18,
+      "add_on_usd": 2.87,
+      "originals_only_usd": 42.18
+    },
+    {
+      "month": "2026-11-01",
+      "list_usd": 63.95,
+      "effective_usd": 57.55,
+      "add_on_usd": 3.5,
+      "originals_only_usd": 59.72
+    }
+  ],
+  "teams": [
+    {
+      "team": "supply_chain",
+      "list_usd": 60.38,
+      "effective_usd": 48.83
+    },
+    {
+      "team": "merchandising",
+      "list_usd": 38.36,
+      "effective_usd": 31.0
+    },
+    {
+      "team": "finance",
+      "list_usd": 23.8,
+      "effective_usd": 19.91
+    }
+  ],
+  "discounted_rows": 18,
+  "compound_mismatches": 0,
+  "additive_mismatches": 7,
+  "list_usd": 122.54,
+  "effective_usd": 99.73,
+  "saved_usd": 22.81,
+  "originals_only_overcount_usd": 2.17,
+  "headline": "Oct-Nov: $122.54 at list, $99.73 after compounding discounts; summing only ORIGINAL rows would over-count $2.17, additive discount math is wrong on 7 of 18 rows"
+}

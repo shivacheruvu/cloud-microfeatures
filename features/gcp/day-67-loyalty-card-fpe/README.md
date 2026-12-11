@@ -65,3 +65,9 @@ Up to 7 small queries over inlined literals (probes, guard, main script): 0 byte
 | Equal tokens under the partner tweak | 0 of 30 |
 
 Example with the public NIST sample key: card `0785215919` (leading zero kept) -> token `5005738672`.
+
+**Cloud, first run (after #205 merged): failed, fixed forward.** None of the five guessed keyset forms was accepted,
+but BigQuery named the signature: `KEYS.NEW_KEYSET(STRING, metadata => STRING)` (radix and input length go in a
+`metadata` string, not as positional or named arguments of their own). The candidates are now `'FPE_FF1'` with
+`metadata =>` a JSON object (numbers, then strings), then two key=value spellings; refusal messages are now kept
+whole (the first run cut them to their last 240 characters). Fixed forward in the next PR.
