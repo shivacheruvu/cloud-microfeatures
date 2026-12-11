@@ -2909,7 +2909,7 @@
         "FF1 (NIST SP 800-38G)",
         "DuckDB"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-67-loyalty-card-fpe",
       "new_feature": {
         "name": "Format-preserving encryption (FPE) functions FPE_ENCRYPT / FPE_DECRYPT in BigQuery (GA)",

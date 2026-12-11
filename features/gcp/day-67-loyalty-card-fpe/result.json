@@ -17,5 +17,8 @@
     "card": "0785215919",
     "token_with_nist_sample_key": "5005738672"
   },
-  "headline": "30 POS + 17 online loyalty members joined on 10-digit FPE tokens: 11 cross-channel shoppers spent $12,040.29, same as on the real numbers; all 160 tokens decrypt back, 1 legacy 9-digit card refused"
+  "headline": "30 POS + 17 online loyalty members joined on 10-digit FPE tokens: 11 cross-channel shoppers spent $12,040.29, same as on the real numbers; all 160 tokens decrypt back, 1 legacy 9-digit card refused",
+  "cloud_run": "2026-12-10",
+  "cloud_matched_local": true,
+  "cloud_keyset": "KEYS.NEW_KEYSET('FPE_FF1', metadata => '{\"radix\": 10, \"input_length\": 10}')"
 }

@@ -78,3 +78,10 @@ accepted a keyset form and answered, and the compare step then crashed on `impor
 installs no Python packages). `--compare` now checks against a plain-Python reference (a test asserts it equals the
 DuckDB answer and that `--compare` works with `duckdb` and `cryptography` missing), and the accepted keyset form is
 announced before the compare, with an error annotation if the compare fails.
+
+**Cloud, third run (after #207 merged): ran and matched.** The first keyset form was accepted:
+`KEYS.NEW_KEYSET('FPE_FF1', metadata => '{"radix": 10, "input_length": 10}')`. All 13 numbers from BigQuery equal
+the local answer: 30 POS and 17 online members joined on 10-digit tokens give 11 cross-channel shoppers and
+$12,040.29; all 160 tokens decrypt back, none equals its card, the 9-digit legacy card is refused by
+`SAFE.FPE_ENCRYPT`, and the partner tweak gives 0 equal tokens. The 5-digit guard was refused, but its message was
+hidden behind a bq warning line; `cloud.sh` now drops warning lines before quoting an error (follow-up PR).
