@@ -15,7 +15,7 @@ bqq() {  # SQL goes in on stdin: as an argument, a leading "--" comment would be
     < "$SQL" >"$OUT" 2>"$ERR"
 }
 msg() {  # the BigQuery error text without the "Error processing job '<id>':" prefix, first 340 characters
-  (cat "$ERR"; cat "$OUT") | tr -d '\n' | sed -E -e "s/.*Error processing job '[^']*': *//" -e 's/^[^A-Za-z]*//' \
+  (cat "$ERR"; cat "$OUT") | grep -viE 'warn' | tr -d '\n' | sed -E -e "s/.*Error processing job '[^']*': *//" -e 's/^[^A-Za-z]*//' \
     | redact 100000 | head -c 340
 }
 
