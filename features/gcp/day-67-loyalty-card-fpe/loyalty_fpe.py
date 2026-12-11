@@ -32,14 +32,16 @@ HERE = Path(__file__).resolve().parent
 TWEAK, OTHER_TWEAK = b"loyalty-card", b"partner-feed"
 LEGACY_CARD = "770012345"   # 9 digits: an old card format FPE (input_length 10) must refuse
 
-# The FPE reference page could not be read from this run, only the concepts page ("a wrapped FPE_FF1 keyset
-# (radix = 10, input_length = 6)"; the radix/length check is "raised at keyset creation"). cloud.sh tries these in order
-# with a one-row probe and uses the first that BigQuery accepts; each refusal's message is reported.
+# The FPE reference page could not be read from the first run, only the concepts page ("a wrapped FPE_FF1 keyset
+# (radix = 10, input_length = 6)"; the radix/length check is "raised at keyset creation"). The first cloud run
+# (2026-12-10) refused five guesses and BigQuery named the signature: KEYS.NEW_KEYSET(STRING, metadata => STRING).
+# cloud.sh tries these metadata formats in order with a one-row probe and uses the first that BigQuery accepts; each
+# refusal's message is reported. The last one (no metadata) is only there for its error message.
 KEYSETS = [
-    "KEYS.NEW_KEYSET('FPE_FF1', radix => {r}, input_length => {n})",
-    "KEYS.NEW_KEYSET('FPE_FF1', {r}, {n})",
-    "KEYS.NEW_KEYSET('FPE_FF1', JSON '{{\"radix\": {r}, \"input_length\": {n}}}')",
-    "KEYS.NEW_KEYSET('FPE_FF1_RADIX_{r}_INPUT_LENGTH_{n}')",
+    "KEYS.NEW_KEYSET('FPE_FF1', metadata => '{{\"radix\": {r}, \"input_length\": {n}}}')",
+    "KEYS.NEW_KEYSET('FPE_FF1', metadata => '{{\"radix\": \"{r}\", \"input_length\": \"{n}\"}}')",
+    "KEYS.NEW_KEYSET('FPE_FF1', metadata => 'radix={r},input_length={n}')",
+    "KEYS.NEW_KEYSET('FPE_FF1', metadata => 'radix: {r}, input_length: {n}')",
     "KEYS.NEW_KEYSET('FPE_FF1')",
 ]
 

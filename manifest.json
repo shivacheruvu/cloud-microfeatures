@@ -2916,6 +2916,30 @@
         "released": "2026-12-09",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
       }
+    },
+    {
+      "day": 66,
+      "platform": "databricks",
+      "slug": "day-66-grocery-spend-billing-cost",
+      "date": "2026-12-10",
+      "title": "Grocery platform spend per month and team in dollars after discounts, from system.billing.cost",
+      "summary": "Three read-only queries on the new cost system table: list vs effective cost per month (add-on rows and retraction/restatement corrections included), effective cost per team tag joined to system.billing.usage, and a check that every discounted row follows effective = list x (1 - Promotional) x (1 - Contractual). Locally, DuckDB look-alike tables with a compounding promo + contract discount, an enhanced-security add-on and one restated jobs record show the traps: ORIGINAL-only sums over-count, additive discounts are wrong. The cloud run reads the real table for 60 days.",
+      "headline": "Oct-Nov: $122.54 at list, $99.73 after compounding discounts; ORIGINAL-only rows over-count $2.17, additive discount math wrong on 7 of 18 rows",
+      "skills": [
+        "Databricks SQL",
+        "System tables",
+        "system.billing.cost",
+        "system.billing.usage",
+        "Statement Execution API",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-66-grocery-spend-billing-cost",
+      "new_feature": {
+        "name": "Cost system table system.billing.cost (Beta)",
+        "released": "2026-12-04",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+      }
     }
   ]
 }

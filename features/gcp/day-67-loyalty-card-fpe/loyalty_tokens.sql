@@ -1,4 +1,4 @@
-DECLARE ks BYTES DEFAULT KEYS.NEW_KEYSET('FPE_FF1', radix => 10, input_length => 10);
+DECLARE ks BYTES DEFAULT KEYS.NEW_KEYSET('FPE_FF1', metadata => '{"radix": 10, "input_length": 10}');
 CREATE TEMP FUNCTION to_digits(s STRING) AS (
   ARRAY(SELECT CAST(c AS INT64) FROM UNNEST(SPLIT(s, '')) AS c WITH OFFSET o ORDER BY o));
 CREATE TEMP FUNCTION from_digits(a ARRAY<INT64>) AS (

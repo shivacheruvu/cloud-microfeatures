@@ -14,11 +14,9 @@ bqq() {  # SQL goes in on stdin: as an argument, a leading "--" comment would be
   bq --quiet --location=US --format=json query --nouse_legacy_sql --maximum_bytes_billed=20971520 --max_rows=100 \
     < "$SQL" >"$OUT" 2>"$ERR"
 }
-msg() {
-  local m
-  m=$( (tail -c 500 "$ERR"; tail -c 500 "$OUT") | grep -oE '(No matching|Invalid|Unrecognized|Function|FPE|KEYS|[Ee]rror)[^"]{0,220}' | tail -1 | redact 240)
-  [ -n "$m" ] || m=$( (tail -c 240 "$ERR"; tail -c 240 "$OUT") | redact 240)
-  echo "$m"
+msg() {  # the BigQuery error text without the "Error processing job '<id>':" prefix, first 340 characters
+  (cat "$ERR"; cat "$OUT") | tr -d '\n' | sed -E -e "s/.*Error processing job '[^']*': *//" -e 's/^[^A-Za-z]*//' \
+    | redact 100000 | head -c 340
 }
 
 # 1. find the keyset form BigQuery accepts (one-row FPE_ENCRYPT probe per candidate)
@@ -29,7 +27,7 @@ for i in $(seq 0 $((n - 1))); do
   tried="$tried [#$i] $(msg)"
 done
 if [ -z "$pick" ]; then
-  echo "::error title=Day 67 no FPE keyset form accepted::$(echo "$tried" | tail -c 900)"
+  echo "::error title=Day 67 no FPE keyset form accepted::$(echo "$tried" | head -c 1800)"
   exit 1
 fi
 form=$(python loyalty_fpe.py --keysets | sed -n "$((pick + 1))p")
@@ -47,7 +45,7 @@ python loyalty_fpe.py --sql "$pick" > "$SQL"
 for wait in 10 30 0; do
   if bqq; then
     python loyalty_fpe.py --compare "$OUT" || exit 1
-    echo "::notice title=Day 67 keyset form::accepted: ${form//\'/}; earlier forms refused:$(echo "${tried:- none}" | tail -c 300). Guard: $(echo "$guard" | tail -c 300)"
+    echo "::notice title=Day 67 keyset form::accepted: ${form//\'/}; earlier forms refused:$(echo "${tried:- none}" | head -c 900). Guard: $(echo "$guard" | tail -c 300)"
     exit 0
   fi
   if [ "$wait" = 0 ] || ! grep -qiE "internal error|transient|backendError" "$OUT" "$ERR"; then break; fi

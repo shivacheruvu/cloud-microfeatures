@@ -51,7 +51,8 @@ def test_sql_shape():
     assert q.count("STRUCT('") == len(lf.make_data()["pos"]) + len(lf.make_data()["online"])
     assert "SAFE.FPE_ENCRYPT(ks" in q and "FPE_DECRYPT(ks" in q and q.startswith("DECLARE ks BYTES DEFAULT KEYS.")
     assert all(m in q for m in lf.METRICS)
-    assert "input_length => 5" in lf.guard_sql(0) and "input_length => 10" in lf.probe_sql(0)
+    assert '"input_length": 5}' in lf.guard_sql(0) and '"input_length": 10}' in lf.probe_sql(0)
+    assert "metadata => '{\"radix\": 10" in q
     assert len(set(lf.keyset_expr(i) for i in range(len(lf.KEYSETS)))) == len(lf.KEYSETS)
 
 
