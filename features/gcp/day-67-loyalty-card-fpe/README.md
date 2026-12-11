@@ -71,3 +71,10 @@ but BigQuery named the signature: `KEYS.NEW_KEYSET(STRING, metadata => STRING)` 
 `metadata` string, not as positional or named arguments of their own). The candidates are now `'FPE_FF1'` with
 `metadata =>` a JSON object (numbers, then strings), then two key=value spellings; refusal messages are now kept
 whole (the first run cut them to their last 240 characters). Fixed forward in the next PR.
+
+**Cloud, second run (after #206 merged): failed without an annotation, fixed forward.** The job reported only
+"day-67 failed": the probes and the main script no longer stopped with an error annotation, so BigQuery most likely
+accepted a keyset form and answered, and the compare step then crashed on `import duckdb` (the Google Cloud job
+installs no Python packages). `--compare` now checks against a plain-Python reference (a test asserts it equals the
+DuckDB answer and that `--compare` works with `duckdb` and `cryptography` missing), and the accepted keyset form is
+announced before the compare, with an error annotation if the compare fails.

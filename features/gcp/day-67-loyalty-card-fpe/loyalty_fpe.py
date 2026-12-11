@@ -157,6 +157,21 @@ def plaintext_answer(data: dict) -> dict:
     return dict(zip(METRICS, vals))
 
 
+def python_answer(data: dict) -> dict:
+    """The reference again in plain Python (no DuckDB): the cloud job has neither duckdb nor cryptography installed."""
+    valid = lambda c: len(c) == 10 and c.isdigit()   # noqa: E731
+    p, o = {}, {}
+    for c, a in data["pos"]:
+        p[c] = p.get(c, 0) + a
+    for c, a in data["online"]:
+        if valid(c):
+            o[c] = o.get(c, 0) + a
+    both = [p[c] + o[c] for c in p.keys() & o.keys()]
+    vals = [len(data["pos"]), len(data["online"]), len(p), len(o), len(both), sum(both), max(both),
+            sum(not valid(c) for c, _ in data["online"]), 0, 0, 0, 0, 0]
+    return dict(zip(METRICS, vals))
+
+
 def token_answer(data: dict, key: bytes) -> dict:
     """The same numbers computed only from FF1 tokens (what the analysts DO see), in plain Python."""
     pos = [(fpe_token(key, c), a, c) for c, a in data["pos"]]
@@ -290,10 +305,10 @@ def main(*argv: str) -> int:
     elif argv[:1] == ("--compare",) and len(argv) > 1:
         try:
             row = read_bq_json(argv[1])[-1]
-        except (ValueError, OSError) as e:
+        except (ValueError, OSError, IndexError) as e:
             print(f"::error title=Day 67 unreadable BigQuery output::{e!r}"[:500])
             return 1
-        local = plaintext_answer(data)
+        local = python_answer(data)
         errs = compare(row, local)
         for e in errs[:10]:
             print(f"::error title=Day 67 FPE result differs from local::{e[:400]}")

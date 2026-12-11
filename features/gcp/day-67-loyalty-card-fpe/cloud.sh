@@ -44,9 +44,10 @@ fi
 python loyalty_fpe.py --sql "$pick" > "$SQL"
 for wait in 10 30 0; do
   if bqq; then
-    python loyalty_fpe.py --compare "$OUT" || exit 1
     echo "::notice title=Day 67 keyset form::accepted: ${form//\'/}; earlier forms refused:$(echo "${tried:- none}" | head -c 900). Guard: $(echo "$guard" | tail -c 300)"
-    exit 0
+    python loyalty_fpe.py --compare "$OUT" && exit 0
+    echo "::error title=Day 67 compare step failed::the BigQuery script ran; the local comparison did not pass (see above)"
+    exit 1
   fi
   if [ "$wait" = 0 ] || ! grep -qiE "internal error|transient|backendError" "$OUT" "$ERR"; then break; fi
   echo "::warning title=BigQuery transient error::retrying in ${wait}s"; sleep "$wait"

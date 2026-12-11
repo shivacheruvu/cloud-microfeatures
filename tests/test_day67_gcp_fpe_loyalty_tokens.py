@@ -41,6 +41,7 @@ def test_tokens_answer_equals_plaintext_answer():
     data = lf.make_data()
     local = lf.plaintext_answer(data)
     assert lf.token_answer(data, KEY) == local
+    assert lf.python_answer(data) == local          # what --compare uses in the cloud job (no duckdb there)
     assert local["cross_channel_cards"] > 0 and local["rejected_rows"] == 1
     assert any(c.startswith("0") for c, _ in data["pos"])
     assert lf.fpe_token(KEY, lf.LEGACY_CARD) is None
@@ -61,6 +62,23 @@ def _bq(local, **over):
     row["leading_zero_token"] = "0912345678"
     row.update(over)
     return row
+
+
+def test_compare_needs_no_duckdb(tmp_path, monkeypatch, capsys):
+    # the gcp job installs nothing: --compare must not import duckdb (the 2026-12-10 cloud run crashed on it)
+    import builtins
+    real = builtins.__import__
+
+    def no_duckdb(name, *a, **k):
+        if name in ("duckdb", "cryptography") or name.startswith("cryptography."):
+            raise ImportError(name)
+        return real(name, *a, **k)
+    local = lf.python_answer(lf.make_data())
+    out = tmp_path / "out.json"
+    out.write_text(json.dumps([_bq(local)]))
+    monkeypatch.setattr(builtins, "__import__", no_duckdb)
+    assert lf.main("--compare", str(out)) == 0
+    assert "::notice" in capsys.readouterr().out
 
 
 def test_compare_accepts_matching(tmp_path, capsys):
