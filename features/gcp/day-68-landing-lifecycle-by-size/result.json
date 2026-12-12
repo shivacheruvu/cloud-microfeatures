@@ -1,0 +1,56 @@
+{
+  "engine": "Python plan (local) / Cloud Storage JSON API bucket lifecycle with size conditions (cloud)",
+  "objects": 21,
+  "bytes": 1469665,
+  "by_prefix": {
+    "scans/": 9,
+    "snapshots/": 5,
+    "images/": 7
+  },
+  "rules": [
+    {
+      "rule": "delete broken scan exports",
+      "action": "Delete",
+      "size_above": null,
+      "size_below": 64,
+      "matched": 2,
+      "age_only_would_match": 9,
+      "objects": [
+        "2026-12-06/chi03.csv",
+        "2026-12-07/chi03.csv"
+      ]
+    },
+    {
+      "rule": "large snapshots to Nearline",
+      "action": "NEARLINE",
+      "size_above": 131072,
+      "size_below": null,
+      "matched": 2,
+      "age_only_would_match": 5,
+      "objects": [
+        "off-2026-12-04.jsonl",
+        "off-2026-12-05.jsonl"
+      ]
+    },
+    {
+      "rule": "web-size photos to Coldline",
+      "action": "COLDLINE",
+      "size_above": 16384,
+      "size_below": 262144,
+      "matched": 2,
+      "age_only_would_match": 7,
+      "objects": [
+        "photo-0004.jpg",
+        "photo-0005.jpg"
+      ]
+    }
+  ],
+  "boundary_objects_kept": [
+    "images/photo-0003.jpg",
+    "images/photo-0006.jpg",
+    "scans/2026-12-05/chi03.csv",
+    "snapshots/off-2026-12-03.jsonl"
+  ],
+  "age_only_good_scans_deleted": 6,
+  "small_transitions_avoided": 8
+}
