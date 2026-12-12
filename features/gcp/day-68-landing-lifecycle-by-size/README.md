@@ -55,4 +55,7 @@ themselves are free; nothing is kept.
 The size conditions avoid **8 pointless small-object transitions** and keep all good exports; the four objects
 exactly on a threshold (64 B, 16 KiB, 128 KiB, 256 KiB) are not selected.
 
-**Cloud:** see the daily report.
+**Cloud (2026-12-11, merge of #209): ran and matched.** The rules were stored unchanged, the 21 objects' sizes and
+MD5s equal local, and each rule selects the planned 2 / 2 / 2 objects from the service's own sizes. A size condition
+on `AbortIncompleteMultipartUpload` was refused ("age_days, matches_prefix, and matches_suffix conditions are the
+only ones allowed") and `sizeAboveBytes` above 5 TiB was refused ("cannot exceed GCS maximum object size limit").

@@ -2955,12 +2955,36 @@
         "sizeAboveBytes / sizeBelowBytes",
         "Cloud Storage JSON API"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-68-landing-lifecycle-by-size",
       "new_feature": {
         "name": "Cloud Storage lifecycle conditions sizeAboveBytes and sizeBelowBytes",
         "released": "2026-07-20",
         "source": "https://docs.cloud.google.com/storage/docs/release-notes"
+      }
+    },
+    {
+      "day": 67,
+      "platform": "databricks",
+      "slug": "day-67-store-manager-view-abac",
+      "date": "2026-12-11",
+      "title": "Store-manager sales view protected by ABAC policies on views",
+      "summary": "A store-manager view of completed POS sales gets its own ABAC policies, matched by governed tags on view columns: loyalty cards masked to the last 4 digits and cashier IDs pseudonymised with a stable hash. The base table keeps its own row filter hiding the training store, and a query through the view applies both layers. A local policy compiler runs the same definitions in DuckDB and plain Python checks every number; the cloud run creates tags, objects and policies, reads through the view and the table, and drops everything.",
+      "headline": "View: 15 of 24 sales (training store and voids gone), cards masked, cashiers pseudonymised but countable; 3 layered policies (limit 5), base table still clear",
+      "skills": [
+        "Unity Catalog",
+        "ABAC policies",
+        "Governed tags",
+        "Row filters and column masks",
+        "Views",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-67-store-manager-view-abac",
+      "new_feature": {
+        "name": "ABAC on views: row filter and column mask policies attached to views (GA)",
+        "released": "2026-12-08",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
     }
   ]

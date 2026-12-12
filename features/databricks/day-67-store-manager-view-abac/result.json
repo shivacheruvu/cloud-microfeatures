@@ -1,0 +1,50 @@
+{
+  "engine": "DuckDB policy compiler and plain Python (local) / Unity Catalog ABAC policies on a view, serverless SQL warehouse (cloud)",
+  "sales_rows": 24,
+  "stores": 4,
+  "training_rows": 6,
+  "voids": 3,
+  "base_table": {
+    "rows": 18,
+    "usd": 995.79,
+    "policies": 1
+  },
+  "view": {
+    "rows": 15,
+    "usd": 879.55,
+    "policies": 3,
+    "cards_masked": true,
+    "cashiers_per_store": {
+      "CHI01": 2,
+      "CHI02": 2,
+      "EVN01": 2
+    }
+  },
+  "view_report": [
+    {
+      "store_id": "CHI01",
+      "sales": 6,
+      "usd": 320.22,
+      "cashiers": 2,
+      "first_card": "******0461",
+      "first_cashier": "69050a4187"
+    },
+    {
+      "store_id": "CHI02",
+      "sales": 5,
+      "usd": 342.98,
+      "cashiers": 2,
+      "first_card": "******0056",
+      "first_cashier": "4ba60d18bd"
+    },
+    {
+      "store_id": "EVN01",
+      "sales": 4,
+      "usd": 216.35,
+      "cashiers": 2,
+      "first_card": "******1271",
+      "first_cashier": "00d22f7dc6"
+    }
+  ],
+  "headline": "View: 15 of 24 sales (training store and voids gone), cards masked, cashiers pseudonymised; 3 layered policies (limit 5)"
+}
