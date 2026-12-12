@@ -2940,6 +2940,28 @@
         "released": "2026-12-04",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 68,
+      "platform": "gcp",
+      "slug": "day-68-landing-lifecycle-by-size",
+      "date": "2026-12-11",
+      "title": "Landing-bucket lifecycle rules by object size",
+      "summary": "Three lifecycle rules for the grocery landing bucket that age and name alone can't express: delete scan exports smaller than 64 bytes (aborted uploads), move Open Food Facts snapshots larger than 128 KiB to Nearline, and move web-size photos between 16 and 256 KiB to Coldline. The cloud run sets them on a short-lived bucket with 21 objects, requires the rules to come back unchanged and each rule's selection from the service's own object sizes to equal the local plan, and checks two documented limits are refused.",
+      "headline": "Size conditions select 2 broken exports (age-only: all 9, deleting 6 good ones), 2 of 5 snapshots and 2 of 7 photos; 8 small-object transitions avoided, 4 threshold-exact objects left alone",
+      "skills": [
+        "Cloud Storage",
+        "Object Lifecycle Management",
+        "sizeAboveBytes / sizeBelowBytes",
+        "Cloud Storage JSON API"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-68-landing-lifecycle-by-size",
+      "new_feature": {
+        "name": "Cloud Storage lifecycle conditions sizeAboveBytes and sizeBelowBytes",
+        "released": "2026-07-20",
+        "source": "https://docs.cloud.google.com/storage/docs/release-notes"
+      }
     }
   ]
 }

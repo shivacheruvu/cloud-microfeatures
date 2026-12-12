@@ -1,0 +1,52 @@
+{
+  "rule": [
+    {
+      "action": {
+        "type": "Delete"
+      },
+      "condition": {
+        "age": 1,
+        "matchesPrefix": [
+          "scans/"
+        ],
+        "matchesSuffix": [
+          ".csv"
+        ],
+        "sizeBelowBytes": 64
+      }
+    },
+    {
+      "action": {
+        "type": "SetStorageClass",
+        "storageClass": "NEARLINE"
+      },
+      "condition": {
+        "age": 30,
+        "matchesPrefix": [
+          "snapshots/"
+        ],
+        "matchesStorageClass": [
+          "STANDARD"
+        ],
+        "sizeAboveBytes": 131072
+      }
+    },
+    {
+      "action": {
+        "type": "SetStorageClass",
+        "storageClass": "COLDLINE"
+      },
+      "condition": {
+        "age": 90,
+        "matchesPrefix": [
+          "images/"
+        ],
+        "matchesStorageClass": [
+          "STANDARD"
+        ],
+        "sizeAboveBytes": 16384,
+        "sizeBelowBytes": 262144
+      }
+    }
+  ]
+}
