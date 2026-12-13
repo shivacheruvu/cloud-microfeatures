@@ -48,3 +48,7 @@ About 500 REST calls, no compute: $0. Nothing is kept (secrets and schema are de
 6 of 6 steps ok: 150 secrets in one schema (50 past the old limit), listed in 2 pages of up to 100 without values,
 1 value verified by hash, 30 rotated, duplicate refused, 150 deleted. Old limit: 100 created, 50 refused, 20 of 30
 stores covered.
+
+**Cloud (2026-12-13, merge of #212): ran and matched on its first run**, with no compute: 150 secrets in one schema
+(50 past the old limit), listed in 2 pages without values, a value read back and matched by hash, 30 rotated, the
+duplicate refused and everything deleted, all equal to local.

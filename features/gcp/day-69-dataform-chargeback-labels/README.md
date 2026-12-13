@@ -62,3 +62,7 @@ equalled the plan, the `goog-` key was refused at compile ("key cannot start wit
 (table + assertion jobs, 30 MiB billed), merchandising 1 (10 MiB), platform 1, grocery-analytics 1. No `dataform_*`
 system labels (those are added only when Dataform runs inside Google Cloud). The final row comparison then stopped
 because DuckDB isn't preinstalled in the gcp job; `cloud.sh` now installs it before that step.
+
+**Cloud (2026-12-13, merge of #212): ran and matched end to end.** Same labels result (8 jobs, 4 label sets = plan,
+`goog-` refused), and the four models' rows in BigQuery equal DuckDB: basket_lines 27, store_daily_sales 6,
+aisle_mix 10, store_leaderboard 3.
