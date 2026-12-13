@@ -2986,6 +2986,29 @@
         "released": "2026-12-08",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 69,
+      "platform": "gcp",
+      "slug": "day-69-dataform-chargeback-labels",
+      "date": "2026-12-12",
+      "title": "Chargeback labels on every BigQuery job of a Dataform pipeline",
+      "summary": "A four-model grocery Dataform pipeline (POS basket lines, store daily sales with assertions, aisle mix, a store leaderboard view) labels every BigQuery job it runs: project-wide defaultJobLabels plus per-action jobLabels that set the team and cost center, with built-in assertions inheriting their table's labels. A local plan merges the labels like Dataform and must equal the real CLI's compile output; the cloud run executes the project with the open-source Dataform CLI, reads the jobs back from INFORMATION_SCHEMA.JOBS_BY_USER and requires the planned label sets on every job and the models' rows to equal DuckDB.",
+      "headline": "6 actions, 4 label sets: store-ops 3 (table + 2 assertions inherit), platform 1, merchandising 1, defaults-only 1; 3 stores, $217.51 revenue",
+      "skills": [
+        "Dataform",
+        "BigQuery job labels",
+        "INFORMATION_SCHEMA.JOBS_BY_USER",
+        "Dataform CLI",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-69-dataform-chargeback-labels",
+      "new_feature": {
+        "name": "Custom BigQuery job labels in Dataform (defaultJobLabels / jobLabels, Dataform core 3.1.3+, GA)",
+        "released": "2026-12-04",
+        "source": "https://docs.cloud.google.com/release-notes"
+      }
     }
   ]
 }

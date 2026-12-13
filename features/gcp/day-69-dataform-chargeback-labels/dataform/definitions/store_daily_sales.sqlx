@@ -1,0 +1,19 @@
+config {
+  "type": "table",
+  "description": "Baskets, units and revenue per store and day, for store operations.",
+  "jobLabels": {"team": "store-ops", "cost_center": "store-ops"},
+  "assertions": {
+    "uniqueKey": ["store_id", "sale_date"],
+    "nonNull": ["store_id", "sale_date", "revenue_cents"],
+    "rowConditions": ["units > 0"]
+  }
+}
+
+SELECT
+  store_id,
+  sale_date,
+  COUNT(DISTINCT basket_id) AS baskets,
+  SUM(qty) AS units,
+  SUM(qty * price_cents) AS revenue_cents
+FROM ${ref("basket_lines")}
+GROUP BY store_id, sale_date

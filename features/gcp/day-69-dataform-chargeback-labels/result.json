@@ -1,0 +1,143 @@
+{
+  "engine": "DuckDB + label plan (local) / Dataform CLI on BigQuery, labels read from JOBS_BY_USER (cloud)",
+  "dataform_core": "3.2.1",
+  "default_job_labels": {
+    "program": "cloud-microfeatures",
+    "feature_day": "69",
+    "cost_center": "grocery-analytics"
+  },
+  "actions": [
+    {
+      "action": "aisle_mix",
+      "kind": "table",
+      "cost_center": "merchandising",
+      "team": "merch"
+    },
+    {
+      "action": "basket_lines",
+      "kind": "table",
+      "cost_center": "platform",
+      "team": "data-eng"
+    },
+    {
+      "action": "grocery_marts_store_daily_sales_assertions_rowConditions",
+      "kind": "assertion",
+      "cost_center": "store-ops",
+      "team": "store-ops"
+    },
+    {
+      "action": "grocery_marts_store_daily_sales_assertions_uniqueKey_0",
+      "kind": "assertion",
+      "cost_center": "store-ops",
+      "team": "store-ops"
+    },
+    {
+      "action": "store_daily_sales",
+      "kind": "table",
+      "cost_center": "store-ops",
+      "team": "store-ops"
+    },
+    {
+      "action": "store_leaderboard",
+      "kind": "view",
+      "cost_center": "grocery-analytics",
+      "team": null
+    }
+  ],
+  "actions_by_cost_center": {
+    "grocery-analytics": 1,
+    "merchandising": 1,
+    "platform": 1,
+    "store-ops": 3
+  },
+  "distinct_label_sets": 4,
+  "basket_lines": 27,
+  "store_daily_sales": [
+    {
+      "store_id": "chi01",
+      "sale_date": "2026-12-05",
+      "baskets": 2,
+      "units": 10,
+      "revenue_cents": 2960
+    },
+    {
+      "store_id": "chi01",
+      "sale_date": "2026-12-06",
+      "baskets": 2,
+      "units": 10,
+      "revenue_cents": 3230
+    },
+    {
+      "store_id": "chi02",
+      "sale_date": "2026-12-05",
+      "baskets": 3,
+      "units": 10,
+      "revenue_cents": 3290
+    },
+    {
+      "store_id": "chi02",
+      "sale_date": "2026-12-06",
+      "baskets": 3,
+      "units": 14,
+      "revenue_cents": 2876
+    },
+    {
+      "store_id": "chi03",
+      "sale_date": "2026-12-05",
+      "baskets": 2,
+      "units": 4,
+      "revenue_cents": 1766
+    },
+    {
+      "store_id": "chi03",
+      "sale_date": "2026-12-06",
+      "baskets": 3,
+      "units": 21,
+      "revenue_cents": 7629
+    }
+  ],
+  "aisle_top": [
+    {
+      "store_id": "chi01",
+      "aisle": "bakery",
+      "lines": 2,
+      "units": 7,
+      "revenue_cents": 3143,
+      "aisle_rank": 1
+    },
+    {
+      "store_id": "chi02",
+      "aisle": "produce",
+      "lines": 5,
+      "units": 13,
+      "revenue_cents": 2827,
+      "aisle_rank": 1
+    },
+    {
+      "store_id": "chi03",
+      "aisle": "dairy",
+      "lines": 3,
+      "units": 10,
+      "revenue_cents": 3890,
+      "aisle_rank": 1
+    }
+  ],
+  "leaderboard": [
+    {
+      "store_id": "chi01",
+      "baskets": 4,
+      "revenue_cents": 6190
+    },
+    {
+      "store_id": "chi02",
+      "baskets": 6,
+      "revenue_cents": 6166
+    },
+    {
+      "store_id": "chi03",
+      "baskets": 5,
+      "revenue_cents": 9395
+    }
+  ],
+  "revenue_cents_total": 21751
+}
