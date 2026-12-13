@@ -1,0 +1,33 @@
+config {
+  "type": "table",
+  "description": "POS basket lines for two days at three Chicago stores (fixture rows, prices in cents).",
+  "jobLabels": {"team": "data-eng", "cost_center": "platform"}
+}
+
+SELECT 'chi01' AS store_id, DATE '2026-12-05' AS sale_date, 'b001' AS basket_id, 'dairy' AS aisle, 'milk_1gal' AS item, 3 AS qty, 389 AS price_cents
+UNION ALL SELECT 'chi01', DATE '2026-12-05', 'b002', 'produce', 'avocado', 4, 149
+UNION ALL SELECT 'chi01', DATE '2026-12-05', 'b002', 'produce', 'spinach', 3, 399
+UNION ALL SELECT 'chi02', DATE '2026-12-05', 'b003', 'produce', 'avocado', 1, 149
+UNION ALL SELECT 'chi02', DATE '2026-12-05', 'b004', 'pantry', 'rice_2lb', 2, 329
+UNION ALL SELECT 'chi02', DATE '2026-12-05', 'b004', 'dairy', 'greek_yogurt', 2, 549
+UNION ALL SELECT 'chi02', DATE '2026-12-05', 'b005', 'dairy', 'milk_1gal', 1, 389
+UNION ALL SELECT 'chi02', DATE '2026-12-05', 'b005', 'produce', 'spinach', 1, 399
+UNION ALL SELECT 'chi02', DATE '2026-12-05', 'b005', 'pantry', 'pasta', 3, 199
+UNION ALL SELECT 'chi03', DATE '2026-12-05', 'b006', 'bakery', 'sourdough', 1, 599
+UNION ALL SELECT 'chi03', DATE '2026-12-05', 'b007', 'dairy', 'milk_1gal', 3, 389
+UNION ALL SELECT 'chi01', DATE '2026-12-06', 'b008', 'bakery', 'bagels', 3, 449
+UNION ALL SELECT 'chi01', DATE '2026-12-06', 'b008', 'produce', 'bananas', 3, 29
+UNION ALL SELECT 'chi01', DATE '2026-12-06', 'b009', 'bakery', 'bagels', 4, 449
+UNION ALL SELECT 'chi02', DATE '2026-12-06', 'b010', 'produce', 'spinach', 4, 399
+UNION ALL SELECT 'chi02', DATE '2026-12-06', 'b011', 'pantry', 'pasta', 2, 199
+UNION ALL SELECT 'chi02', DATE '2026-12-06', 'b012', 'produce', 'bananas', 3, 29
+UNION ALL SELECT 'chi02', DATE '2026-12-06', 'b012', 'produce', 'avocado', 4, 149
+UNION ALL SELECT 'chi02', DATE '2026-12-06', 'b012', 'pantry', 'pasta', 1, 199
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b013', 'produce', 'bananas', 1, 29
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b013', 'produce', 'spinach', 4, 399
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b013', 'dairy', 'milk_1gal', 3, 389
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b014', 'dairy', 'milk_1gal', 4, 389
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b014', 'produce', 'spinach', 2, 399
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b015', 'pantry', 'black_beans', 2, 119
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b015', 'bakery', 'bagels', 1, 449
+UNION ALL SELECT 'chi03', DATE '2026-12-06', 'b015', 'bakery', 'bagels', 4, 449

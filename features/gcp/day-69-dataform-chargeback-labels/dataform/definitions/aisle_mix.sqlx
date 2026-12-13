@@ -1,0 +1,15 @@
+config {
+  "type": "table",
+  "description": "Revenue by aisle per store, ranked, for merchandising.",
+  "jobLabels": {"team": "merch", "cost_center": "merchandising"}
+}
+
+SELECT
+  store_id,
+  aisle,
+  COUNT(*) AS lines,
+  SUM(qty) AS units,
+  SUM(qty * price_cents) AS revenue_cents,
+  RANK() OVER (PARTITION BY store_id ORDER BY SUM(qty * price_cents) DESC, aisle) AS aisle_rank
+FROM ${ref("basket_lines")}
+GROUP BY store_id, aisle

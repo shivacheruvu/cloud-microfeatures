@@ -1,0 +1,37 @@
+{
+  "aisle_mix": {
+    "program": "cloud-microfeatures",
+    "feature_day": "69",
+    "cost_center": "merchandising",
+    "team": "merch"
+  },
+  "basket_lines": {
+    "program": "cloud-microfeatures",
+    "feature_day": "69",
+    "cost_center": "platform",
+    "team": "data-eng"
+  },
+  "grocery_marts_store_daily_sales_assertions_rowConditions": {
+    "program": "cloud-microfeatures",
+    "feature_day": "69",
+    "cost_center": "store-ops",
+    "team": "store-ops"
+  },
+  "grocery_marts_store_daily_sales_assertions_uniqueKey_0": {
+    "program": "cloud-microfeatures",
+    "feature_day": "69",
+    "cost_center": "store-ops",
+    "team": "store-ops"
+  },
+  "store_daily_sales": {
+    "program": "cloud-microfeatures",
+    "feature_day": "69",
+    "cost_center": "store-ops",
+    "team": "store-ops"
+  },
+  "store_leaderboard": {
+    "program": "cloud-microfeatures",
+    "feature_day": "69",
+    "cost_center": "grocery-analytics"
+  }
+}

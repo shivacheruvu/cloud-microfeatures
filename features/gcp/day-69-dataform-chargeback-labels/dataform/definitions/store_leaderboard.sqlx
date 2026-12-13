@@ -1,0 +1,11 @@
+config {
+  "type": "view",
+  "description": "Store totals over both days. No jobLabels of its own: its jobs carry only the project defaults."
+}
+
+SELECT
+  store_id,
+  SUM(baskets) AS baskets,
+  SUM(revenue_cents) AS revenue_cents
+FROM ${ref("store_daily_sales")}
+GROUP BY store_id
