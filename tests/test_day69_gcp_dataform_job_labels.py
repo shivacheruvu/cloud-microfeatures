@@ -85,3 +85,4 @@ def test_cloud_script_has_cleanup_and_no_secrets():
     assert "trap cleanup EXIT" in sh and "bq --quiet rm -r -f -d" in sh
     assert "--job-labels" in sh and "JOBS_BY_USER" in sh and "--maximum_bytes_billed=20971520" in sh
     assert "@dataform/cli@3.2.1" in sh
+    assert sh.index("pip install -q duckdb") < sh.index("--check-rows")      # gcp job has no DuckDB preinstalled

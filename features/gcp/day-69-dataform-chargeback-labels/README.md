@@ -55,3 +55,10 @@ free; nothing is kept.
 
 6 actions, 4 distinct label sets; by cost center: store-ops 3 (table + 2 assertions), platform 1, merchandising 1,
 grocery-analytics 1 (defaults only). Total revenue $217.51.
+
+**Cloud (2026-12-12, merge of #211): labels ran and matched; row check fixed forward.** The CLI's compiled labels
+equalled the plan, the `goog-` key was refused at compile ("key cannot start with reserved prefix"), and the run's
+**8 top-level jobs** showed exactly the 4 planned label sets with `cost_center` on every job: store-ops 5 jobs
+(table + assertion jobs, 30 MiB billed), merchandising 1 (10 MiB), platform 1, grocery-analytics 1. No `dataform_*`
+system labels (those are added only when Dataform runs inside Google Cloud). The final row comparison then stopped
+because DuckDB isn't preinstalled in the gcp job; `cloud.sh` now installs it before that step.
