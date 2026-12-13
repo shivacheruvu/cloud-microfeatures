@@ -3009,6 +3009,28 @@
         "released": "2026-12-04",
         "source": "https://docs.cloud.google.com/release-notes"
       }
+    },
+    {
+      "day": 68,
+      "platform": "databricks",
+      "slug": "day-68-supplier-secrets-vault",
+      "date": "2026-12-12",
+      "title": "Supplier credentials for 30 stores in one Unity Catalog schema",
+      "summary": "150 supplier credentials (30 stores x 5 suppliers) live as Unity Catalog secrets in one schema, past the old limit of 100 per schema. One scenario runs locally against a model of the documented rules and in the cloud against the Unity Catalog secrets REST API with no compute: create 150, list in pages without values, read one value back by hash, rotate 30, refuse a duplicate, delete everything. Against the old limit the same creates stop at 100 and leave 10 stores uncovered.",
+      "headline": "150 secrets in one schema (50 past the old limit of 100); listed without values, 30 rotated, all deleted; old limit: 20 of 30 stores covered",
+      "skills": [
+        "Unity Catalog",
+        "Unity Catalog secrets",
+        "REST API",
+        "Secret rotation"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-68-supplier-secrets-vault",
+      "new_feature": {
+        "name": "Higher limits (1,000 per schema, 10,000 per metastore) and BROWSE for Unity Catalog secrets",
+        "released": "2026-11-02",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+      }
     }
   ]
 }

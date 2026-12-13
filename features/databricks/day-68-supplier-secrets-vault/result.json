@@ -1,0 +1,63 @@
+{
+  "engine": "In-memory model of the documented rules (local) / Unity Catalog secrets REST API (cloud)",
+  "stores": 30,
+  "suppliers": 5,
+  "secrets": 150,
+  "schema_limit": {
+    "before": 100,
+    "now": 1000
+  },
+  "metastore_limit": {
+    "before": 1000,
+    "now": 10000
+  },
+  "steps": [
+    {
+      "step": "create 150 secrets in one schema",
+      "outcome": "ok",
+      "created": 150,
+      "refused": 0,
+      "past_old_limit": 50
+    },
+    {
+      "step": "list in pages of 100",
+      "outcome": "ok",
+      "listed": 150,
+      "pages": 2,
+      "values_in_list": false
+    },
+    {
+      "step": "read one value",
+      "outcome": "ok",
+      "value_without_include_value": false
+    },
+    {
+      "step": "rotate the produce-distributor secrets",
+      "outcome": "ok",
+      "rotated": 30
+    },
+    {
+      "step": "duplicate name refused",
+      "outcome": "ok"
+    },
+    {
+      "step": "delete all",
+      "outcome": "ok",
+      "deleted": 150,
+      "left": 0
+    }
+  ],
+  "old_limit": {
+    "created": 100,
+    "refused": 50,
+    "stores_fully_covered": 20
+  },
+  "outcomes": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+  ]
+}

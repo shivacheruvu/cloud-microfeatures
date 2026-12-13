@@ -69,7 +69,9 @@ for attempt in 1 2 3 4 5 6; do
 done
 [ "$ok" = 0 ] || exit 1
 
-# 3. model rows equal local
+# 3. model rows equal local (DuckDB is the local engine; the gcp job doesn't preinstall it)
+python -c "import duckdb" 2>/dev/null || pip install -q duckdb >"$DIR/pip" 2>&1 \
+  || { echo "::error title=Day 69: pip install duckdb failed::$(redact < "$DIR/pip")"; exit 1; }
 fail=0
 for t in basket_lines store_daily_sales aisle_mix store_leaderboard; do
   echo "SELECT * FROM \`${GCP_PROJECT_ID}.${DS}.${t}\` ORDER BY $(python chargeback_labels.py --order "$t")" > "$DIR/q.sql"
