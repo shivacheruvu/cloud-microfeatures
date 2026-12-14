@@ -3031,6 +3031,29 @@
         "released": "2026-11-02",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
       }
+    },
+    {
+      "day": 69,
+      "platform": "databricks",
+      "slug": "day-69-supplier-connections-secret-refs",
+      "date": "2026-12-13",
+      "title": "Supplier connections that reference Unity Catalog secrets",
+      "summary": "Three grocery supplier connections (POSTGRESQL dairy co-op, MYSQL bakery, HTTP produce distributor) take their password or bearer token as a Unity Catalog secret reference {{secrets/catalog.schema.secret}} instead of a plaintext value. One scenario runs locally against a model of the documented rules and in the cloud over Unity Catalog REST with no compute: create secrets and connections, check no connection's metadata carries a value, rotate the secrets with zero connection updates, delete everything.",
+      "headline": "3 connections (Postgres, MySQL, HTTP) with secret references; 0 values in connection metadata; 3 rotations, 0 connection updates",
+      "skills": [
+        "Unity Catalog",
+        "Unity Catalog connections",
+        "Unity Catalog secrets",
+        "REST API",
+        "Secret rotation"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-69-supplier-connections-secret-refs",
+      "new_feature": {
+        "name": "Unity Catalog secrets in Unity Catalog connections ({{secrets/<catalog>.<schema>.<secret>}} references, GA)",
+        "released": "2026-12-07",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+      }
     }
   ]
 }
