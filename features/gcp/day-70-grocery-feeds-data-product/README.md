@@ -63,3 +63,7 @@ API accepted the entry type, the custom entry group, the 4 entries, the data pro
 - Dataplex has a **per-minute, per-user, per-region request quota**. The cleanup ran into it (429) and may have left
   objects behind. The client now backs off on 429 (15 s, 30 s, …), polls long-running operations less often, and the
   next run deletes leftovers first.
+
+**Cloud (2026-12-14 UTC, merge of #216): ran end to end.** The 4 custom entries became the 4 data assets of the data
+product (the project-ID form of the entry's full resource name was accepted), 0 BigQuery assets, equal to the plan. The
+group's own entry was listed and left out of the comparison, no quota retries were needed, and everything was deleted.
