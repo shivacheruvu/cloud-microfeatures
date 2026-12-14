@@ -3047,7 +3047,7 @@
         "REST API",
         "Secret rotation"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/databricks/day-69-supplier-connections-secret-refs",
       "new_feature": {
         "name": "Unity Catalog secrets in Unity Catalog connections ({{secrets/<catalog>.<schema>.<secret>}} references, GA)",

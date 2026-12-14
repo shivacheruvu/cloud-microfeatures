@@ -66,3 +66,8 @@ because DuckDB isn't preinstalled in the gcp job; `cloud.sh` now installs it bef
 **Cloud (2026-12-13, merge of #212): ran and matched end to end.** Same labels result (8 jobs, 4 label sets = plan,
 `goog-` refused), and the four models' rows in BigQuery equal DuckDB: basket_lines 27, store_daily_sales 6,
 aisle_mix 10, store_leaderboard 3.
+
+**Fix forward (2026-12-13):** the 12-13 morning re-run reported `basket_lines differs from local` after passing on
+the two runs before. Cause: `basket_lines` ties on its sort key (basket b015 has two bagels lines), so BigQuery may
+return those two rows in either order. The row check now compares rows as sorted multisets, and a test swaps the tied
+rows. The data and labels were never wrong.

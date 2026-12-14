@@ -30,6 +30,7 @@ API = "https://dataplex.googleapis.com/v1"
 ENTRY_TYPE = "cmf-d70-grocery-feed"
 ENTRY_GROUP = "cmf-d70-grocery-feeds"
 PRODUCT = "cmf-d70-grocery-supplier-feeds"
+GROUP_ENTRY = f"{ENTRY_GROUP}_entry"  # the entry group's own entry, made by the service
 ID_RE = re.compile(r"^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$")
 MAX_PER_ADD, MAX_PER_PRODUCT = 10, 50
 
@@ -150,10 +151,16 @@ class Dataplex:
     def __init__(self, project: str, location: str, transport=None, sleep=time.sleep):
         self.project, self.location = project, location
         self.t, self.sleep = transport or http, sleep
+        self.retries = 0
         self.base = f"{API}/projects/{project}/locations/{location}"
 
     def call(self, method, url, body=None, ok=(200,)):
-        s, out = self.t(method, url, json.dumps(body).encode() if body is not None else None)
+        for attempt in range(6):  # Dataplex has a per-minute, per-user, per-region request quota: back off on 429
+            s, out = self.t(method, url, json.dumps(body).encode() if body is not None else None)
+            if s != 429:
+                break
+            self.retries += 1
+            self.sleep(15 * (attempt + 1))
         if s not in ok:
             raise ApiError(s, error_text(out))
         return json.loads(out) if out.strip() else {}
@@ -167,7 +174,7 @@ class Dataplex:
                 return op.get("response", {})
             if not op.get("name"):
                 return op
-            self.sleep(min(2 + i, 10))
+            self.sleep(min(3 + 2 * i, 15))
             op = self.call("GET", f"{API}/{op['name']}")
         raise ApiError(0, "operation did not finish in time")
 
@@ -220,9 +227,12 @@ class Dataplex:
                 break
         return out
 
-    def list_entries(self) -> list[str]:
+    def list_entries(self) -> tuple[list[str], bool]:
+        """The feed entries, and whether the entry group's own catalog entry (<group>_entry, created by the service
+        with the group, first seen on the 2026-12-14 UTC run) was listed alongside them."""
         page = self.call("GET", f"{self.base}/entryGroups/{ENTRY_GROUP}/entries?pageSize=50")
-        return sorted(e["name"].rsplit("/", 1)[1] for e in page.get("entries", []))
+        ids = sorted(e["name"].rsplit("/", 1)[1] for e in page.get("entries", []))
+        return [i for i in ids if i != GROUP_ENTRY], GROUP_ENTRY in ids
 
     def cleanup(self):
         try:
@@ -277,7 +287,7 @@ def run_cloud(dp: Dataplex, owner: str, number: str | None = None) -> int:
             dp.create_asset(asset_id(e), forms[form_used](e))
 
         listed = sorted(normalise(a.get("resource", ""), dp.project, number) for a in dp.list_assets())
-        entries = dp.list_entries()
+        entries, group_entry = dp.list_entries()
         errors = []
         if listed != p["assets"]:
             errors.append(f"assets {[a.rsplit('/', 1)[-1] for a in listed]} != plan "
@@ -289,7 +299,9 @@ def run_cloud(dp: Dataplex, owner: str, number: str | None = None) -> int:
             return 1
         print(f"::notice title={TITLE}: data product from custom catalog entries::{len(listed)} custom entries "
               f"({', '.join(entries)}) from custom entry group {ENTRY_GROUP} are the data assets of data product "
-              f"{PRODUCT} in {dp.location} ({form_used} form, 0 BigQuery assets) = plan; all deleted")
+              f"{PRODUCT} in {dp.location} ({form_used} form, 0 BigQuery assets) = plan"
+              + ("; the group's own entry is listed too and is not an asset" if group_entry else "")
+              + (f"; {dp.retries} quota retries" if dp.retries else ""))
         return 0
     except ApiError as e:
         print(f"::error title={TITLE} failed::{redact(str(e))[:700]}")
@@ -297,6 +309,7 @@ def run_cloud(dp: Dataplex, owner: str, number: str | None = None) -> int:
     finally:
         try:
             dp.cleanup()
+            print(f"::notice title={TITLE} cleanup::assets, data product, entries, entry group and entry type deleted")
         except ApiError as e:
             print(f"::warning title={TITLE} cleanup::{redact(str(e))[:500]}")
 

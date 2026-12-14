@@ -214,8 +214,14 @@ def check_rows(table, path):
     got = json.loads(Path(path).read_text() or "[]")
     want = run_duckdb()[table]
     norm = [{k: (int(v) if isinstance(want[0][k], int) else v) for k, v in r.items()} for r in got]
+    # Compare as multisets: basket_lines has a tie on its ORDER BY key (b015 bagels twice), so BigQuery may return
+    # those two rows in either order (fix forward 2026-12-13 after a flaky mismatch on the 12-13 morning run).
+    key = lambda r: json.dumps(r, sort_keys=True)  # noqa: E731
+    norm, want = sorted(norm, key=key), sorted(want, key=key)
     if norm != want:
-        return error(f"Day 69: {table} differs from local", json.dumps({"want": want[:3], "got": norm[:3]})[:800])
+        diff = [(w, g) for w, g in zip(want, norm) if w != g][:2]
+        return error(f"Day 69: {table} differs from local",
+                     json.dumps({"rows": [len(want), len(norm)], "first_diffs": diff})[:800])
     note(f"Day 69: {table}", f"{len(norm)} rows equal the local DuckDB run")
     return 0
 
