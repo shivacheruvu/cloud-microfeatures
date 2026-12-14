@@ -1,0 +1,59 @@
+{
+  "engine": "In-memory model of the documented rules (local) / Unity Catalog secrets + connections REST API (cloud)",
+  "suppliers": 3,
+  "connection_types": [
+    "HTTP",
+    "MYSQL",
+    "POSTGRESQL"
+  ],
+  "reference_form": "{{secrets/<catalog>.<schema>.<secret>}}",
+  "steps": [
+    {
+      "step": "create 3 supplier secrets",
+      "outcome": "ok",
+      "secrets": 3
+    },
+    {
+      "step": "create 3 connections with secret references",
+      "outcome": "ok",
+      "connections": 3,
+      "types": [
+        "HTTP",
+        "MYSQL",
+        "POSTGRESQL"
+      ]
+    },
+    {
+      "step": "connection metadata never carries a secret value",
+      "outcome": "ok",
+      "connections_checked": 3,
+      "values_found": 0
+    },
+    {
+      "step": "rotate 3 secrets with no connection update",
+      "outcome": "ok",
+      "rotated": 3,
+      "connections_updated": 0
+    },
+    {
+      "step": "delete connections and secrets",
+      "outcome": "ok",
+      "deleted": 3,
+      "left": 0
+    }
+  ],
+  "local_resolution": {
+    "resolves_to_current_value": true,
+    "connection_updates_per_rotation": {
+      "secret_reference": 0,
+      "plaintext": 1
+    }
+  },
+  "outcomes": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+  ]
+}
