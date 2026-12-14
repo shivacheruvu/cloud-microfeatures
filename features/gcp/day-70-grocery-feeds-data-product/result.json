@@ -1,0 +1,30 @@
+{
+  "engine": "Local planner over the documented data product rules / Dataplex REST API (cloud)",
+  "location": "us-central1",
+  "data_product": "cmf-d70-grocery-supplier-feeds",
+  "custom_entry_group": "cmf-d70-grocery-feeds",
+  "entries": 4,
+  "assets": 4,
+  "asset_ids": [
+    "anteater-scan-export",
+    "off-daily-delta",
+    "store-planogram",
+    "supplier-price-book"
+  ],
+  "rejected": [
+    {
+      "id": "pos-daily-sales",
+      "why": "system entry group"
+    },
+    {
+      "id": "eu-loyalty-feed",
+      "why": "different region"
+    }
+  ],
+  "add_batches": 1,
+  "limits": {
+    "assets_per_add": 10,
+    "assets_per_product": 50
+  },
+  "bigquery_assets": 0
+}
