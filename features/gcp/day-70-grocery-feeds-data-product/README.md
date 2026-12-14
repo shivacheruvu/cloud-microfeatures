@@ -54,3 +54,12 @@ Nothing is kept.
 ## Result (local)
 4 custom entries become the 4 data assets of one data product in 1 add batch, with 0 BigQuery assets. Rejected: 1
 system-entry-group candidate and 1 candidate in another region.
+
+**Cloud, first run (2026-12-14 UTC, merge of #215): the data product worked, the check needed a fix.** The Dataplex
+API accepted the entry type, the custom entry group, the 4 entries, the data product and the **4 data assets whose
+`resource` is a custom entry**, and the listed assets equalled the plan. Two things the docs don't mention:
+- the service gives a custom entry group **its own catalog entry**, `<group>_entry`, listed among the group's entries.
+  The check had expected only the 4 feeds. It now leaves that entry out of the comparison and reports that it was seen.
+- Dataplex has a **per-minute, per-user, per-region request quota**. The cleanup ran into it (429) and may have left
+  objects behind. The client now backs off on 429 (15 s, 30 s, …), polls long-running operations less often, and the
+  next run deletes leftovers first.

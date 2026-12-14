@@ -80,6 +80,19 @@ def test_check_rows(tmp_path):
     assert cl.check_rows("store_daily_sales", p) == 1
 
 
+def test_check_rows_ignores_order_of_tied_rows(tmp_path):
+    """basket_lines ties on its ORDER BY key (b015 bagels twice): BigQuery may return them either way round."""
+    want = cl.run_duckdb()["basket_lines"]
+    keys = [(r["store_id"], r["sale_date"], r["basket_id"], r["item"]) for r in want]
+    i = next(n for n in range(len(keys) - 1) if keys[n] == keys[n + 1])
+    swapped = want[:i] + [want[i + 1], want[i]] + want[i + 2:]
+    p = tmp_path / "out.json"
+    p.write_text(json.dumps(swapped))
+    assert cl.check_rows("basket_lines", p) == 0
+    p.write_text(json.dumps(swapped[:-1]))
+    assert cl.check_rows("basket_lines", p) == 1
+
+
 def test_cloud_script_has_cleanup_and_no_secrets():
     sh = (FEATURE / "cloud.sh").read_text()
     assert "trap cleanup EXIT" in sh and "bq --quiet rm -r -f -d" in sh

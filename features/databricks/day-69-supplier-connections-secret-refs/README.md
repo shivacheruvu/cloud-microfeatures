@@ -58,3 +58,8 @@ About 30 REST calls, no compute: $0. Nothing is kept (connections, secrets and s
 5 of 5 steps ok: 3 secrets; 3 connections (HTTP, MYSQL, POSTGRESQL) created with secret references; 0 secret values
 in any connection's metadata; 3 secrets rotated with 0 connection updates; everything deleted. At use time the
 reference resolves to the current (rotated) value.
+
+**Cloud (2026-12-14 UTC, merge of #214; again on #215): ran and matched on its first run** with no compute: 3
+connections (HTTP, MYSQL, POSTGRESQL) accepted with secret references, no secret value in any connection's metadata,
+3 secrets rotated with 0 connection updates, everything deleted, all equal to local. So connections can be created on
+this Free Edition workspace.

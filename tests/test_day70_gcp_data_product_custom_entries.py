@@ -34,9 +34,9 @@ class FakeDataplex:
     """Entry types, entry groups, entries, data products and data assets, with long-running operations that finish
     on the first poll. `number_only` makes asset creation accept only the project-number form."""
 
-    def __init__(self, number_only=False, drop_asset=False):
+    def __init__(self, number_only=False, drop_asset=False, throttle_every=0):
         self.objs, self.calls, self.ops = {}, [], 0
-        self.number_only, self.drop_asset = number_only, drop_asset
+        self.number_only, self.drop_asset, self.throttle_every = number_only, drop_asset, throttle_every
 
     def _op(self, response):
         self.ops += 1
@@ -50,6 +50,8 @@ class FakeDataplex:
         path = u.path.removeprefix("/v1/")
         b = json.loads(body) if body else None
         self.calls.append((method, path, q, b))
+        if self.throttle_every and len(self.calls) % self.throttle_every == 0:  # the per-minute quota
+            return 429, b'{"error": {"message": "Quota exceeded"}}'
         if "/operations/" in path:
             return 200, json.dumps(self.objs[path]).encode()
         if method == "POST":
@@ -72,6 +74,9 @@ class FakeDataplex:
             if path.endswith("/dataProducts"):
                 assert b["ownerEmails"] and b["displayName"]
             self.objs[name] = {"name": name, **b}
+            if path.endswith("/entryGroups"):  # the service gives the group its own catalog entry
+                ge = f"{name}/entries/{q[idkey]}_entry"
+                self.objs[ge] = {"name": ge}
             return self._op(self.objs[name])
         if method == "GET":
             kids = [v for k, v in sorted(self.objs.items())
@@ -86,6 +91,8 @@ class FakeDataplex:
         if method == "DELETE":
             if path not in self.objs:
                 return 404, b'{"error": {"message": "not found"}}'
+            if path.endswith(f"/entryGroups/{dp.ENTRY_GROUP}"):
+                self.objs.pop(f"{path}/entries/{dp.GROUP_ENTRY}", None)  # deleted with its group
             if any(k.startswith(path + "/") for k in self.objs if "/operations/" not in k):
                 return 400, b'{"error": {"message": "has children"}}'
             del self.objs[path]
@@ -106,7 +113,7 @@ def test_cloud_run_equals_plan_and_cleans_up(capsys):
     assert _run(fake) == 0
     out = capsys.readouterr().out
     assert f"::notice title={dp.TITLE}" in out and "4 custom entries" in out and "project id form" in out
-    assert "owner@example.com" not in out
+    assert "owner@example.com" not in out and "group's own entry is listed too" in out
     assert _left(fake) == []
     assets = [c for c in fake.calls if c[0] == "POST" and c[1].endswith("/dataAssets")]
     assert len(assets) == 4
@@ -124,4 +131,13 @@ def test_missing_asset_is_an_error_and_still_cleans_up(capsys):
     fake = FakeDataplex(drop_asset=True)
     assert _run(fake) == 1
     assert f"::error title={dp.TITLE} differs from the plan" in capsys.readouterr().out
+    assert _left(fake) == []
+
+
+def test_quota_429_is_retried(capsys):
+    fake = FakeDataplex(throttle_every=7)
+    d = dp.Dataplex("p", "us-central1", transport=fake, sleep=lambda s: None)
+    assert dp.run_cloud(d, "owner@example.com") == 0
+    out = capsys.readouterr().out
+    assert d.retries > 0 and "quota retries" in out and "warning" not in out
     assert _left(fake) == []
