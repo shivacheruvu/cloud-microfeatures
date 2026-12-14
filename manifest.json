@@ -3070,7 +3070,7 @@
         "Custom entries",
         "REST API"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-70-grocery-feeds-data-product",
       "new_feature": {
         "name": "Knowledge Catalog data products with entries in custom entry groups as data assets",
