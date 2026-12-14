@@ -3054,6 +3054,29 @@
         "released": "2026-12-07",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 70,
+      "platform": "gcp",
+      "slug": "day-70-grocery-feeds-data-product",
+      "date": "2026-12-13",
+      "title": "A grocery-feeds data product built from custom catalog entries",
+      "summary": "Four grocery feeds that live outside BigQuery (ANTeater scan export, Open Food Facts daily delta, supplier price book, store planogram) are registered as custom entries in a custom entry group and packaged as the data assets of one Knowledge Catalog data product. A local planner applies the documented rules (custom entry groups only, same region, ID pattern, 10 per add / 50 per product) and turns away a @bigquery system entry and an entry in another region; the cloud run builds it all over the Dataplex REST API, requires the listed assets to equal the plan and deletes everything.",
+      "headline": "4 custom entries as the data assets of one data product (0 BigQuery assets); 2 candidates rejected by the rules",
+      "skills": [
+        "Knowledge Catalog",
+        "Dataplex",
+        "Data products",
+        "Custom entries",
+        "REST API"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-70-grocery-feeds-data-product",
+      "new_feature": {
+        "name": "Knowledge Catalog data products with entries in custom entry groups as data assets",
+        "released": "2026-12-10",
+        "source": "https://docs.cloud.google.com/release-notes"
+      }
     }
   ]
 }
