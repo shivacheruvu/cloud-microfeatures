@@ -3116,7 +3116,7 @@
         "Property graphs",
         "DuckDB"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-71-basket-graph-from-dataform",
       "new_feature": {
         "name": "Dataform workflow property graphs (graph.yaml, Preview)",
