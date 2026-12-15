@@ -80,3 +80,7 @@ and the secret reference (no compute). The run still failed on one check: `GET` 
 that check became a report. The run now prints, per option name only, whether `GET` returned it `same`, `changed` or
 `hidden`, and the compared steps are: secret stored, connection created, no secret value in metadata, rotation with 0
 connection updates, all deleted.
+
+**Cloud after the fix (merge of #220): ran and matched.** All 5 steps were equal to local. `GET` returned only
+`client_secret` (the `{{secrets/...}}` reference, not the value) and `externalOptionsAllowList`. `url`, `client_id`,
+`token_endpoint`, `oauth_scope`, `oauth_credential_exchange_method` and `jdbc_token_parameter_name` were hidden.

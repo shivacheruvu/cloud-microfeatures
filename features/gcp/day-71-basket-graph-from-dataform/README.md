@@ -50,7 +50,7 @@ GCP_PROJECT_ID=... bash features/gcp/day-71-basket-graph-from-dataform/cloud.sh
 ```
 
 ## Cost
-Five tiny CTAS jobs, one graph DDL job and three small queries, each billed at the 10 MiB minimum: well under $0.01.
+Four tiny CTAS jobs, one graph DDL job and three small queries. Each table a query touches is billed at the 10 MiB minimum, so a graph query costs about 40 MiB: under $0.01 per run.
 The dataset is deleted at the end; tables would also expire after an hour.
 
 ## Result (local)
@@ -67,3 +67,8 @@ in `INFORMATION_SCHEMA.PROPERTY_GRAPHS`. Both GQL questions failed, and the erro
 warning. **Fixed forward** (follow-up PR): warnings are stripped from error annotations. If `GRAPH_TABLE` is refused,
 the run reports why and asks the same question in the GQL statement form (`GRAPH ... MATCH ... RETURN`, as on day 20),
 grouping the flat rows locally. The result must still equal DuckDB.
+
+**Second cloud run (merge of #220):** the error text then showed the real cause: **`Query exceeded limit for bytes
+billed`**. A graph query reads all four tables, each billed at BigQuery's 10 MiB minimum, so the repo's usual 20 MiB
+cap is too small. **Fixed forward:** the two graph queries get a 100 MiB cap (about $0.0006 each). The GQL
+statement fallback stays in place.
