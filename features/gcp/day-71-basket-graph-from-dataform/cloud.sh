@@ -13,7 +13,7 @@ set -uo pipefail
 cd "$(dirname "$0")"
 DIR=$(mktemp -d)
 DS="mf_day71_$(date +%s)"
-redact() { tr -d '\n' | sed -E -e "s/${GCP_PROJECT_ID}/<project>/g" -e 's/[0-9]{6,}/<number>/g' -e 's/\x1b\[[0-9;]*m//g' | tail -c 900; }
+redact() { grep -v -iE 'warning|warnings\.warn' | tr -d '\n' | sed -E -e "s/${GCP_PROJECT_ID}/<project>/g" -e 's/[0-9]{6,}/<number>/g' -e 's/\x1b\[[0-9;]*m//g' | tail -c 900; }
 cleanup() { bq --quiet rm -r -f -d "${GCP_PROJECT_ID}:${DS}" >/dev/null 2>&1 || true; rm -rf "$DIR"; }
 trap cleanup EXIT
 
@@ -58,8 +58,16 @@ for q in pairs store_aisle; do
   if bq --quiet --location=US --format=json query --nouse_legacy_sql --maximum_bytes_billed=20971520 \
        --max_rows=500 < "$DIR/q.sql" >"$DIR/out.json" 2>"$DIR/err"; then
     python basket_graph.py --check-rows "$q" "$DIR/out.json" || fail=1
+    continue
+  fi
+  # GRAPH_TABLE refused (first cloud run, 2026-12-15): report why, then ask the same question in the GQL statement form
+  echo "::warning title=Day 71: GRAPH_TABLE ${q} refused::$( (cat "$DIR/err" "$DIR/out.json") | redact)"
+  python basket_graph.py --sql-flat "$q" "${GCP_PROJECT_ID}.${DS}" > "$DIR/q.sql"
+  if bq --quiet --location=US --format=json query --nouse_legacy_sql --maximum_bytes_billed=20971520 \
+       --max_rows=1000 < "$DIR/q.sql" >"$DIR/out.json" 2>"$DIR/err"; then
+    python basket_graph.py --check-flat "$q" "$DIR/out.json" || fail=1
   else
-    echo "::error title=Day 71: GQL ${q} failed::$(redact < "$DIR/err")"; fail=1
+    echo "::error title=Day 71: GQL ${q} failed::$( (cat "$DIR/err" "$DIR/out.json") | redact)"; fail=1
   fi
 done
 exit $fail

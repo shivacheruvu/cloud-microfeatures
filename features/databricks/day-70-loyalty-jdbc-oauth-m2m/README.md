@@ -30,7 +30,7 @@ Unity Catalog secret reference (day 69's feature):
 |---|---|
 | store the partner's OAuth client secret | 1 Unity Catalog secret in a scratch schema (random value, never printed) |
 | create a JDBC connection with OAuth M2M options | `TYPE JDBC` accepted with the options above |
-| token endpoint and scope kept, no secret value in metadata | `GET` returns the endpoint and scope; the value appears nowhere |
+| no secret value in the connection's metadata | `GET` on the connection: the value appears nowhere |
 | rotate the client secret with no connection update | 1 `PATCH` on the secret, **0** on the connection |
 | delete connection and secret | both deleted, schema dropped |
 
@@ -73,3 +73,10 @@ About 12 REST calls, no compute: $0. Nothing is kept (connection, secret and sch
 5 of 5 steps ok. Locally the driver gets only an access token (1 exchange for 2 queries, a fresh one after expiry),
 query-time `url`/`password`/`sessionInitStatement` are refused, all three exchange methods work, and a rotation needs 0
 connection updates while the old secret stops working at once.
+
+**Cloud (2026-12-15 UTC, merge of #218): the workspace accepted the `TYPE JDBC` connection with OAuth M2M options**
+and the secret reference (no compute). The run still failed on one check: `GET` did not return `token_endpoint` and
+`oauth_scope` verbatim, which the local model assumed and the docs don't specify. **Fixed forward** (follow-up PR):
+that check became a report. The run now prints, per option name only, whether `GET` returned it `same`, `changed` or
+`hidden`, and the compared steps are: secret stored, connection created, no secret value in metadata, rotation with 0
+connection updates, all deleted.

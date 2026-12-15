@@ -16,6 +16,7 @@ RESULT = json.loads((FEATURE / "result.json").read_text())
 
 def test_result_is_current_and_headlines():
     local = jo.summarise(jo.scenario(jo.LocalUc(), "workspace"), jo.local_exchange())
+    assert RESULT["option_visibility_local_model"]["client_secret"] == "hidden"
     assert {k: v for k, v in RESULT.items() if k != "engine"} == local
     assert RESULT["outcomes"] == ["ok"] * 5
     ex = RESULT["local_exchange"]
@@ -144,7 +145,8 @@ def test_jdbc_refused_is_a_redacted_warning_and_cleans_up(monkeypatch, capsys):
     assert not fake.secrets and not fake.schemas
 
 
-def test_a_server_that_drops_the_scope_is_an_error(monkeypatch, capsys):
+def test_a_server_that_drops_the_scope_is_reported_not_failed(monkeypatch, capsys):
+    """The first cloud run: GET did not echo token_endpoint / oauth_scope. That is reported per option name."""
     fake = FakeUc()
     real = fake.__call__
 
@@ -153,9 +155,29 @@ def test_a_server_that_drops_the_scope_is_an_error(monkeypatch, capsys):
         if method == "GET" and path.startswith(jo.CONNECTIONS + "/") and s == 200:
             c = json.loads(raw)
             c["options"].pop("oauth_scope", None)
+            c["options"]["token_endpoint"] = "<masked>"
             return 200, json.dumps(c).encode()
         return s, raw
 
     _env(monkeypatch, lossy)
+    assert jo.main(["x", "--databricks"]) == 0
+    out = capsys.readouterr().out
+    assert "oauth_scope=hidden" in out and "token_endpoint=changed" in out and "client_secret=hidden" in out
+    assert "loyalty-partner.example" not in out
+
+
+def test_a_leaking_server_is_an_error(monkeypatch, capsys):
+    fake = FakeUc()
+    real = fake.__call__
+
+    def leaky(method, path, body=None):
+        s, raw = real(method, path, body)
+        if method == "GET" and path.startswith(jo.CONNECTIONS + "/") and s == 200:
+            c = json.loads(raw)
+            c["options"]["leak"] = next(iter(fake.secrets.values()), "")
+            return 200, json.dumps(c).encode()
+        return s, raw
+
+    _env(monkeypatch, leaky)
     assert jo.main(["x", "--databricks"]) == 1
     assert "::error title=Databricks day 70: differs from local" in capsys.readouterr().out

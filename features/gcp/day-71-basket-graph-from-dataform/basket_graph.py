@@ -8,6 +8,7 @@ Cloud helpers (used by cloud.sh around `dataform compile` / `dataform run`):
   --check-compiled compiled.json   the real Dataform CLI's compiled property graph equals the local plan
   --sql QUESTION DATASET           the GQL (GRAPH_TABLE) query for QUESTION against the deployed graph
   --check-rows QUESTION out.json   BigQuery's graph answer equals the DuckDB answer
+  --sql-flat / --check-flat        fallback: the GQL statement form (MATCH ... RETURN) with flat rows, grouped here
   --check-graphs graphs.json       INFORMATION_SCHEMA.PROPERTY_GRAPHS lists the graph
 Results are GitHub annotations; nothing identifying (project, job IDs) is printed.
 """
@@ -40,6 +41,13 @@ FROM basket_lines l1 JOIN basket_lines l2 ON l1.basket_id = l2.basket_id AND l1.
 GROUP BY 1, 2
 ORDER BY baskets DESC, product_a, product_b""",
         "key": ["product_a", "product_b"],
+        # fallback: the GQL statement form (as on day 20), flat rows aggregated here
+        "flat": """
+GRAPH `{graph}`
+MATCH (p1:Product)<-[:of_product]-(l1:Line)-[:in_basket]->(b:Basket)<-[:in_basket]-(l2:Line)-[:of_product]->(p2:Product)
+WHERE p1.product_id < p2.product_id
+RETURN p1.product_id AS product_a, p2.product_id AS product_b, b.basket_id AS basket, l1.line_id AS line_a,
+       l2.line_id AS line_b""",
     },
     # store reach: units and baskets per store and aisle, walking Store <- Basket <- Line -> Product
     "store_aisle": {
@@ -57,6 +65,10 @@ FROM basket_lines l JOIN baskets b USING (basket_id) JOIN stores s USING (store_
 GROUP BY 1, 2
 ORDER BY store_name, aisle""",
         "key": ["store_name", "aisle"],
+        "flat": """
+GRAPH `{graph}`
+MATCH (s:Store)<-[:at_store]-(b:Basket)<-[:in_basket]-(l:Line)-[:of_product]->(p:Product)
+RETURN s.store_name AS store_name, p.aisle AS aisle, l.line_id AS line_id, l.qty AS qty, b.basket_id AS basket""",
     },
 }
 
@@ -152,9 +164,10 @@ def check_compiled(path: str) -> int:
     return 0
 
 
-def check_rows(question: str, path: str) -> int:
+def check_rows(question: str, path: str, flat: bool = False) -> int:
     key = QUESTIONS[question]["key"]
-    got = _norm(json.loads(Path(path).read_text() or "[]"), key)
+    rows = json.loads(Path(path).read_text() or "[]")
+    got = _norm(aggregate_flat(question, rows) if flat else rows, key)
     want = _norm(duckdb_answers()[question], key)
     if got != want:
         print(f"::error title=Day 71: {question} differs from local::bigquery {json.dumps(got)[:350]} "
@@ -164,8 +177,24 @@ def check_rows(question: str, path: str) -> int:
     if question == "pairs":
         top = max(want, key=lambda r: (r["baskets"], [-ord(c) for c in r["product_a"]]))
         extra = f"; top pair {top['product_a']} + {top['product_b']} in {top['baskets']} baskets"
-    print(f"::notice title=Day 71: GQL {question}::{len(got)} rows from GRAPH_TABLE = DuckDB{extra}")
+    form = "GQL statement (MATCH ... RETURN), grouped locally" if flat else "GRAPH_TABLE"
+    print(f"::notice title=Day 71: GQL {question}::{len(got)} rows from {form} = DuckDB{extra}")
     return 0
+
+
+def aggregate_flat(question: str, rows: list[dict]) -> list[dict]:
+    """GROUP BY in Python over the flat rows of the GQL statement form (duplicates from the path match collapse)."""
+    groups: dict = {}
+    if question == "pairs":
+        for r in rows:
+            groups.setdefault((r["product_a"], r["product_b"]), set()).add(r["basket"])
+        return [{"product_a": a, "product_b": b, "baskets": len(v)} for (a, b), v in groups.items()]
+    for r in rows:
+        g = groups.setdefault((r["store_name"], r["aisle"]), {"lines": {}, "baskets": set()})
+        g["lines"][r["line_id"]] = int(r["qty"])
+        g["baskets"].add(r["basket"])
+    return [{"store_name": s, "aisle": a, "units": sum(g["lines"].values()), "baskets": len(g["baskets"])}
+            for (s, a), g in groups.items()]
 
 
 def check_graphs(path: str) -> int:
@@ -185,8 +214,13 @@ def main(argv) -> int:
     if len(argv) > 3 and argv[1] == "--sql":
         print(QUESTIONS[argv[2]]["gql"].format(graph=f"{argv[3]}.{plan()['name']}").strip())
         return 0
+    if len(argv) > 3 and argv[1] == "--sql-flat":
+        print(QUESTIONS[argv[2]]["flat"].format(graph=f"{argv[3]}.{plan()['name']}").strip())
+        return 0
     if len(argv) > 3 and argv[1] == "--check-rows":
         return check_rows(argv[2], argv[3])
+    if len(argv) > 3 and argv[1] == "--check-flat":
+        return check_rows(argv[2], argv[3], flat=True)
     if len(argv) > 2 and argv[1] == "--check-graphs":
         return check_graphs(argv[2])
     out = {"engine": "graph.yaml plan + DuckDB joins (local) / Dataform CLI on BigQuery, GQL GRAPH_TABLE (cloud)",

@@ -26,10 +26,9 @@
       "client_secret": "secret reference"
     },
     {
-      "step": "token endpoint and scope kept, no secret value in metadata",
+      "step": "no secret value in the connection's metadata",
       "outcome": "ok",
-      "values_found": 0,
-      "endpoint_and_scope_kept": true
+      "values_found": 0
     },
     {
       "step": "rotate the client secret with no connection update",
@@ -43,6 +42,16 @@
       "left": 0
     }
   ],
+  "option_visibility_local_model": {
+    "client_id": "same",
+    "client_secret": "hidden",
+    "externalOptionsAllowList": "same",
+    "jdbc_token_parameter_name": "same",
+    "oauth_credential_exchange_method": "same",
+    "oauth_scope": "same",
+    "token_endpoint": "same",
+    "url": "same"
+  },
   "outcomes": [
     "ok",
     "ok",
