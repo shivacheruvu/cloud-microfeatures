@@ -60,3 +60,10 @@ The dataset is deleted at the end; tables would also expire after an hour.
 | product pairs sharing a basket | 12 |
 | top pair | **milk_1gal + spinach, 3 baskets** (the only pair in 2 or more) |
 | store reach | 10 store-aisle rows, 69 units (Pilsen produce: 13 units in 4 baskets) |
+
+**Cloud (2026-12-15 UTC, merge of #219):** compile equal to plan (4 node tables, 3 edge tables, 4 upstream
+dependencies, job labels); `dataform run` built the 4 tables and **then created the property graph**, which is listed
+in `INFORMATION_SCHEMA.PROPERTY_GRAPHS`. Both GQL questions failed, and the error text was hidden behind a `bq` Python
+warning. **Fixed forward** (follow-up PR): warnings are stripped from error annotations. If `GRAPH_TABLE` is refused,
+the run reports why and asks the same question in the GQL statement form (`GRAPH ... MATCH ... RETURN`, as on day 20),
+grouping the flat rows locally. The result must still equal DuckDB.

@@ -86,3 +86,32 @@ def test_real_cli_output_equals_plan(capsys):
     assert bg.main(["x", "--check-compiled", str(FEATURE / "compiled_graph.json")]) == 0
     body = json.loads((FEATURE / "compiled_graph.json").read_text())["propertyGraphs"][0]["graphBody"]
     assert body.count(" AS ") == 7 and "NO PROPERTIES" in body
+
+
+def _flat_rows():
+    """What the GQL statement form returns, built with DuckDB joins (bq returns every value as a string)."""
+    import duckdb
+    con = duckdb.connect()
+    for t in bg.TABLES:
+        con.execute(f"CREATE TABLE {t} AS {bg.sqlx_body(t)}")
+    q = {"pairs": """SELECT l1.product_id product_a, l2.product_id product_b, l1.basket_id basket, l1.line_id line_a,
+                       l2.line_id line_b FROM basket_lines l1 JOIN basket_lines l2
+                       ON l1.basket_id = l2.basket_id AND l1.product_id < l2.product_id""",
+         "store_aisle": """SELECT s.store_name, p.aisle, l.line_id, l.qty, b.basket_id basket FROM basket_lines l
+                       JOIN baskets b USING (basket_id) JOIN stores s USING (store_id) JOIN products p USING (product_id)"""}
+    out = {}
+    for k, sql in q.items():
+        cur = con.execute(sql)
+        cols = [d[0] for d in cur.description]
+        out[k] = [{c: str(v) for c, v in zip(cols, r)} for r in cur.fetchall()]
+    return out
+
+
+def test_flat_fallback_equals_duckdb(tmp_path, capsys):
+    for q, rows in _flat_rows().items():
+        f = tmp_path / f"{q}.json"
+        f.write_text(json.dumps(rows + rows[:2]))  # duplicate path matches collapse
+        assert bg.main(["x", "--check-flat", q, str(f)]) == 0
+    assert "GQL statement (MATCH ... RETURN), grouped locally" in capsys.readouterr().out
+    bg.main(["x", "--sql-flat", "pairs", "proj.ds"])
+    assert capsys.readouterr().out.startswith("GRAPH `proj.ds.grocery_basket_graph`")

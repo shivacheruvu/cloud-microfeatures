@@ -145,11 +145,11 @@ def scenario(uc, catalog: str, rng=pysecrets.token_urlsafe) -> dict:
          client_secret="secret reference")
 
     got = uc.get_connection(CONN)
-    opts = got.get("options", {})
     leaked = sum(v in json.dumps(got) for v in values)
-    kept = all(opts.get(k) == OAUTH_OPTIONS[k] for k in ("token_endpoint", "oauth_scope"))
-    step("token endpoint and scope kept, no secret value in metadata",
-         "ok" if leaked == 0 and kept else "mismatch", values_found=leaked, endpoint_and_scope_kept=kept)
+    step("no secret value in the connection's metadata", "ok" if leaked == 0 else "mismatch", values_found=leaked)
+    # Which options GET echoes back is reported, not compared: the first cloud run (2026-12-15 UTC) showed the
+    # workspace does not return token_endpoint / oauth_scope verbatim, which the docs don't specify.
+    visibility = option_visibility(got, catalog)
 
     values.append(rng(32))
     uc.update_secret(f"{catalog}.{SCHEMA}.{SECRET}", values[-1])
@@ -163,7 +163,15 @@ def scenario(uc, catalog: str, rng=pysecrets.token_urlsafe) -> dict:
     uc.delete_secret(f"{catalog}.{SCHEMA}.{SECRET}")
     left = [x for x in uc.list_connection_names() if x == CONN] + uc.list_secret_names(catalog, SCHEMA)
     step("delete connection and secret", "ok" if not left else "mismatch", left=len(left))
-    return {"steps": steps}
+    return {"steps": steps, "visibility": visibility}
+
+
+def option_visibility(got: dict, catalog: str) -> dict:
+    """For each option sent: 'same' (returned verbatim), 'changed' (returned with another value) or 'hidden' (not
+    returned). Only option names and these three words are ever printed, never values."""
+    sent = connection_body(catalog)["options"]
+    opts = got.get("options") or {}
+    return {k: ("hidden" if k not in opts else "same" if opts[k] == v else "changed") for k, v in sorted(sent.items())}
 
 
 # ---------------------------------------------------------------- local: the token exchange Unity Catalog performs
@@ -335,6 +343,7 @@ def summarise(run: dict, exch: dict) -> dict:
         "exchange_method": OAUTH_OPTIONS["oauth_credential_exchange_method"],
         "jdbc_token_parameter_name": OAUTH_OPTIONS["jdbc_token_parameter_name"],
         "steps": run["steps"],
+        "option_visibility_local_model": run["visibility"],
         "outcomes": [s["outcome"] for s in run["steps"]],
         "local_exchange": exch,
     }
@@ -478,9 +487,12 @@ def main(argv) -> int:
         diff = [c for c, l in zip(cloud["steps"], run["steps"]) if c != l]
         print(f"::error title=Databricks day 70: differs from local::{json.dumps(diff)[:700]}")
         return 1
+    vis = cloud["visibility"]
     print("::notice title=Databricks day 70: JDBC OAuth M2M connection::a TYPE JDBC connection with client_id, "
-          "token_endpoint, oauth_scope and a Unity Catalog secret reference as client_secret was accepted; endpoint and "
-          "scope kept, no secret value in its metadata; secret rotated with 0 connection updates; all deleted = local")
+          "token_endpoint, oauth_scope and a Unity Catalog secret reference as client_secret was accepted; no secret "
+          "value in its metadata; secret rotated with 0 connection updates; all deleted = local")
+    print("::notice title=Databricks day 70: options returned by GET::" +
+          ", ".join(f"{k}={v}" for k, v in vis.items()))
     return 0
 
 
