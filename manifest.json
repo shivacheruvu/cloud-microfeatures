@@ -3077,6 +3077,29 @@
         "released": "2026-12-10",
         "source": "https://docs.cloud.google.com/release-notes"
       }
+    },
+    {
+      "day": 70,
+      "platform": "databricks",
+      "slug": "day-70-loyalty-jdbc-oauth-m2m",
+      "date": "2026-12-14",
+      "title": "A loyalty-partner JDBC connection that signs in with OAuth M2M",
+      "summary": "A TYPE JDBC Unity Catalog connection to a coalition loyalty partner's PostgreSQL warehouse uses OAuth M2M (client_id, token_endpoint, oauth_scope, exchange method, token parameter name) with the client secret as a Unity Catalog secret reference and the driver as a Maven coordinate. One scenario runs locally and in the cloud over Unity Catalog REST with no compute: create, check endpoint and scope kept and no secret value in metadata, rotate with zero connection updates, delete. Locally a token endpoint on 127.0.0.1 shows the driver gets only a cached short-lived token.",
+      "headline": "1 JDBC connection with OAuth M2M; driver gets only a token (1 exchange per token lifetime); 0 connection updates per rotation",
+      "skills": [
+        "Unity Catalog",
+        "Unity Catalog connections",
+        "JDBC",
+        "OAuth 2.0 client credentials",
+        "REST API"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-70-loyalty-jdbc-oauth-m2m",
+      "new_feature": {
+        "name": "OAuth M2M authentication for JDBC Unity Catalog connections (GA)",
+        "released": "2026-12-02",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+      }
     }
   ]
 }

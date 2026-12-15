@@ -1,0 +1,99 @@
+{
+  "engine": "In-memory model of the documented rules + a token endpoint on 127.0.0.1 (local) / Unity Catalog secrets + connections REST API (cloud)",
+  "connection_type": "JDBC",
+  "driver": "org.postgresql:postgresql:42.7.4",
+  "oauth_scope": "points.read members.read",
+  "exchange_method": "header_and_body",
+  "jdbc_token_parameter_name": "password",
+  "steps": [
+    {
+      "step": "store the partner's OAuth client secret",
+      "outcome": "ok",
+      "secrets": 1
+    },
+    {
+      "step": "create a JDBC connection with OAuth M2M options",
+      "outcome": "ok",
+      "connection_type": "JDBC",
+      "oauth_options": [
+        "client_id",
+        "externalOptionsAllowList",
+        "jdbc_token_parameter_name",
+        "oauth_credential_exchange_method",
+        "oauth_scope",
+        "token_endpoint"
+      ],
+      "client_secret": "secret reference"
+    },
+    {
+      "step": "token endpoint and scope kept, no secret value in metadata",
+      "outcome": "ok",
+      "values_found": 0,
+      "endpoint_and_scope_kept": true
+    },
+    {
+      "step": "rotate the client secret with no connection update",
+      "outcome": "ok",
+      "rotated": 1,
+      "connections_updated": 0
+    },
+    {
+      "step": "delete connection and secret",
+      "outcome": "ok",
+      "left": 0
+    }
+  ],
+  "outcomes": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+  ],
+  "local_exchange": {
+    "driver_gets": [
+      "dbtable",
+      "fetchsize",
+      "password",
+      "url"
+    ],
+    "driver_gets_token_only": true,
+    "exchanges_for_2_queries_within_ttl": 1,
+    "exchanges_after_token_expiry": 2,
+    "query_time_option_refused": {
+      "url": true,
+      "password": true,
+      "sessionInitStatement": true
+    },
+    "exchange_methods": {
+      "header_and_body": {
+        "status": 200,
+        "client_auth_in": [
+          "header",
+          "body"
+        ]
+      },
+      "body_only": {
+        "status": 200,
+        "client_auth_in": [
+          "body"
+        ]
+      },
+      "header_only": {
+        "status": 200,
+        "client_auth_in": [
+          "header"
+        ]
+      }
+    },
+    "rotation": {
+      "old_secret_status": 401,
+      "new_secret_works": true,
+      "connection_updates": 0
+    },
+    "scope_outside_grant": {
+      "status": 400,
+      "error": "invalid_scope"
+    }
+  }
+}
