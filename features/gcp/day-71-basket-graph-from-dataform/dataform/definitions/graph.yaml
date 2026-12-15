@@ -1,0 +1,46 @@
+# Workflow property graph (Dataform, Preview 2026-12-14): Dataform compiles this into CREATE OR REPLACE PROPERTY GRAPH
+# and runs it after the four tables it references (source.ref makes them upstream dependencies).
+version: 0.2.0.dev0/google
+job_labels:
+  program: cloud-microfeatures
+  feature_day: "71"
+  team: merch
+semantic_model:
+  - name: grocery_basket_graph
+    description: Stores, baskets, basket lines and products of the Chicago pilot, for frequently-bought-together analysis.
+    entities:
+      - name: Store
+        source:
+          ref: stores
+        primary_key: [store_id]
+      - name: Basket
+        source:
+          ref: baskets
+        primary_key: [basket_id]
+      - name: Line
+        source:
+          ref: basket_lines
+        primary_key: [line_id]
+      - name: Product
+        source:
+          ref: products
+        primary_key: [product_id]
+    relationships:
+      - name: at_store
+        description: A basket was rung up at one store.
+        from: Basket
+        to: Store
+        from_columns: [store_id]
+        to_columns: [store_id]
+      - name: in_basket
+        description: A line belongs to one basket.
+        from: Line
+        to: Basket
+        from_columns: [basket_id]
+        to_columns: [basket_id]
+      - name: of_product
+        description: A line is for one product.
+        from: Line
+        to: Product
+        from_columns: [product_id]
+        to_columns: [product_id]

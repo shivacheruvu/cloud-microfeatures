@@ -1,0 +1,8 @@
+config {
+  type: "table",
+  description: "Three Chicago stores."
+}
+
+SELECT 'chi01' AS store_id, 'Lincoln Park' AS store_name
+UNION ALL SELECT 'chi02', 'Pilsen'
+UNION ALL SELECT 'chi03', 'Hyde Park'

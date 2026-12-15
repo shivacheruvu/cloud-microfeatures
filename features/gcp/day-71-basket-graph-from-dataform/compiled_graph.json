@@ -1,0 +1,208 @@
+{
+  "propertyGraphs": [
+    {
+      "target": {
+        "schema": "grocery_graph",
+        "name": "grocery_basket_graph",
+        "database": "grocery-demo"
+      },
+      "canonicalTarget": {
+        "schema": "grocery_graph",
+        "name": "grocery_basket_graph",
+        "database": "grocery-demo"
+      },
+      "dependencyTargets": [
+        {
+          "schema": "grocery_graph",
+          "name": "stores",
+          "database": "grocery-demo"
+        },
+        {
+          "schema": "grocery_graph",
+          "name": "baskets",
+          "database": "grocery-demo"
+        },
+        {
+          "schema": "grocery_graph",
+          "name": "basket_lines",
+          "database": "grocery-demo"
+        },
+        {
+          "schema": "grocery_graph",
+          "name": "products",
+          "database": "grocery-demo"
+        }
+      ],
+      "fileName": "definitions/graph.yaml",
+      "description": "Stores, baskets, basket lines and products of the Chicago pilot, for frequently-bought-together analysis.",
+      "nodes": [
+        {
+          "name": "Store",
+          "dataSource": {
+            "schema": "grocery_graph",
+            "name": "stores",
+            "database": "grocery-demo"
+          },
+          "keys": [
+            "store_id"
+          ]
+        },
+        {
+          "name": "Basket",
+          "dataSource": {
+            "schema": "grocery_graph",
+            "name": "baskets",
+            "database": "grocery-demo"
+          },
+          "keys": [
+            "basket_id"
+          ]
+        },
+        {
+          "name": "Line",
+          "dataSource": {
+            "schema": "grocery_graph",
+            "name": "basket_lines",
+            "database": "grocery-demo"
+          },
+          "keys": [
+            "line_id"
+          ]
+        },
+        {
+          "name": "Product",
+          "dataSource": {
+            "schema": "grocery_graph",
+            "name": "products",
+            "database": "grocery-demo"
+          },
+          "keys": [
+            "product_id"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "name": "at_store",
+          "dataSource": {
+            "schema": "grocery_graph",
+            "name": "baskets",
+            "database": "grocery-demo"
+          },
+          "keys": [
+            "basket_id"
+          ],
+          "source": {
+            "node": "Basket",
+            "edgeColumns": [
+              "basket_id"
+            ],
+            "nodeColumns": [
+              "basket_id"
+            ]
+          },
+          "destination": {
+            "node": "Store",
+            "edgeColumns": [
+              "store_id"
+            ],
+            "nodeColumns": [
+              "store_id"
+            ]
+          },
+          "labels": [
+            {
+              "name": "at_store",
+              "description": "A basket was rung up at one store.",
+              "importAll": false,
+              "isDefault": true
+            }
+          ]
+        },
+        {
+          "name": "in_basket",
+          "dataSource": {
+            "schema": "grocery_graph",
+            "name": "basket_lines",
+            "database": "grocery-demo"
+          },
+          "keys": [
+            "line_id"
+          ],
+          "source": {
+            "node": "Line",
+            "edgeColumns": [
+              "line_id"
+            ],
+            "nodeColumns": [
+              "line_id"
+            ]
+          },
+          "destination": {
+            "node": "Basket",
+            "edgeColumns": [
+              "basket_id"
+            ],
+            "nodeColumns": [
+              "basket_id"
+            ]
+          },
+          "labels": [
+            {
+              "name": "in_basket",
+              "description": "A line belongs to one basket.",
+              "importAll": false,
+              "isDefault": true
+            }
+          ]
+        },
+        {
+          "name": "of_product",
+          "dataSource": {
+            "schema": "grocery_graph",
+            "name": "basket_lines",
+            "database": "grocery-demo"
+          },
+          "keys": [
+            "line_id"
+          ],
+          "source": {
+            "node": "Line",
+            "edgeColumns": [
+              "line_id"
+            ],
+            "nodeColumns": [
+              "line_id"
+            ]
+          },
+          "destination": {
+            "node": "Product",
+            "edgeColumns": [
+              "product_id"
+            ],
+            "nodeColumns": [
+              "product_id"
+            ]
+          },
+          "labels": [
+            {
+              "name": "of_product",
+              "description": "A line is for one product.",
+              "importAll": false,
+              "isDefault": true
+            }
+          ]
+        }
+      ],
+      "graphBody": "NODE TABLES (\n  `grocery-demo.grocery_graph.stores` AS Store KEY (store_id) PROPERTIES ALL COLUMNS,\n  `grocery-demo.grocery_graph.baskets` AS Basket KEY (basket_id) PROPERTIES ALL COLUMNS,\n  `grocery-demo.grocery_graph.basket_lines` AS Line KEY (line_id) PROPERTIES ALL COLUMNS,\n  `grocery-demo.grocery_graph.products` AS Product KEY (product_id) PROPERTIES ALL COLUMNS\n)\nEDGE TABLES (\n  `grocery-demo.grocery_graph.baskets` AS at_store KEY (basket_id) SOURCE KEY (basket_id) REFERENCES Basket (basket_id) DESTINATION KEY (store_id) REFERENCES Store (store_id) DEFAULT LABEL OPTIONS(description=\"A basket was rung up at one store.\") NO PROPERTIES,\n  `grocery-demo.grocery_graph.basket_lines` AS in_basket KEY (line_id) SOURCE KEY (line_id) REFERENCES Line (line_id) DESTINATION KEY (basket_id) REFERENCES Basket (basket_id) DEFAULT LABEL OPTIONS(description=\"A line belongs to one basket.\") NO PROPERTIES,\n  `grocery-demo.grocery_graph.basket_lines` AS of_product KEY (line_id) SOURCE KEY (line_id) REFERENCES Line (line_id) DESTINATION KEY (product_id) REFERENCES Product (product_id) DEFAULT LABEL OPTIONS(description=\"A line is for one product.\") NO PROPERTIES\n)",
+      "disabled": false,
+      "actionDescriptor": {
+        "jobLabels": {
+          "program": "cloud-microfeatures",
+          "feature_day": "71",
+          "team": "merch"
+        }
+      }
+    }
+  ]
+}

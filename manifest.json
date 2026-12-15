@@ -3100,6 +3100,29 @@
         "released": "2026-12-02",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 71,
+      "platform": "gcp",
+      "slug": "day-71-basket-graph-from-dataform",
+      "date": "2026-12-14",
+      "title": "A frequently-bought-together graph defined in a Dataform workflow",
+      "summary": "A four-table grocery Dataform pipeline (stores, products, baskets, basket lines) declares a BigQuery property graph in definitions/graph.yaml: Store, Basket, Line and Product nodes with at_store, in_basket and of_product edges. Dataform compiles it into CREATE OR REPLACE PROPERTY GRAPH and runs it after the tables it references, with its own job labels. Two GQL questions (frequently bought together, units per store and aisle) run through GRAPH_TABLE and must equal DuckDB joins.",
+      "headline": "4 node and 3 edge tables from graph.yaml; 12 product pairs share a basket; milk + spinach in 3 baskets",
+      "skills": [
+        "Dataform",
+        "BigQuery Graph",
+        "GQL",
+        "Property graphs",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-71-basket-graph-from-dataform",
+      "new_feature": {
+        "name": "Dataform workflow property graphs (graph.yaml, Preview)",
+        "released": "2026-12-14",
+        "source": "https://docs.cloud.google.com/release-notes"
+      }
     }
   ]
 }

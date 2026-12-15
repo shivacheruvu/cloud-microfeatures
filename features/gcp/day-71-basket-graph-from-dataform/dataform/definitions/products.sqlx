@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  description: "Ten products with their aisle."
+}
+
+SELECT 'milk_1gal' AS product_id, 'dairy' AS aisle
+UNION ALL SELECT 'greek_yogurt', 'dairy'
+UNION ALL SELECT 'avocado', 'produce'
+UNION ALL SELECT 'spinach', 'produce'
+UNION ALL SELECT 'bananas', 'produce'
+UNION ALL SELECT 'rice_2lb', 'pantry'
+UNION ALL SELECT 'pasta', 'pantry'
+UNION ALL SELECT 'black_beans', 'pantry'
+UNION ALL SELECT 'sourdough', 'bakery'
+UNION ALL SELECT 'bagels', 'bakery'

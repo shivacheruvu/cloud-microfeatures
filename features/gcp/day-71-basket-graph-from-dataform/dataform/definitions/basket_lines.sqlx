@@ -1,0 +1,32 @@
+config {
+  type: "table",
+  description: "27 POS basket lines (prices in cents). Basket b015 has two bagels lines."
+}
+
+SELECT 'l01' AS line_id, 'b001' AS basket_id, 'milk_1gal' AS product_id, 3 AS qty, 389 AS price_cents
+UNION ALL SELECT 'l02', 'b002', 'avocado', 4, 149
+UNION ALL SELECT 'l03', 'b002', 'spinach', 3, 399
+UNION ALL SELECT 'l04', 'b003', 'avocado', 1, 149
+UNION ALL SELECT 'l05', 'b004', 'rice_2lb', 2, 329
+UNION ALL SELECT 'l06', 'b004', 'greek_yogurt', 2, 549
+UNION ALL SELECT 'l07', 'b005', 'milk_1gal', 1, 389
+UNION ALL SELECT 'l08', 'b005', 'spinach', 1, 399
+UNION ALL SELECT 'l09', 'b005', 'pasta', 3, 199
+UNION ALL SELECT 'l10', 'b006', 'sourdough', 1, 599
+UNION ALL SELECT 'l11', 'b007', 'milk_1gal', 3, 389
+UNION ALL SELECT 'l12', 'b008', 'bagels', 3, 449
+UNION ALL SELECT 'l13', 'b008', 'bananas', 3, 29
+UNION ALL SELECT 'l14', 'b009', 'bagels', 4, 449
+UNION ALL SELECT 'l15', 'b010', 'spinach', 4, 399
+UNION ALL SELECT 'l16', 'b011', 'pasta', 2, 199
+UNION ALL SELECT 'l17', 'b012', 'bananas', 3, 29
+UNION ALL SELECT 'l18', 'b012', 'avocado', 4, 149
+UNION ALL SELECT 'l19', 'b012', 'pasta', 1, 199
+UNION ALL SELECT 'l20', 'b013', 'bananas', 1, 29
+UNION ALL SELECT 'l21', 'b013', 'spinach', 4, 399
+UNION ALL SELECT 'l22', 'b013', 'milk_1gal', 3, 389
+UNION ALL SELECT 'l23', 'b014', 'milk_1gal', 4, 389
+UNION ALL SELECT 'l24', 'b014', 'spinach', 2, 399
+UNION ALL SELECT 'l25', 'b015', 'black_beans', 2, 119
+UNION ALL SELECT 'l26', 'b015', 'bagels', 1, 449
+UNION ALL SELECT 'l27', 'b015', 'bagels', 4, 449

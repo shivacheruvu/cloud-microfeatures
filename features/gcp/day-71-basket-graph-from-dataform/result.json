@@ -1,0 +1,108 @@
+{
+  "engine": "graph.yaml plan + DuckDB joins (local) / Dataform CLI on BigQuery, GQL GRAPH_TABLE (cloud)",
+  "dataform_core": "3.2.1",
+  "graph": "grocery_basket_graph",
+  "nodes": {
+    "Store": "stores",
+    "Basket": "baskets",
+    "Line": "basket_lines",
+    "Product": "products"
+  },
+  "edges": {
+    "at_store": "Basket -> Store",
+    "in_basket": "Line -> Basket",
+    "of_product": "Line -> Product"
+  },
+  "depends_on": [
+    "basket_lines",
+    "baskets",
+    "products",
+    "stores"
+  ],
+  "job_labels": {
+    "program": "cloud-microfeatures",
+    "feature_day": "71",
+    "team": "merch"
+  },
+  "rows": {
+    "stores": 3,
+    "products": 10,
+    "baskets": 15,
+    "basket_lines": 27
+  },
+  "pairs_sharing_a_basket": 12,
+  "top_pair": {
+    "product_a": "milk_1gal",
+    "product_b": "spinach",
+    "baskets": 3
+  },
+  "pairs_in_2_plus_baskets": [
+    {
+      "product_a": "milk_1gal",
+      "product_b": "spinach",
+      "baskets": 3
+    }
+  ],
+  "store_aisle": [
+    {
+      "store_name": "Hyde Park",
+      "aisle": "bakery",
+      "units": 6,
+      "baskets": 2
+    },
+    {
+      "store_name": "Hyde Park",
+      "aisle": "dairy",
+      "units": 10,
+      "baskets": 3
+    },
+    {
+      "store_name": "Hyde Park",
+      "aisle": "pantry",
+      "units": 2,
+      "baskets": 1
+    },
+    {
+      "store_name": "Hyde Park",
+      "aisle": "produce",
+      "units": 7,
+      "baskets": 2
+    },
+    {
+      "store_name": "Lincoln Park",
+      "aisle": "bakery",
+      "units": 7,
+      "baskets": 2
+    },
+    {
+      "store_name": "Lincoln Park",
+      "aisle": "dairy",
+      "units": 3,
+      "baskets": 1
+    },
+    {
+      "store_name": "Lincoln Park",
+      "aisle": "produce",
+      "units": 10,
+      "baskets": 2
+    },
+    {
+      "store_name": "Pilsen",
+      "aisle": "dairy",
+      "units": 3,
+      "baskets": 2
+    },
+    {
+      "store_name": "Pilsen",
+      "aisle": "pantry",
+      "units": 8,
+      "baskets": 4
+    },
+    {
+      "store_name": "Pilsen",
+      "aisle": "produce",
+      "units": 13,
+      "baskets": 4
+    }
+  ]
+}
