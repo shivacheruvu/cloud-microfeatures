@@ -3093,7 +3093,7 @@
         "OAuth 2.0 client credentials",
         "REST API"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/databricks/day-70-loyalty-jdbc-oauth-m2m",
       "new_feature": {
         "name": "OAuth M2M authentication for JDBC Unity Catalog connections (GA)",

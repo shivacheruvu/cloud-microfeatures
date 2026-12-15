@@ -51,19 +51,21 @@ else
   echo "::warning title=Day 71: PROPERTY_GRAPHS query failed::$(redact < "$DIR/err")"
 fi
 
-# 3. GQL answers equal DuckDB
+# 3. GQL answers equal DuckDB. A graph query reads all four tables, each billed at the 10 MiB minimum, so the usual
+#    20 MiB cap is too small (cloud run of 2026-12-15); 100 MiB caps it at about $0.0006 per query.
+GRAPH_CAP=104857600
 fail=0
 for q in pairs store_aisle; do
   python basket_graph.py --sql "$q" "${GCP_PROJECT_ID}.${DS}" > "$DIR/q.sql"
-  if bq --quiet --location=US --format=json query --nouse_legacy_sql --maximum_bytes_billed=20971520 \
+  if bq --quiet --location=US --format=json query --nouse_legacy_sql --maximum_bytes_billed=$GRAPH_CAP \
        --max_rows=500 < "$DIR/q.sql" >"$DIR/out.json" 2>"$DIR/err"; then
     python basket_graph.py --check-rows "$q" "$DIR/out.json" || fail=1
     continue
   fi
-  # GRAPH_TABLE refused (first cloud run, 2026-12-15): report why, then ask the same question in the GQL statement form
+  # GRAPH_TABLE refused: report why, then ask the same question in the GQL statement form
   echo "::warning title=Day 71: GRAPH_TABLE ${q} refused::$( (cat "$DIR/err" "$DIR/out.json") | redact)"
   python basket_graph.py --sql-flat "$q" "${GCP_PROJECT_ID}.${DS}" > "$DIR/q.sql"
-  if bq --quiet --location=US --format=json query --nouse_legacy_sql --maximum_bytes_billed=20971520 \
+  if bq --quiet --location=US --format=json query --nouse_legacy_sql --maximum_bytes_billed=$GRAPH_CAP \
        --max_rows=1000 < "$DIR/q.sql" >"$DIR/out.json" 2>"$DIR/err"; then
     python basket_graph.py --check-flat "$q" "$DIR/out.json" || fail=1
   else
