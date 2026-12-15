@@ -6,3 +6,4 @@ pandas>=2.2,<3   # pandas API on Spark (day 29 Databricks local run; pyspark 4.3
 pyarrow>=18   # pandas API on Spark (day 29 Databricks local run)
 zstandard>=0.23   # libzstd reference for BigQuery ZSTD_COMPRESS (day 36 Google Cloud)
 cryptography>=42   # AES for the local FF1 reference (day 67 Google Cloud)
+pyyaml>=6   # graph.yaml plan (day 71 Google Cloud)

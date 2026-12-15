@@ -1,0 +1,7 @@
+# Dataform project for day 71. The cloud run overrides the project, dataset and assertion dataset on the command line.
+defaultProject: grocery-demo
+defaultLocation: US
+defaultDataset: grocery_graph
+defaultAssertionDataset: grocery_graph
+# Workflow property graphs (definitions/graph.yaml) need Dataform core 3.1.4 or later.
+dataformCoreVersion: 3.2.1
