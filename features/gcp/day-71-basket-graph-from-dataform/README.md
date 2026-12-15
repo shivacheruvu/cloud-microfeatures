@@ -72,3 +72,7 @@ grouping the flat rows locally. The result must still equal DuckDB.
 billed`**. A graph query reads all four tables, each billed at BigQuery's 10 MiB minimum, so the repo's usual 20 MiB
 cap is too small. **Fixed forward:** the two graph queries get a 100 MiB cap (about $0.0006 each). The GQL
 statement fallback stays in place.
+
+**Third cloud run (merge of #221): ran end to end.** Compile = plan; `dataform run` built the 4 tables and the graph
+(listed in `INFORMATION_SCHEMA.PROPERTY_GRAPHS`); both questions through **`GRAPH_TABLE`** equal DuckDB: 12 product
+pairs (top milk_1gal + spinach, 3 baskets) and 10 store-aisle rows. The gcp job is green.
