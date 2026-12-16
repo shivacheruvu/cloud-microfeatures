@@ -1,0 +1,57 @@
+{
+  "engine": "Local planner over the documented entry link rules / Dataplex REST API (cloud)",
+  "location": "us-central1",
+  "entry_link_type": {
+    "id": "cmf-d72-feeds-into",
+    "directed": true,
+    "source_allowed": [
+      "cmf-d72-grocery-feed"
+    ],
+    "target_allowed": "all types"
+  },
+  "entries": 6,
+  "feeds": 4,
+  "reports": 2,
+  "links": [
+    [
+      "anteater-scan-export",
+      "replenishment-orders"
+    ],
+    [
+      "off-daily-delta",
+      "supplier-price-book"
+    ],
+    [
+      "store-planogram",
+      "replenishment-orders"
+    ],
+    [
+      "supplier-price-book",
+      "margin-report"
+    ]
+  ],
+  "refused_by_rules": [
+    {
+      "id": "margin-to-replenishment",
+      "source": "margin-report",
+      "target": "replenishment-orders",
+      "why": "source type not allowed"
+    },
+    {
+      "id": "price-book-to-itself",
+      "source": "supplier-price-book",
+      "target": "supplier-price-book",
+      "why": "an entry can't link to itself"
+    }
+  ],
+  "upstream": {
+    "margin-report": [
+      "off-daily-delta",
+      "supplier-price-book"
+    ],
+    "replenishment-orders": [
+      "anteater-scan-export",
+      "store-planogram"
+    ]
+  }
+}
