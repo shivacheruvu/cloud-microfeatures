@@ -167,6 +167,7 @@ Days 1–14 run on the Databricks 14-day trial, then on Databricks Free Edition.
 | 69 | [Chargeback labels on every BigQuery job of a Dataform pipeline](features/gcp/day-69-dataform-chargeback-labels) | [Custom BigQuery job labels in Dataform (defaultJobLabels / jobLabels, Dataform core 3.1.3+, GA)](https://docs.cloud.google.com/release-notes) (2026-12-04) | Dataform, BigQuery job labels, INFORMATION_SCHEMA.JOBS_BY_USER, Dataform CLI, DuckDB | ran |
 | 70 | [A grocery-feeds data product built from custom catalog entries](features/gcp/day-70-grocery-feeds-data-product) | [Knowledge Catalog data products with entries in custom entry groups as data assets](https://docs.cloud.google.com/release-notes) (2026-12-10) | Knowledge Catalog, Dataplex, Data products, Custom entries, REST API | ran |
 | 71 | [A frequently-bought-together graph defined in a Dataform workflow](features/gcp/day-71-basket-graph-from-dataform) | [Dataform workflow property graphs (graph.yaml, Preview)](https://docs.cloud.google.com/release-notes) (2026-12-14) | Dataform, BigQuery Graph, GQL, Property graphs, DuckDB | ran |
+| 72 | [Which feeds build the margin report? A custom feeds-into link type in Knowledge Catalog](features/gcp/day-72-feed-links) | [Entry link types and entry links in Knowledge Catalog (custom relationship templates, GA)](https://docs.cloud.google.com/dataplex/docs/release-notes) (2026-11-30) | Knowledge Catalog, Dataplex REST API, Entry links, Data lineage, Python | built |
 <!-- gcp:end -->
 
 ## Run any of them yourself

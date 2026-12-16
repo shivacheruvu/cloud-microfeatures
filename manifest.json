@@ -3146,6 +3146,29 @@
         "released": "2026-12-07",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 72,
+      "platform": "gcp",
+      "slug": "day-72-feed-links",
+      "date": "2026-12-15",
+      "title": "Which feeds build the margin report? A custom feeds-into link type in Knowledge Catalog",
+      "summary": "Four grocery feed entries and two report entries in a custom entry group are connected with a custom directed entry link type, feeds-into, whose source side only allows the feed entry type. Four links are read back and must equal the plan, and walking them answers which feeds build each report: the margin report depends on the supplier price book and, two hops back, the Open Food Facts delta. A report-as-source link and a self-link are tried and reported, the link type's delete is checked for taking its links with it, and everything is deleted.",
+      "headline": "4 feeds-into links = plan; margin report <- supplier price book <- Open Food Facts delta (2 hops)",
+      "skills": [
+        "Knowledge Catalog",
+        "Dataplex REST API",
+        "Entry links",
+        "Data lineage",
+        "Python"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-72-feed-links",
+      "new_feature": {
+        "name": "Entry link types and entry links in Knowledge Catalog (custom relationship templates, GA)",
+        "released": "2026-11-30",
+        "source": "https://docs.cloud.google.com/dataplex/docs/release-notes"
+      }
     }
   ]
 }
