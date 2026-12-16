@@ -1,0 +1,76 @@
+{
+  "engine": "In-memory model of the documented rules (local) / SCIM + service principal secrets + /oidc/v1/token + Jobs and SQL warehouses list APIs (cloud)",
+  "service_principal": "microfeatures-day71-price-board",
+  "secret_scopes": [
+    "sql"
+  ],
+  "secret_lifetime": "3600s",
+  "steps": [
+    {
+      "step": "create the price-board service principal",
+      "outcome": "ok"
+    },
+    {
+      "step": "create a secret scoped to sql (1 hour)",
+      "outcome": "ok",
+      "scopes": [
+        "sql"
+      ]
+    },
+    {
+      "step": "create an unscoped control secret (1 hour)",
+      "outcome": "ok"
+    },
+    {
+      "step": "scoped secret: token for sql is issued",
+      "outcome": "ok",
+      "status": 200
+    },
+    {
+      "step": "scoped secret cannot reach the Jobs API (sql token, or asking for all-apis)",
+      "outcome": "ok"
+    },
+    {
+      "step": "unscoped control secret reaches the Jobs API (the refusal is the scope)",
+      "outcome": "ok"
+    },
+    {
+      "step": "delete both secrets",
+      "outcome": "ok",
+      "left": 0
+    },
+    {
+      "step": "delete the service principal",
+      "outcome": "ok",
+      "left": 0
+    }
+  ],
+  "outcomes": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+  ],
+  "probes_local_model": {
+    "scopes_echoed_on_create": [
+      "sql"
+    ],
+    "scoped_sql_token": {
+      "jobs": 403,
+      "sql_warehouses": 200
+    },
+    "scoped_all_apis_request": {
+      "token_status": 400,
+      "error": "invalid_scope",
+      "jobs_status": null
+    },
+    "control_all_apis_token": {
+      "token_status": 200,
+      "jobs_status": 200
+    }
+  }
+}

@@ -3123,6 +3123,29 @@
         "released": "2026-12-14",
         "source": "https://docs.cloud.google.com/release-notes"
       }
+    },
+    {
+      "day": 71,
+      "platform": "databricks",
+      "slug": "day-71-price-board-scoped-secret",
+      "date": "2026-12-15",
+      "title": "A store price-board service principal whose OAuth secret only opens SQL",
+      "summary": "A store price-board service principal gets an OAuth secret bound to the sql API scope (1-hour lifetime) and an unscoped control secret. Tokens minted from the scoped secret cannot reach the Jobs API, whether they ask for sql or for all-apis, while the control secret's token can, so the refusal comes from the scope. Both secrets and the service principal are deleted. REST only, no compute; every step's outcome must equal an in-memory model of the documented rules.",
+      "headline": "8 of 8 steps ok; sql-scoped secret: Jobs API refused, all-apis refused (invalid_scope); control secret lists jobs",
+      "skills": [
+        "OAuth M2M",
+        "Service principals",
+        "SCIM",
+        "Databricks REST API",
+        "Python"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-71-price-board-scoped-secret",
+      "new_feature": {
+        "name": "Scoped OAuth secrets for service principals (scopes bound to a secret, GA)",
+        "released": "2026-12-07",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+      }
     }
   ]
 }
