@@ -3208,7 +3208,7 @@
         "Custom lineage",
         "Python"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-73-recall-lineage-search",
       "new_feature": {
         "name": "Multi-region lineage search (searchLineageStreaming, GA)",
