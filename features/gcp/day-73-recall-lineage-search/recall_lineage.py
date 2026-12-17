@@ -220,10 +220,12 @@ class Lineage:
                 "startTime": t0, "endTime": _now()})
 
     def search(self, root: str, direction: str, locations: list[str]) -> tuple[list[dict], list[str]]:
-        body = {"parent": f"projects/{self.project}/locations/us", "locations": locations,
+        # the request's own location must be one of the searched locations (the API says so on a 400)
+        ploc = "us" if "us" in locations else locations[0]
+        body = {"parent": f"projects/{self.project}/locations/{ploc}", "locations": locations,
                 "rootCriteria": {"entities": {"entities": [{"fullyQualifiedName": self.fqn(root)}]}},
                 "direction": direction, "limits": {"maxDepth": 10, "maxResults": 1000}}
-        out = self.call("POST", f"{self.base('us')}:searchLineageStreaming", body)
+        out = self.call("POST", f"{self.base(ploc)}:searchLineageStreaming", body)
         links, unreachable = [], []
         for c in stream_chunks(out):
             if "error" in c:
