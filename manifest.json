@@ -3192,6 +3192,29 @@
         "released": "2026-12-11",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 73,
+      "platform": "gcp",
+      "slug": "day-73-recall-lineage-search",
+      "date": "2026-12-16",
+      "title": "A supplier-lot recall traced across three locations in one lineage search",
+      "summary": "Custom lineage for a romaine lot recall is written with the Data Lineage API in us-east1 (east DC), us-central1 (central DC, Chicago store stock, plus an unrelated bakery chain) and the us multi-region (store sales and the recall notice list): 4 processes, 9 links. searchLineageStreaming walks downstream from the lot over all three locations, over us-central1 alone, and upstream from NYC sales; each search must return exactly the links of a local breadth-first walk. Everything is deleted afterwards.",
+      "headline": "Recall search over 3 locations: 8 links, 7 tables, depth 4; us-central1 alone finds 2 tables and misses 5 (incl. the recall notice list)",
+      "skills": [
+        "Data Lineage API",
+        "Knowledge Catalog",
+        "searchLineageStreaming",
+        "Custom lineage",
+        "Python"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-73-recall-lineage-search",
+      "new_feature": {
+        "name": "Multi-region lineage search (searchLineageStreaming, GA)",
+        "released": "2026-12-11",
+        "source": "https://docs.cloud.google.com/dataplex/docs/release-notes"
+      }
     }
   ]
 }
