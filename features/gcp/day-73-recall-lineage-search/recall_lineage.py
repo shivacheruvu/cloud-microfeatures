@@ -243,11 +243,25 @@ def pairs(links: list[dict]) -> list[tuple[str, str]]:
     return sorted((x["source"], x["target"]) for x in links)
 
 
-def run_cloud(lin: Lineage, number: str | None = None, wait_s: int = 240) -> int:
+def api_not_ready(e: ApiError) -> bool:
+    t = str(e).lower()
+    return e.status == 403 and ("has not been used" in t or "is disabled" in t or "service_disabled" in t)
+
+
+def run_cloud(lin: Lineage, number: str | None = None, wait_s: int = 240, enable_wait_s: int = 420) -> int:
     p = plan()
     redact = lambda s: s.replace(lin.project, "<project>").replace(number or "\0", "<number>")  # noqa: E731
     try:
-        lin.cleanup()
+        # a freshly enabled API can answer 403 SERVICE_DISABLED for a few minutes: wait for it
+        enable_deadline = time.monotonic() + enable_wait_s
+        while True:
+            try:
+                lin.cleanup()
+                break
+            except ApiError as e:
+                if not api_not_ready(e) or time.monotonic() > enable_deadline:
+                    raise
+                lin.sleep(30)
         for display, (loc, links) in PROCESSES.items():
             lin.write(display, loc, links)
         got, problems = {}, []
