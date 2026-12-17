@@ -10,7 +10,9 @@ set -euo pipefail
 : "${GCP_PROJECT_ID:?}"
 cd "$(dirname "$0")"
 redact() { sed -E -e "s/${GCP_PROJECT_ID}/<project>/g" -e 's/[0-9]{6,}/<number>/g' -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<email>/g'; }
-gcloud services enable datalineage.googleapis.com --project "$GCP_PROJECT_ID" 2>&1 | redact | tail -2 || true
+if ! out=$(gcloud services enable datalineage.googleapis.com --project "$GCP_PROJECT_ID" 2>&1); then
+  echo "::warning title=Google Cloud day 73::enabling the Data Lineage API failed: $(echo "$out" | redact | tail -1 | cut -c1-300)"
+fi
 GCP_PROJECT_NUMBER=$(gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectNumber)' 2>/dev/null || true)
 export GCP_PROJECT_NUMBER
 python recall_lineage.py --cloud 2>&1 | redact

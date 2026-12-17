@@ -131,3 +131,19 @@ def test_cloud_api_error_is_reported(capsys):
     assert rl.run_cloud(lin, wait_s=0) == 1
     out = capsys.readouterr().out
     assert "::error" in out and "proj-x" not in out and "<project>" in out
+
+
+def test_waits_for_a_freshly_enabled_api(capsys):
+    fake = FakeLineage("proj-x")
+    state = {"n": 0}
+
+    def slow_start(method, url, body=None):
+        state["n"] += 1
+        if state["n"] <= 2:
+            return 403, (b'{"error": {"message": "Data Lineage API has not been used in project proj-x before or it '
+                         b'is disabled."}}')
+        return fake(method, url, body)
+    slept = []
+    lin = rl.Lineage("proj-x", transport=slow_start, sleep=slept.append)
+    assert rl.run_cloud(lin, wait_s=0) == 0
+    assert slept.count(30) == 2 and "::notice" in capsys.readouterr().out and not fake.processes
