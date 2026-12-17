@@ -56,4 +56,9 @@ Lineage metadata only, about 25 Data Lineage API calls: $0. Nothing is kept.
 | NYC sales upstream | us, us-central1, us-east1 | 3 | 3 | store_stock_nyc, dc_east_receipts, supplier_lot_feed |
 
 The single-region search misses 5 of 7 affected tables, including the recall notice list. The bakery chain never
-shows up. Numbers in [`result.json`](result.json). Cloud result: see the day's report.
+shows up. Numbers in [`result.json`](result.json).
+
+**Cloud (third run, after #229):** all three searches returned exactly the local links, with the same depths: 8
+links across us, us-central1 and us-east1 down to recall_notice_list, 2 for us-central1 alone, and 3 upstream of
+pos_sales_nyc. All 4 processes were deleted. Note: the request's own location (`parent`) must be one of the
+searched locations.
