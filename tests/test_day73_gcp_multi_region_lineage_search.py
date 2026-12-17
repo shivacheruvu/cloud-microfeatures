@@ -54,6 +54,10 @@ class FakeLineage:
         path = url.split("/v1/", 1)[1]
         if method == "POST" and path.endswith(":searchLineageStreaming"):
             assert body["parent"] == path.split(":")[0]
+            loc = body["parent"].rsplit("/", 1)[-1]
+            if loc not in body["locations"]:  # what the real API answered on 2026-12-16
+                return 400, json.dumps({"error": {"message": f"Location {loc} needs to be in the list of locations "
+                                                             f"{body['locations']}."}}).encode()
             return 200, self.search(body)
         m = re.fullmatch(r"projects/[^/]+/locations/([^/]+)/processes(\?.*)?", path)
         if m and method == "GET":
@@ -113,6 +117,7 @@ def test_cloud_flow_passes_and_cleans_up(capsys):
     assert "proj-x" not in out and "123456789" not in out
     assert not fake.processes and not fake.events          # everything deleted
     assert any(u.endswith("/locations/us:searchLineageStreaming") for _, u in fake.calls)
+    assert any(u.endswith("/locations/us-central1:searchLineageStreaming") for _, u in fake.calls)
     assert any("/locations/us-east1/processes" in u for _, u in fake.calls)
 
 
