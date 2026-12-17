@@ -1,0 +1,69 @@
+{
+  "engine": "Local breadth-first walk over the documented search / Data Lineage API searchLineageStreaming (cloud)",
+  "processes": 4,
+  "links_written": 9,
+  "locations": [
+    "us",
+    "us-central1",
+    "us-east1"
+  ],
+  "queries": {
+    "recall downstream, all locations": {
+      "root": "supplier_lot_feed",
+      "direction": "DOWNSTREAM",
+      "locations": [
+        "us",
+        "us-central1",
+        "us-east1"
+      ],
+      "links": 8,
+      "max_depth": 4,
+      "entities": [
+        "dc_central_receipts",
+        "dc_east_receipts",
+        "pos_sales_chi",
+        "pos_sales_nyc",
+        "recall_notice_list",
+        "store_stock_chi",
+        "store_stock_nyc"
+      ]
+    },
+    "recall downstream, us-central1 only": {
+      "root": "supplier_lot_feed",
+      "direction": "DOWNSTREAM",
+      "locations": [
+        "us-central1"
+      ],
+      "links": 2,
+      "max_depth": 2,
+      "entities": [
+        "dc_central_receipts",
+        "store_stock_chi"
+      ]
+    },
+    "NYC sales upstream, all locations": {
+      "root": "pos_sales_nyc",
+      "direction": "UPSTREAM",
+      "locations": [
+        "us",
+        "us-central1",
+        "us-east1"
+      ],
+      "links": 3,
+      "max_depth": 3,
+      "entities": [
+        "dc_east_receipts",
+        "store_stock_nyc",
+        "supplier_lot_feed"
+      ]
+    }
+  },
+  "missed_by_single_location": [
+    "dc_east_receipts",
+    "pos_sales_chi",
+    "pos_sales_nyc",
+    "recall_notice_list",
+    "store_stock_nyc"
+  ],
+  "headline": "Lot recall: 7 downstream tables in 3 locations from one search (depth 4); us-central1 alone finds 2 and misses 5, including the recall notice list"
+}
