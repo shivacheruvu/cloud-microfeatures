@@ -57,5 +57,8 @@ Catalog metadata only (about 40 API calls). Knowledge Catalog CRUD calls have no
 
 ## Result
 Local plan: 6 entries (4 feeds, 2 reports), 4 links. The margin report depends on 2 feeds, one of them two hops back.
-Replenishment depends on 2 feeds. 2 candidate links are refused by the rules. Cloud result: see the day's report.
-Numbers in [`result.json`](result.json).
+Replenishment depends on 2 feeds. 2 candidate links are refused by the rules. Numbers in [`result.json`](result.json).
+
+**Cloud (daily run, 2026-12-16):** matched the plan. The 4 links read back and the upstream walks equal local, both
+rule-breaking links were refused with 400, and 0 of 4 links were still readable once the link type's delete finished.
+Everything was deleted.

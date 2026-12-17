@@ -3162,12 +3162,35 @@
         "Data lineage",
         "Python"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-72-feed-links",
       "new_feature": {
         "name": "Entry link types and entry links in Knowledge Catalog (custom relationship templates, GA)",
         "released": "2026-11-30",
         "source": "https://docs.cloud.google.com/dataplex/docs/release-notes"
+      }
+    },
+    {
+      "day": 72,
+      "platform": "databricks",
+      "slug": "day-72-dairy-drop-drivers",
+      "date": "2026-12-16",
+      "title": "Why did sales fall this week? ai_top_drivers finds the dairy cooler",
+      "summary": "560 synthetic daily sales lines (4 stores x 5 categories x 2 channels x 7 days) for week 49 (control) and week 50 (test), with two hidden causes: a failed dairy cooler at CHI02 and a pickup produce promo. ai_top_drivers (metric sales_usd, is_test, dimensions store/category/channel, min_support 0.04) lists single and paired dimension values by change. Locally the same contribution analysis runs as DuckDB GROUPING SETS and plain Python; the cloud run requires the top driver and every shared contributor's change to equal local.",
+      "headline": "Sales -339.96 USD (-1.8%); top drivers: dairy -768.58 and CHI02 x dairy -761.25 (-65.4%); produce x pickup +418.13 (+40.4%)",
+      "skills": [
+        "ai_top_drivers",
+        "Contribution analysis",
+        "Databricks SQL",
+        "Statement Execution API",
+        "DuckDB"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-72-dairy-drop-drivers",
+      "new_feature": {
+        "name": "ai_top_drivers table-valued function for contribution analysis (GA)",
+        "released": "2026-12-11",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
     }
   ]

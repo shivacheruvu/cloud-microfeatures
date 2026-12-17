@@ -1,0 +1,45 @@
+{
+  "engine": "DuckDB GROUPING SETS and plain Python (local) / ai_top_drivers on a serverless SQL warehouse (cloud)",
+  "rows": 560,
+  "segments": 49,
+  "min_support": 0.04,
+  "all": {
+    "metric_control": 18428.64,
+    "metric_test": 18088.68,
+    "change": -339.96,
+    "relative_change": -0.0184
+  },
+  "top_drivers": [
+    {
+      "contributor": "category=dairy",
+      "change": -768.58,
+      "relative_change": -0.1778,
+      "support": 0.2
+    },
+    {
+      "contributor": "store_id=CHI02 & category=dairy",
+      "change": -761.25,
+      "relative_change": -0.654,
+      "support": 0.05
+    },
+    {
+      "contributor": "store_id=CHI02",
+      "change": -644.1,
+      "relative_change": -0.1297,
+      "support": 0.25
+    },
+    {
+      "contributor": "category=dairy & channel=in_store",
+      "change": -569.33,
+      "relative_change": -0.1779,
+      "support": 0.1
+    },
+    {
+      "contributor": "store_id=CHI02 & channel=in_store",
+      "change": -560.58,
+      "relative_change": -0.1524,
+      "support": 0.125
+    }
+  ],
+  "headline": "Week 50 sales -339.96 USD (-1.8%); top driver category=dairy (-768.58); 49 segments over min_support 0.04"
+}
