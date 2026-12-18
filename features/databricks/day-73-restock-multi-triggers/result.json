@@ -1,0 +1,126 @@
+{
+  "engine": "Minute-by-minute trigger simulation + in-memory model of the documented Jobs API rules (local) / Jobs 2.2 REST API with every trigger paused (cloud)",
+  "manifests": 6,
+  "runs": [
+    {
+      "at": "00:00",
+      "source": "intraday_topup"
+    },
+    {
+      "at": "04:00",
+      "source": "intraday_topup"
+    },
+    {
+      "at": "04:15",
+      "source": "supplier_drop"
+    },
+    {
+      "at": "05:30",
+      "source": "morning_plan"
+    },
+    {
+      "at": "08:00",
+      "source": "intraday_topup"
+    },
+    {
+      "at": "09:42",
+      "source": "supplier_drop"
+    },
+    {
+      "at": "12:00",
+      "source": "intraday_topup"
+    },
+    {
+      "at": "15:08",
+      "source": "supplier_drop"
+    },
+    {
+      "at": "16:00",
+      "source": "intraday_topup"
+    },
+    {
+      "at": "20:00",
+      "source": "intraday_topup"
+    }
+  ],
+  "runs_by_source": {
+    "intraday_topup": 6,
+    "supplier_drop": 3,
+    "morning_plan": 1
+  },
+  "wait_minutes": {
+    "04:10": {
+      "one_schedule": 80,
+      "three_triggers": 5
+    },
+    "04:12": {
+      "one_schedule": 78,
+      "three_triggers": 3
+    },
+    "04:13": {
+      "one_schedule": 77,
+      "three_triggers": 2
+    },
+    "09:40": {
+      "one_schedule": 1190,
+      "three_triggers": 2
+    },
+    "15:05": {
+      "one_schedule": 865,
+      "three_triggers": 3
+    },
+    "15:06": {
+      "one_schedule": 864,
+      "three_triggers": 2
+    }
+  },
+  "worst_wait_minutes": {
+    "one_schedule": 1190,
+    "three_triggers": 5
+  },
+  "api_steps": [
+    {
+      "step": "create the planner with 3 paused triggers",
+      "outcome": "accepted",
+      "triggers": 3,
+      "types": [
+        "file_arrival",
+        "periodic",
+        "schedule"
+      ],
+      "all_paused": true,
+      "sources": [
+        "intraday_topup",
+        "morning_plan",
+        "supplier_drop"
+      ],
+      "same_as_sent": true
+    },
+    {
+      "step": "update with 2 triggers (drop the periodic one)",
+      "outcome": "accepted",
+      "triggers": 2,
+      "types": [
+        "file_arrival",
+        "schedule"
+      ],
+      "same_as_sent": true
+    },
+    {
+      "step": "six triggers",
+      "outcome": "refused (400)"
+    },
+    {
+      "step": "triggers next to a legacy schedule",
+      "outcome": "refused (400)"
+    },
+    {
+      "step": "continuous next to periodic",
+      "outcome": "refused (400)"
+    },
+    {
+      "step": "delete the job",
+      "outcome": "deleted"
+    }
+  ]
+}
