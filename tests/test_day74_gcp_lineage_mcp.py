@@ -112,6 +112,10 @@ class FakeServer:
                     {"type": "text", "text": "Location us-central1 needs to be \"global\""}]})
             runs = [{"name": k} for k in self.runs if k.startswith(proc + "/")]
             return self.reply(body["id"], {"content": [{"type": "text", "text": json.dumps({"runs": runs})}]})
+        loc = args["parent"].rsplit("/", 1)[-1]
+        if loc not in args["locations"]:  # what the real server answered on 2026-12-17
+            return self.reply(body["id"], {"isError": True, "content": [{"type": "text", "text": json.dumps(
+                {"error": {"code": 400, "message": f"Location {loc} needs to be in the list of locations"}})}]})
         rc = args.get("root_criteria") or args["rootCriteria"]
         root = rc["entities"]["entities"][0]["fullyQualifiedName"]
         links = [x for x in self.links if x["loc"] in args["locations"]]
