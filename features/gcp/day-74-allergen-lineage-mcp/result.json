@@ -1,0 +1,43 @@
+{
+  "engine": "Local breadth-first walk / Data Lineage remote MCP server tools search_lineage and list_runs (cloud)",
+  "processes_written": 4,
+  "links_written": 8,
+  "root": "supplier_spec_feed",
+  "locations": [
+    "us",
+    "us-central1"
+  ],
+  "search_lineage": {
+    "links": 7,
+    "tables_to_recheck": [
+      "allergen_filter_index",
+      "nutrition_facts",
+      "online_catalog",
+      "recipe_master",
+      "shelf_labels"
+    ],
+    "max_depth": 3,
+    "processes_on_path": [
+      "cmf-d74 online catalog",
+      "cmf-d74 recipe sync",
+      "cmf-d74 shelf label print"
+    ]
+  },
+  "us_central1_only": {
+    "links": 4,
+    "tables": [
+      "nutrition_facts",
+      "recipe_master",
+      "shelf_labels"
+    ],
+    "missed": [
+      "allergen_filter_index",
+      "online_catalog"
+    ]
+  },
+  "list_runs": {
+    "process": "cmf-d74 shelf label print",
+    "runs": 1
+  },
+  "headline": "Sesame in the brioche bun: one MCP search_lineage call finds 5 tables to re-check (depth 3) across 2 locations; us-central1 alone misses 2"
+}

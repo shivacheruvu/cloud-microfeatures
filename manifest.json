@@ -3238,6 +3238,29 @@
         "released": "2026-12-07",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
+    },
+    {
+      "day": 74,
+      "platform": "gcp",
+      "slug": "day-74-allergen-lineage-mcp",
+      "date": "2026-12-17",
+      "title": "Ask the lineage MCP server where a sesame recipe change flowed",
+      "summary": "Custom lineage for a recipe change (sesame added to the brioche bun) is written with the Data Lineage API in us-central1 and the us multi-region: 4 processes, 8 links. Then the data lineage remote MCP server answers over plain JSON-RPC: tools/list, search_lineage downstream from the supplier spec over both locations and over us-central1 alone, and list_runs with and without Mcp-Param-Region. Every answer must equal the local breadth-first walk; everything is deleted afterwards.",
+      "headline": "One MCP search_lineage call: 5 tables to re-check (depth 3) across 2 locations; us-central1 alone misses the online catalog and the allergen filter",
+      "skills": [
+        "Data lineage remote MCP server",
+        "Model Context Protocol",
+        "Data Lineage API",
+        "Knowledge Catalog",
+        "Python"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-74-allergen-lineage-mcp",
+      "new_feature": {
+        "name": "Data lineage remote MCP server (Knowledge Catalog, GA)",
+        "released": "2026-12-17",
+        "source": "https://docs.cloud.google.com/release-notes"
+      }
     }
   ]
 }
