@@ -3254,7 +3254,7 @@
         "Knowledge Catalog",
         "Python"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-74-allergen-lineage-mcp",
       "new_feature": {
         "name": "Data lineage remote MCP server (Knowledge Catalog, GA)",
