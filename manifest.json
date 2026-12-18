@@ -3215,6 +3215,29 @@
         "released": "2026-12-11",
         "source": "https://docs.cloud.google.com/dataplex/docs/release-notes"
       }
+    },
+    {
+      "day": 73,
+      "platform": "databricks",
+      "slug": "day-73-restock-multi-triggers",
+      "date": "2026-12-17",
+      "title": "One restock job, three triggers: supplier drops, the morning plan and a 4-hourly top-up",
+      "summary": "The restock planner keeps its 05:30 schedule and adds a file arrival trigger on the supplier-drop volume and a 4-hourly periodic trigger, all in one job's triggers array, each passing its own source job parameter. A local store-day simulation shows the longest wait from a supplier manifest to a plan falling from 1,190 minutes to 5. The cloud run creates the job with every trigger paused (no compute), checks the array comes back as sent, replaces it with two triggers, and checks that 6 triggers, triggers next to a legacy schedule, and continuous next to periodic are refused, then deletes everything.",
+      "headline": "Longest manifest-to-plan wait: 1,190 min with one schedule, 5 min with three triggers (3 supplier-drop, 1 morning, 6 top-up runs)",
+      "skills": [
+        "Lakeflow Jobs",
+        "Jobs API 2.2",
+        "File arrival triggers",
+        "Unity Catalog volumes",
+        "Python"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-73-restock-multi-triggers",
+      "new_feature": {
+        "name": "Multiple triggers for Lakeflow Jobs (triggers array, up to five per job, GA)",
+        "released": "2026-12-07",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+      }
     }
   ]
 }
