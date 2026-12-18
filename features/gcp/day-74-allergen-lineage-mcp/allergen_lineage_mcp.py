@@ -314,7 +314,9 @@ class Cloud:
         return tool_payload(res)
 
     def search(self, tools: dict, locations: list[str]) -> tuple[list[dict], list[str]]:
-        args = {"parent": f"projects/{self.project}/locations/global", "locations": locations,
+        # the request's own location (global, the endpoint's) must be in the searched list (the API said so with a
+        # 400 on 2026-12-17); no lineage lives in global here, so adding it changes no answer
+        args = {"parent": f"projects/{self.project}/locations/global", "locations": ["global"] + locations,
                 "rootCriteria": {"entities": {"entities": [{"fullyQualifiedName": self.fqn(ROOT)}]}},
                 "direction": "DOWNSTREAM", "limits": {"maxDepth": 10, "maxResults": 1000}}
         payload = self.call(tools, "search_lineage", args,

@@ -33,7 +33,9 @@ IAM, with no custom API wrapper to build or host.
 [`allergen_lineage_mcp.py`](allergen_lineage_mcp.py) writes the lineage with the Data Lineage REST API (processes,
 runs, lineage events; no table has to exist), then speaks plain JSON-RPC to the MCP endpoint, the way any MCP client
 does: `tools/list` (no auth needed), then `tools/call` with an OAuth access token. Argument names follow the tool's
-`inputSchema` (camelCase or snake_case); replies may be JSON or server-sent events. If the stateless protocol isn't
+`inputSchema` (camelCase or snake_case); replies may be JSON or server-sent events. The search lists `global` (the endpoint's own location) next to us and
+us-central1: the server refuses a `parent` outside the searched locations (found on the first cloud run, 2026-12-17).
+If the stateless protocol isn't
 accepted it falls back to an `initialize` handshake with `Mcp-Session-Id`.
 
 ```bash
