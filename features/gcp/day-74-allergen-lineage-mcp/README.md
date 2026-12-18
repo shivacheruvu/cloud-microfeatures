@@ -25,9 +25,12 @@ IAM, with no custom API wrapper to build or host.
 |---|---|
 | `search_lineage` downstream of `supplier_spec_feed` over us + us-central1 | **7 links, 5 tables to re-check**, depth 3: recipe_master, nutrition_facts, shelf_labels, online_catalog, allergen_filter_index |
 | the same over us-central1 only | 4 links, 3 tables; **misses** online_catalog and allergen_filter_index |
-| processes on the path (`X-Goog-FieldMask: links,links.processes.process,unreachable`) | recipe sync, shelf label print, online catalog (not produce price sync) |
+| processes on the path (`X-Goog-FieldMask: links,links.processes.process,unreachable`) | local: recipe sync, shelf label print, online catalog (not produce price sync); the cloud reply carried no process display names, only resource names |
 | `list_runs` for shelf label print on the global endpoint with `Mcp-Param-Region: us-central1` | 1 run |
 | the same without the header | refused: the process is regional (documented) |
+
+**Cloud run (2026-12-17, after #233): passed.** `tools/list` returned `list_runs` and `search_lineage`; both searches
+and `list_runs` equal local, depths included; `list_runs` without `Mcp-Param-Region` was refused as documented.
 
 ## How it works
 [`allergen_lineage_mcp.py`](allergen_lineage_mcp.py) writes the lineage with the Data Lineage REST API (processes,
