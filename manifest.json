@@ -3277,12 +3277,36 @@
         "DuckDB",
         "Python"
       ],
-      "status": "built",
+      "status": "ran",
       "path": "features/gcp/day-75-out-of-stock-substitutes",
       "new_feature": {
         "name": "VECTOR_SEARCH single query syntax (query_value, GA)",
         "released": "2026-12-16",
         "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
+    },
+    {
+      "day": 74,
+      "platform": "databricks",
+      "slug": "day-74-cluster-conversion-dry-run",
+      "date": "2026-12-18",
+      "title": "Which partitioned tables to convert to liquid clustering tonight? Ask the dry run",
+      "summary": "Three Hive-partitioned grocery tables (pos_sales by date, store_inventory by store, deliveries by supplier and week) are planned for conversion to liquid clustering with ALTER TABLE ... REPLACE PARTITIONED BY WITH CLUSTER BY ... DRY RUN. Locally the tables are written as real partitioned Parquet and the dry run's rule (rewrite files that don't carry every partition column) is applied from the Parquet footers; the planner converts the cheapest first within a 20-file nightly budget. The cloud scenario checks the dry run's metrics against DESCRIBE DETAIL, that it changes nothing, and that the real conversion keeps every row.",
+      "headline": "Files to rewrite: deliveries 0/24, store_inventory 6/18, pos_sales 30/30; convert two tonight (6 of 20 files), pos_sales at the weekend",
+      "skills": [
+        "Liquid clustering",
+        "Delta Lake",
+        "Databricks SQL",
+        "Statement Execution API",
+        "DuckDB",
+        "pyarrow"
+      ],
+      "status": "built",
+      "path": "features/databricks/day-74-cluster-conversion-dry-run",
+      "new_feature": {
+        "name": "Liquid clustering conversion dry run (ALTER TABLE ... REPLACE PARTITIONED BY WITH CLUSTER BY ... DRY RUN)",
+        "released": "2026-12-11",
+        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
       }
     }
   ]

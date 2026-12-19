@@ -1,0 +1,58 @@
+{
+  "engine": "DuckDB-written Hive-partitioned Parquet + pyarrow footer reads (local) / ALTER TABLE ... REPLACE PARTITIONED BY WITH CLUSTER BY ... DRY RUN on a serverless SQL warehouse (cloud)",
+  "tables": {
+    "pos_sales": {
+      "partitioned_by": [
+        "sale_date"
+      ],
+      "cluster_by": [
+        "store_id",
+        "sale_date"
+      ],
+      "rows": 180,
+      "files_total": 30,
+      "files_rewrite": 30,
+      "row_tracking_backfill_needed": true,
+      "decision": "convert in the weekend window"
+    },
+    "store_inventory": {
+      "partitioned_by": [
+        "store_id"
+      ],
+      "cluster_by": [
+        "store_id",
+        "sku"
+      ],
+      "rows": 360,
+      "files_total": 18,
+      "files_rewrite": 6,
+      "row_tracking_backfill_needed": false,
+      "decision": "convert tonight"
+    },
+    "deliveries": {
+      "partitioned_by": [
+        "supplier",
+        "week"
+      ],
+      "cluster_by": [
+        "supplier",
+        "delivered_at"
+      ],
+      "rows": 240,
+      "files_total": 24,
+      "files_rewrite": 0,
+      "row_tracking_backfill_needed": true,
+      "decision": "convert tonight"
+    }
+  },
+  "tonight": [
+    "deliveries",
+    "store_inventory"
+  ],
+  "later": [
+    "pos_sales"
+  ],
+  "files_rewritten_tonight": 6,
+  "budget_files": 20,
+  "headline": "Dry run before converting 3 partitioned tables to liquid clustering: rewrite pos_sales 30/30 files, store_inventory 6/18 files, deliveries 0/24 files; convert deliveries + store_inventory tonight (6 of 20 files), pos_sales later"
+}

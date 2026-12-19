@@ -91,5 +91,11 @@
       ]
     }
   },
-  "headline": "4 out-of-stock items, top 3 of 16 shelf products each: 8 substitutes within cosine distance 0.1; no good substitute for Vanilla ice cream 48 oz"
+  "headline": "4 out-of-stock items, top 3 of 16 shelf products each: 8 substitutes within cosine distance 0.1; no good substitute for Vanilla ice cream 48 oz",
+  "cloud_run": "2026-12-18",
+  "cloud_matched_local_single": 4,
+  "cloud_matched_local_batch": 4,
+  "cloud_max_abs_distance_diff": 2.220446049250313e-16,
+  "single_form_seconds": 2,
+  "batch_form_seconds": 3
 }

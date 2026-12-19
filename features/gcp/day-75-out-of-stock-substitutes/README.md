@@ -59,4 +59,7 @@ Local answer key (cosine distance):
 
 8 substitutes to offer; vanilla ice cream has no close substitute on the shelf.
 
-**Cloud:** runs after merge; see the report.
+**Cloud, first run (2026-12-18, merge of PR #235): passed.** The 4 single-form searches (one query) and the batch
+form both returned exactly the local answer: same 12 rows, same order, largest distance difference 2.2e-16. Wall clock
+including `bq` start-up: 2 s for the single-form query, 3 s for the batch form; on 16 rows that says little about the
+promised speed-up, only that the simpler call gives identical answers.
