@@ -1,0 +1,95 @@
+{
+  "engine": "pure Python + DuckDB list_cosine_distance (local) / VECTOR_SEARCH single query syntax and batch form, COSINE, brute force (cloud)",
+  "shelf_products": 16,
+  "out_of_stock": 4,
+  "top_k": 3,
+  "dimensions": 5,
+  "good_substitute_max_distance": 0.1,
+  "good_substitutes": 8,
+  "items_without_a_good_substitute": [
+    "VAN-I"
+  ],
+  "answer_key": {
+    "CRM-C": {
+      "product": "Cream cheese 8 oz",
+      "substitutes": [
+        {
+          "sku": "GRK-Y",
+          "product": "Greek yogurt 32 oz",
+          "distance": 0.031533
+        },
+        {
+          "sku": "CHD-B",
+          "product": "Sharp cheddar block 8 oz",
+          "distance": 0.035066
+        },
+        {
+          "sku": "MLK-W",
+          "product": "Whole milk 1 gal",
+          "distance": 0.090599
+        }
+      ]
+    },
+    "OAT-M": {
+      "product": "Oat milk 64 oz",
+      "substitutes": [
+        {
+          "sku": "SOY-M",
+          "product": "Soy milk 64 oz",
+          "distance": 0.001181
+        },
+        {
+          "sku": "ALM-M",
+          "product": "Almond milk 64 oz",
+          "distance": 0.003656
+        },
+        {
+          "sku": "COC-Y",
+          "product": "Coconut yogurt 24 oz",
+          "distance": 0.011149
+        }
+      ]
+    },
+    "POT-C": {
+      "product": "Kettle potato chips 8 oz",
+      "substitutes": [
+        {
+          "sku": "PRZ-T",
+          "product": "Pretzel twists 16 oz",
+          "distance": 0.003859
+        },
+        {
+          "sku": "TRT-C",
+          "product": "Tortilla chips 13 oz",
+          "distance": 0.006849
+        },
+        {
+          "sku": "PNB-C",
+          "product": "Creamy peanut butter 16 oz",
+          "distance": 0.281298
+        }
+      ]
+    },
+    "VAN-I": {
+      "product": "Vanilla ice cream 48 oz",
+      "substitutes": [
+        {
+          "sku": "MLK-2",
+          "product": "2% milk 1 gal",
+          "distance": 0.183448
+        },
+        {
+          "sku": "MLK-W",
+          "product": "Whole milk 1 gal",
+          "distance": 0.189321
+        },
+        {
+          "sku": "BTR-K",
+          "product": "Butter cookies 12 oz",
+          "distance": 0.1981
+        }
+      ]
+    }
+  },
+  "headline": "4 out-of-stock items, top 3 of 16 shelf products each: 8 substitutes within cosine distance 0.1; no good substitute for Vanilla ice cream 48 oz"
+}

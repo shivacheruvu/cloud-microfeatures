@@ -172,6 +172,7 @@ Days 1–14 run on the Databricks 14-day trial, then on Databricks Free Edition.
 | 72 | [Which feeds build the margin report? A custom feeds-into link type in Knowledge Catalog](features/gcp/day-72-feed-links) | [Entry link types and entry links in Knowledge Catalog (custom relationship templates, GA)](https://docs.cloud.google.com/dataplex/docs/release-notes) (2026-11-30) | Knowledge Catalog, Dataplex REST API, Entry links, Data lineage, Python | ran |
 | 73 | [A supplier-lot recall traced across three locations in one lineage search](features/gcp/day-73-recall-lineage-search) | [Multi-region lineage search (searchLineageStreaming, GA)](https://docs.cloud.google.com/dataplex/docs/release-notes) (2026-12-11) | Data Lineage API, Knowledge Catalog, searchLineageStreaming, Custom lineage, Python | ran |
 | 74 | [Ask the lineage MCP server where a sesame recipe change flowed](features/gcp/day-74-allergen-lineage-mcp) | [Data lineage remote MCP server (Knowledge Catalog, GA)](https://docs.cloud.google.com/release-notes) (2026-12-17) | Data lineage remote MCP server, Model Context Protocol, Data Lineage API, Knowledge Catalog, Python | ran |
+| 75 | [Out-of-stock substitutes with VECTOR_SEARCH's single query syntax](features/gcp/day-75-out-of-stock-substitutes) | [VECTOR_SEARCH single query syntax (query_value, GA)](https://docs.cloud.google.com/bigquery/docs/release-notes) (2026-12-16) | BigQuery, VECTOR_SEARCH, Embeddings, DuckDB, Python | built |
 <!-- gcp:end -->
 
 ## Run any of them yourself
