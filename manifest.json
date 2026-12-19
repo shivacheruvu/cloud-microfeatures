@@ -3261,6 +3261,29 @@
         "released": "2026-12-17",
         "source": "https://docs.cloud.google.com/release-notes"
       }
+    },
+    {
+      "day": 75,
+      "platform": "gcp",
+      "slug": "day-75-out-of-stock-substitutes",
+      "date": "2026-12-18",
+      "title": "Out-of-stock substitutes with VECTOR_SEARCH's single query syntax",
+      "summary": "Sixteen shelf products and four out-of-stock items carry a hand-made five-number shelf-profile embedding. For each missing item, VECTOR_SEARCH's single query syntax (query_value => [...]) returns the 3 nearest in-stock products by cosine distance; the same searches also run in the batch form with a query table. Both must equal a local Python and DuckDB answer key exactly; substitutes within 0.10 are offered, and an item with none is flagged for reorder.",
+      "headline": "8 substitutes within cosine 0.10 for 4 out-of-stock items; vanilla ice cream has none (reorder)",
+      "skills": [
+        "BigQuery",
+        "VECTOR_SEARCH",
+        "Embeddings",
+        "DuckDB",
+        "Python"
+      ],
+      "status": "built",
+      "path": "features/gcp/day-75-out-of-stock-substitutes",
+      "new_feature": {
+        "name": "VECTOR_SEARCH single query syntax (query_value, GA)",
+        "released": "2026-12-16",
+        "source": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+      }
     }
   ]
 }
