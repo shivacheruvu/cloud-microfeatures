@@ -1,19 +1,68 @@
 # Cloud & Data Infra Microfeatures
 
-Two small, working data-engineering features a day for 80 days: one on **Databricks** and one on
-**Google Cloud**. Each one is built on a platform feature released in the last six months (checked against the
-official release notes that morning), runs end to end, and has a test.
+**149 small, working data-engineering features in 75 days**: one on **Databricks** and one on **Google Cloud** each
+day, built from 5 October to 18 December 2026. Every one is built on a platform feature released in the six months
+before it was built (checked against the official release notes that morning), on a grocery-retail data theme, with
+its own README, code, `result.json` and a test that runs without cloud credentials.
 
-Live progress: [shivacheruvu.github.io/projects.html](https://shivacheruvu.github.io/projects.html#section-microtools) ·
-Plan: [ROADMAP.md](ROADMAP.md)
+By Shiva Cheruvu ([@shivacheruvu](https://github.com/shivacheruvu)) ·
+Portfolio: [shivacheruvu.github.io](https://shivacheruvu.github.io/projects.html#section-microtools) ·
+Plan: [ROADMAP.md](ROADMAP.md) · Daily reports: [`reports/`](reports/)
 
 [![Tests](https://github.com/shivacheruvu/cloud-microfeatures/actions/workflows/ci.yml/badge.svg)](https://github.com/shivacheruvu/cloud-microfeatures/actions/workflows/ci.yml)
 [![Secret scan](https://github.com/shivacheruvu/cloud-microfeatures/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/shivacheruvu/cloud-microfeatures/actions/workflows/secret-scan.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+## Wrap-up
+
+The program set out to ship two microfeatures a day for 80 days. It concluded on **2026-12-18** after **75 build
+days**: Databricks reached day 74 and Google Cloud day 75. Every day that was started was finished and merged; no
+day was left half-built.
+
+| | Databricks | Google Cloud | Total |
+|---|---|---|---|
+| Microfeatures shipped (code + README + local test) | **74** (days 1-74) | **75** (days 1-75) | **149** |
+| Ran end to end in the cloud, result checked against the local run | 23 | 73 | **96** |
+| Built and tested locally only | 51 | 2 | 53 |
+| New platform features used (released within 180 days) | 74 | 75 | 149 |
+| Daily reports | | | 75 |
+| Tests in CI (no cloud credentials) | | | 1,062 |
+
+**Databricks (days 1-74).** Days 1-19 all ran on the 14-day trial and then Databricks Free Edition: new SQL
+functions (`time_bucket`, `counter_diff`, `NEAREST BY`, `ST_DWithin`, IP functions, `collect_union`, `QUALIFY`),
+metric view window measures, Unity Catalog Python UDFs, `INSERT ... REPLACE`, automatic change data feed,
+`BEGIN ATOMIC` transactions, pipeline parameters and the Lakeflow pipelines system tables. From late October the Free
+Edition workspace refused SQL statements and job runs (`Organization ... not active`), so later days were built as
+complete, locally tested features with a cloud script that turns a refusal into a warning: VARIANT functions, KLL and
+tuple/theta sketches, `MATCH_RECOGNIZE`, `AUTO CDC` (snapshots, bitemporal, partial updates), AI Functions
+(`ai_forecast` v2, `ai_decide`, `ai_mask` 2.0, `ai_top_drivers`), billing and storage system tables, ABAC on views,
+`OPTIMIZE EXTENDED`, multiple job triggers and the liquid clustering conversion dry run. Days that needed only Unity
+Catalog REST still ran in the cloud: Files API 3.0 conditional writes (day 23) and Unity Catalog secrets and
+connections with OAuth M2M (days 68-70).
+
+**Google Cloud (days 1-75).** Almost all ran in GitHub Actions with keyless Workload Identity Federation and matched
+the local result: BigQuery SQL additions (aggregate `WHERE`, multi-level aggregation, reusable aliases,
+`JSON_FLATTEN`, `REGEXP_EXTRACT_GROUPS`, FPE functions, `BYTES` bit aggregates, Python UDFs), BigQuery ML and
+TimesFM 3.0 / TabFM forecasting and evaluation, Gemini and embedding models through `AI.*` functions (`AI.AGG`,
+`AI.CLASSIFY`, `AI.IF`, `AI.RANK`, `AI.SEARCH`, `AI.PARSE_DOCUMENT`, AI indexes, `VECTOR_SEARCH`), BigQuery Graph,
+the Migration Service, Cloud Storage and Cloud Run features, Dataform, and Knowledge Catalog lineage (multi-region
+search and the lineage remote MCP server). Days 20-21 stayed built-only (Enterprise edition and BigQuery ML
+training bytes outside the free tier).
+
+**How it stayed safe and cheap.** No keys in the repo; Databricks credentials only as Actions secrets, Google Cloud
+through Workload Identity Federation; every push secret-scanned with gitleaks; `main` changed only through pull
+requests that passed the scan and the tests. Every cloud script cleaned up what it created and capped bytes billed.
+Google Cloud runs cost cents a day inside free-trial credits; Databricks never left the trial / Free Edition.
+
+**Lessons.** Finishing a small slice every day beat chasing the biggest release. Testing every feature locally
+first (DuckDB, pyspark, pure Python) kept the work shippable when the Databricks workspace stopped running compute.
+Checking the cloud answer against the local one caught real platform behaviour that the docs didn't spell out
+(location rules in lineage search, bytes-billed minimums, result shapes), each fixed forward and recorded in the
+reports.
+
 ## Databricks features
 
-Days 1–14 run on the Databricks 14-day trial, then on Databricks Free Edition.
+Days 1–14 ran on the Databricks 14-day trial, then on Databricks Free Edition.
 
 <!-- databricks:start -->
 | Day | Microfeature | New platform feature | Shows | Status |
@@ -193,5 +242,8 @@ See [SECURITY.md](SECURITY.md).
 
 ## How it's built
 
-Each day's feature is built by Claude following [CLAUDE.md](CLAUDE.md), merged through a pull request that must
-pass the secret scan and tests, and summarised in [`reports/`](reports/).
+Designed and built by Shiva Cheruvu. Each day followed [PLAYBOOK.md](PLAYBOOK.md): pick a platform feature from that
+morning's release notes, build a small finished slice with a local test, merge it through a pull request that must
+pass the secret scan and tests, run the cloud part in GitHub Actions, and summarise the day in [`reports/`](reports/).
+The daily schedule was switched off when the program concluded; the cloud runs can still be started by hand from the
+Actions tab.

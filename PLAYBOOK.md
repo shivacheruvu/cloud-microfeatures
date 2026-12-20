@@ -1,4 +1,6 @@
-# Daily build playbook (for Claude and any other agent)
+# Daily build playbook
+
+> **Program concluded on 2026-12-18** (Databricks day 74, Google Cloud day 75). See the wrap-up in the [README](README.md#wrap-up). This playbook is kept as the record of how each day was built.
 
 This repo ships **two microfeatures every day for 80 days**: one on **Databricks** and one on **Google Cloud**,
 each in its own track. Both land in this repo; the website shows the two tracks separately.
@@ -38,7 +40,7 @@ newest thing is too big, ship a small finished slice of it.
 - One `reports/YYYY-MM-DD.md` covering both tracks: what shipped, which release notes were checked, what ran in the
   cloud, cost touched, what's blocked, what's next.
 - Merged through one pull request: open it with `gh api repos/shivacheruvu/cloud-microfeatures/pulls`
-  (GraphQL is blocked in Claude sessions), wait for the `gitleaks` and `test` checks, then merge with
+  (GraphQL is blocked in the build sessions), wait for the `gitleaks` and `test` checks, then merge with
   `gh api -X PUT repos/shivacheruvu/cloud-microfeatures/pulls/N/merge -f merge_method=squash`.
 
 Order of work each day: finish and merge one track before starting the other, so a long day still ships something.
@@ -54,7 +56,7 @@ locally), `blocked` (explain in the report).
   ships a `cloud.sh` that uses `$GCP_PROJECT_ID` / `$GCP_REGION`, is safe to re-run, and cleans up what it doesn't need.
 - After merging, watch that workflow run (`gh api repos/shivacheruvu/cloud-microfeatures/actions/runs?branch=main`)
   and, once the cloud part succeeds, mark the feature `ran` in a follow-up PR (or the next day's PR).
-- Reading results: Actions log/run APIs are blocked in Claude sessions. Find the merge commit's check runs with
+- Reading results: Actions log/run APIs are blocked in the build sessions. Find the merge commit's check runs with
   `gh api repos/shivacheruvu/cloud-microfeatures/commits/SHA/check-runs` and read their annotations
   (`.../check-runs/ID/annotations`). Cloud scripts must print results as `::notice` and failures as `::error`
   annotations, never printing project IDs, emails or hostnames (logs are public).
