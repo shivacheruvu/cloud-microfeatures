@@ -1,10 +1,9 @@
-# Runs every feature's local tests, then the cloud parts: right after a feature merges to main, and daily.
+# Runs every feature's local tests, then the cloud parts: right after a feature merges to main, or on demand.
+# The program concluded on 2026-12-18, so the daily schedule was removed; run it from the Actions tab if needed.
 # Cloud jobs run only when the matching access is configured (Databricks secrets / GCP keyless variables).
 name: Daily run
 
 on:
-  schedule:
-    - cron: "17 14 * * *"   # 09:17 Chicago (CDT)
   push:
     branches: [main]
     paths: ["features/**"]

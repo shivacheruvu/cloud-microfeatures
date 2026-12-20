@@ -2,7 +2,7 @@
 
 Two microfeatures a day for 80 days, starting 2026-10-05: one on **Databricks** and one on **Google Cloud**.
 Each one is small, runs end to end, and is built on a platform feature released in the last 180 days, chosen that
-morning from the official release notes (see [CLAUDE.md](CLAUDE.md)). The lists below are **themes**, not fixed
+morning from the official release notes (see [PLAYBOOK.md](PLAYBOOK.md)). The lists below are **themes**, not fixed
 assignments: each day, match the newest suitable release to a theme that hasn't been covered yet.
 
 The running theme is **grocery data**: [ANTeater](https://github.com/shivacheruvu/ANTeater) scan exports
@@ -68,5 +68,5 @@ later days run in the cloud and cap spend). After that, follow the newest releas
 
 ## Rules for every day
 
-See [CLAUDE.md](CLAUDE.md). In short: small and finished beats big and half-done, no credentials in the repo,
+See [PLAYBOOK.md](PLAYBOOK.md). In short: small and finished beats big and half-done, no credentials in the repo,
 smallest compute that works, and every feature has a local test that passes in CI without cloud access.
